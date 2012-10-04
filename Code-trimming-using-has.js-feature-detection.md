@@ -45,7 +45,7 @@ Obviously, using the result of the has function call coerced to a boolean value 
 
 <pre>if (has("myFeature") == true)</pre>
 
-because (5 == true) does not yield the same result as (Boolean(5) == true).  So, in order to take full advantage of code trimming by the Aggregator, avoid explicit comparisons of feature tests with true or false.  The following are all examples of tests that will be trimmed by the Aggregator if a value for the feature(s) is specified in the request.
+because (5 == true) does not yield the same result as (Boolean(5) == true).  So, in order to take full advantage of code trimming by JAGGR, avoid explicit comparisons of feature tests with true or false.  The following are all examples of tests that will be trimmed by JAGGR if a value for the feature(s) is specified in the request.
 <pre>
 if (has("foo") say(foo); else say("!foo");
 
