@@ -26,17 +26,6 @@ JAGGR supports extensibility through the eclipse extension registry which is sup
 * com.ibm.serlvets.amd.aggregator.modulebuilderfactory - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  JAGGR provides default implementations for the javascript and css builders.
 * com.ibm.servlets.amd.aggregator.httptransport - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request
 
-Transparency
+## Transparency
 
 A major design goal for JAGGR is that it's use is transparent to the application.  This means that JAGGR does not impose any coding requirements or provide any API for use by the client application (other than requiring a loader config property).  If your application is written to use an AMD loader, and that loader supports the loader extension API, then you may start using JAGGR by providing a bit of config information and loading the script that contains the loader extension code.  And you can easily switch between using, or not using, JAGGR simply by choosing whether or not to load the loader extension code.
-
-Obtaining the Code
-
-The Aggregator OSGi plug-in may be obtained from
-
-\\mlsa1.swg.usma.ibm.com\workplace\dailybuilds\AGGR1.0\<build version>\setup\aggregator.osgi\plugins
-
-where <build version> is the build verson name. 
-If you want to work with the source code, follow the steps outlined in Setting up a development environment
-
-We are currently seeking approval to create an Open Source project for the Aggregator and contribute the project to the Dojo Foundation.
