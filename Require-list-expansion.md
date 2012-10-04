@@ -1,16 +1,12 @@
 Require list expansion is the expansion of the dependency list specified in a require call to include implied, nested, dependencies (i.e. the list of modules specified in the define() methods of the modules in the require list, as well as their dependencies, and so on). The goal of require list explosion is to reduce the number of HTTP requests needed to load AMD modules by avoiding the cascade of requests caused by dependency discovery as new modules are loaded. By expanding the require list to include all nested dependencies, all of the modules needed by a given require call can be requested from JAGGR using a single request/response.
 
 Require list expansion is done by JAGGR as part of the JavaScript minification process by a custom compiler pass module. The parsed AST (Abstract Syntax Tree) is scanned for require calls, and for each one found, the require list specified in the call is expanded to include nested required modules. So given the following require call:
-<pre>	
-require(["moduleA"], function(moduleA) {
+<pre>require(["moduleA"], function(moduleA) {
 	// Print a message to the console
 	console.log("moduleA loaded");
-}); 
-</pre>
+});</pre>
 and assuming that moduleA lists in it's define() function that it depends on moduleB, and moduleB lists in it's define() function that it depends on moduleC, then the resulting JavaScript output by the Aggregator will look like the following:
-<pre>	
-require(["moduleA","moduleB","moduleC"],function(moduleA){console.log("moduleA loaded");}); 
-</pre>
+<pre>require(["moduleA","moduleB","moduleC"],function(moduleA){console.log("moduleA loaded");});</pre>
 Note that expanded dependencies are always specified following the initial, explicit, require list which is not modified by JAGGR. Only dependencies which are specified as a string literal within an anonymous array declared inside the require call are expanded. Anything else (i.e. an array reference or a reference to a string within the anonymous array) are left as is.
 
 Require list expansion can also be performed for the **deps** property in the client-side AMD loader config.  The **deps** property must be assigned an array literal, and must be a property of an object called **require**, or else an object who's name is specified by the **configVarName** servlet query arg.  The following forms of **deps** property assignment are recognized by JAGGR for the purpose of expanding the specified dependency list:
