@@ -13,7 +13,7 @@ JAGGR is an instance of the later approach.  It utilizes a client-side component
 
 * [JavaScript minification](https://github.com/OpenNTF/JavascriptAggregator/wiki/JavaScript-minification) using the Google Closure compiler
 * [Code trimming using has.js feature detection](https://github.com/OpenNTF/JavascriptAggregator/wiki/Code-trimming-using-has.js-feature-detection)
-* Require list expansion to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
+* [Require list expansion](https://github.com/OpenNTF/JavascriptAggregator/wiki/Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
 * CSS Optimizations
 * i18n resource consolidation
 * Caching of previously built/minified output for quicker response on subsequent requests
