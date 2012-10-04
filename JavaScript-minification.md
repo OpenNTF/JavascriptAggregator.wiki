@@ -1,5 +1,4 @@
-
-JAGGR uses the Google Closure Compiler to perform JavaScript minification of .js modules, including:
+JAGGR uses the [Google Closure Compiler](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Google%20Closure%20Compiler) to perform JavaScript minification of .js modules, including:
 * Removal of comments, white-space and unneeded block delimiters
 * Renaming of local and function variables to use shorter names
 * Dead code removal
