@@ -35,13 +35,11 @@ The JAGGR to minimize the impact of require list expansion on modules size by tr
 Expanded require lists are trimmed to exclude the modules specified in the server-side AMD config deps property, including all of the listed module's expanded dependencies.
 
 Expanded require lists are also trimmed to exclude any required (explicit and expanded) modules from containing closures. So in the following example:
-<pre>
-	define(["foo"], function(foo) { 
+<pre>define(["foo"], function(foo) { 
 	. 
 	require(["bar"], function(bar) {
 	});
-}); 
-</pre>
+});</pre>
 the require list ["bar"] will be expanded by JAGGR to include all of bar's nested dependencies, excluding those dependencies that foo and bar have in common. This filtering of expanded dependencies takes place for require lists enclosed within closures created by both define() and require() calls, for multiple levels of nesting.
 
 ## The has! loader plugin
