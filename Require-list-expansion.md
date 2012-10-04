@@ -98,11 +98,11 @@ Another way to realize dependency graph changes is to delete the contents of cac
 
 Require list expansion takes place only in JavaScript files, not in script code within HTML pages.  Consequently, require calls executed from HTML pages (within an onClick handler, etc.) can result in the cascade of HTTP requests for required modules resulting from dependency discovery as modules are loaded.  To avoid this, use a wrapper function within the module for the page or widget that needs to require additional modules.  For example, instead of having:
 <pre>
-<button name="getNames" onclick="require(["dialogs/getNames"], function(dlg) {dlg.show();});">
+&lt;button name="getNames" onclick="require(["dialogs/getNames"], function(dlg) {dlg.show();});"&gt;
 </pre>
 Require the module for the page or widget that is displaying the button (it's already loaded, so the require call will complete synchronously), and within the completion function, call the wrapper function to load the getNames dialog:
 <pre>
-<button name="getNames" onclick="require(["scenes/mailScene"], function(mail) {mail.getNamesDlg(function(dlg){dlg.show();}});">
+&lt;button name="getNames" onclick="require(["scenes/mailScene"], function(mail) {mail.getNamesDlg(function(dlg){dlg.show();}});"&gt;
 </pre>
 
 In this case, getNamesDlg is a simple wrapper method in the scenes/mailScene module (the module for the widget that contains the button) that calls require:
