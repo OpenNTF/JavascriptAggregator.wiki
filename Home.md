@@ -11,12 +11,12 @@ There are two general approaches to resolving this problem:
 
 JAGGR is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the JAGGR also provides:
 
-* [JavaScript minification](https://github.com/OpenNTF/JavascriptAggregator/wiki/JavaScript-minification) using the Google Closure compiler
-* [Code trimming using has.js feature detection](https://github.com/OpenNTF/JavascriptAggregator/wiki/Code-trimming-using-has.js-feature-detection)
-* [Require list expansion](https://github.com/OpenNTF/JavascriptAggregator/wiki/Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
-* [CSS Optimizations](https://github.com/OpenNTF/JavascriptAggregator/wiki/CSS-optimizations)
-* [i18n resource consolidation](https://github.com/OpenNTF/JavascriptAggregator/wiki/i18n-resource-consolidation)
-* [Caching](https://github.com/OpenNTF/JavascriptAggregator/wiki/Caching) of previously built/minified output for quicker response on subsequent requests
+* [JavaScript minification](JavaScript-minification) using the Google Closure compiler
+* [Code trimming using has.js feature detection](Code-trimming-using-has.js-feature-detection)
+* [Require list expansion](Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
+* [CSS Optimizations](CSS-optimizations)
+* [i18n resource consolidation](i18n-resource-consolidation)
+* [Caching](Caching) of previously built/minified output for quicker response on subsequent requests
 
 ##Extensibility
 
