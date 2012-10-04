@@ -14,8 +14,8 @@ Caching is great for improving performance, but it can get in the way when devel
 
 * The **developmentMode** option
 * The **debugIgnoreCache** option
-* The <pre>clearcache</pre> console command
-* The <pre>dumpcache</pre> console command
+* The **clearcache** console command
+* The **dumpcache** console command
 
 Another way of clearing the cache is to clean out the cache directory for the servlet.  This technique should be used only when the server is down, and is an effective way to make sure the cache is cleared when upgrading an application.  Clearing the cache is a necessary step of the application upgrade process because, for performance reasons, JAGGR does not automatically detect changes in module sources unless it is running in development mode.
 
