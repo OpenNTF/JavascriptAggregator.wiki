@@ -41,13 +41,13 @@ Various options and parameters for controlling the behavior of the CSS module bu
 				<td>
 					<strong>inlinedImageIncludeList</strong></td>
 				<td>
-					A comma separated list of image names (may include the '?' and '<notextile>*</notextile>' wildcard characters) listing the names of images that should be inlined.&nbsp; If this config property is specified, then only images listed in this list that are not also listed in inlinedImageExcludeList will be inlined.</td>
+					A comma separated list of image names (may include the '?' and '&#42;' wildcard characters) listing the names of images that should be inlined.&nbsp; If this config property is specified, then only images listed in this list that are not also listed in inlinedImageExcludeList will be inlined.</td>
 			</tr>
 			<tr>
 				<td>
 					<strong>inlinedImageExcludeList</strong></td>
 				<td>
-					A comma separated list of image names (may include the '?' and '@*@' wildcard characters) listing the names of images that should not be inlines.&nbsp; Any images listed here will not be inlined, regardless of whether or not they satisfy any of the other conditions specified about.</td>
+					A comma separated list of image names (may include the '?' and '&#42;' wildcard characters) listing the names of images that should not be inlines.&nbsp; Any images listed here will not be inlined, regardless of whether or not they satisfy any of the other conditions specified about.</td>
 			</tr>
 		</tbody>
 	</table>
