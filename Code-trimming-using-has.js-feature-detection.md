@@ -33,7 +33,7 @@ but it means that the test for the string-trim feature will not be added if the 
 so that the server can do code trimming for either the true or false cases.
  
 
-It would be great if that were all there were to it, but unfortunately, it gets messier.  Although the has.js spec (such as it is) specifies that the has function return a "truthy" value if the feature is supported, in practice, implementations, including the one provided with Dojo, fail to coerce the value returned by the test for the feature to a boolean type.  This sad condition leads to abuses such as the following:
+It would be great if that were all there were to it, but unfortunately, it gets messier.  Although the has.js spec (such as it is) specifies that the has function return a "truthy" value if the feature is supported, in practice, implementations, including the one provided with Dojo, fail to coerce the value returned by the test for the feature to a boolean type.  This enables you to write code such as the following:
 <pre>
 if (has("IE") &lt;= 6) {
    // Handle IE 6 and below
