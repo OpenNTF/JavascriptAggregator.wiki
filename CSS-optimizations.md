@@ -51,3 +51,17 @@ Various options and parameters for controlling the behavior of the CSS module bu
 			</tr>
 		</tbody>
 	</table>
+
+## The CSS loader plugin
+
+The Aggregator sample application includes a CSS loader plugin that can be used in conjunction with the Aggregator to load CSS resources.  The plugin delegates to the text plugin for the resource load, which allows it to be used with any AMD loader, with or without the Aggregator.  When used with the Aggregator, the text plugin is implemented by the Aggregator, allowing text modules, including CSS, to be aggregated together with JavaScript modules, minimizing the number of HTTP requests needed to load the application.  The CSS plugin receives the CSS text from the text plugin, rewrites relative URLs to make them relative to the page, and dynamically inserts a style element containing the module text into the page's <head> element.
+
+Due to the cascading nature of CSS, the order of insertion into the DOM matters, so the CSS plugin guaranties that the order that style elements are inserted into the DOM corresponds to the order that they are requested from the loader.  This gives you the ability to manage the ordering of stylesheets by listing the modules in the order that they should be added to the DOM in the dependency lists of the require or define calls that reference them.  Since the loader will not request again any module that has already been loaded or requested, there is no penalty in specifying modules that may have already been loaded in a require or define dependency list in order to guarantee order of insertion.
+
+## Performance considerations
+
+Inlining of image references in CSS can improve web application performance by reducing the number of HTTP requests needed to load the application, but it must be used with care because if mis-used, it can negatively impact performance by bloating the size of the CSS.  In particular, image sprites should never be inlined.  Image sprites are used to leverage browser caching by allowing multipe images to be loaded and cached with a single HTTP request.  Since inlining of image references in CSS reproduces the image data within the CSS each time the image is referenced, it is virtually always better to load image sprites separately than to inline them.  The best candidates for inlining are small images that are referenced infrequently.  The config properties discussed above are designed to provide enough flexibility in controlling which images will be inlined and which won't so that you can fine-tune the performance of your application.  Another consideration when deciding whether or not to make use of image reference inlining is that some older browsers may not fully support inlining of images in CSS files.
+
+Inlining of imported CSS files using the @import directive is provided mostly for legacy code that uses a monolithic CSS file importing all the styles for the application (e.g. dijit theme files such as tundra.css).  AMD applications are encouraged to specify styles in module specific CSS files that are 'required' by the JavaScript modules for the widgets that reference those styles.
+
+ 
