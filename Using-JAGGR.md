@@ -1,5 +1,4 @@
 
-
 In order to utilize JAGGR, your application must use an AMD loader to asynchronously load the modules of your applicaiton, and the AMD loader must support the loader extension API [add link].  The loader shipped with Dojo 1.7.3 and Dojo 1.8 is such a loader.
 
 Perform the following steps to configure your AMD based application to use JAGGR:
@@ -15,7 +14,7 @@ Note that the client-side AMD config, the loader extension JavaScript and the AM
 
 JAGGR can be used to load the client-side AMD config, the loader extension JavaScript and the AMD loader.  Normally, JAGGR requests are performed by the loader extension JavaScript on behalf of the AMD loader.  The requests sent to JAGGR by the loader extension JavaScript use a path folding algorithm to specify the list of requested modules in order to conserve URL space.  However, JAGGR will accept the requested modules specified as a plain, comma separated, list in order to support hand-crafted requests used to boostrap the application.  An example of a hand-crafted request used to boostrap an applicaton is:
 
-<pre>&lt;script src="/jaggr?reqexp=true&modules=js%2Fconfig,combo%2FloaderExt,dojo%2Fdojo"&gt;&lt;/script&gt;</pre>
+<pre>&lt;script src="/aggr?reqexp=true&modules=js%2Fconfig,combo%2FloaderExt,dojo%2Fdojo"&gt;&lt;/script&gt;</pre>
 
 In the above example, path separators in modules names have been replaced with the URL encoded representation (%2F).  The example assumes that the application has defined a servlet using the alias /aggr in the plugin.xml for the application's bundle.
 
