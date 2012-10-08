@@ -11,7 +11,7 @@ There are two general approaches to resolving this problem:
 
 ## JAGGR Features
 
-JAGGR is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the JAGGR also provides:
+JAGGR is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, JAGGR also provides:
 
 * [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler
 * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
