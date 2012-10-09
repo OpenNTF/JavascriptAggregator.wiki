@@ -45,13 +45,18 @@ The Aggregator supports the following servlet init-params:
 					<td>
 						<strong>maxlayercacheentries</strong></td>
 					<td>
-						<p>
-							Specifies the maximum allowed number of layer cache entries. The default value is -1, which specifies no limit.</p>
-						<p>
-							This parameter is intended to guard against possible DOS attacks which might attempt to consume all available disk space on the server by methodically sending requests for layers with random combinations of modules.&nbsp; By specifying an upper limit on the number of layer cache entries, this situation can be avoided.</p>
-						<p>
-							The current implementation simply starts rejecting requests which attempt to add to the layer cache once the limit is reached.&nbsp; We intend to enhance the cache manager in a future release to allow specification of a maximum cache size in bytes, with the cache manager employing an LRU algorithm to age out stale cache entries when the maximum cache size is reached.</p>
+							Specifies the maximum allowed number of layer cache entries. The default value is -1, which specifies no limit.
+							This parameter is intended to guard against possible DOS attacks which might attempt to consume all available disk space on the server by methodically sending requests for layers with random combinations of modules.  By specifying an upper limit on the number of layer cache entries, this situation can be avoided.
+
+							The current implementation simply starts rejecting requests which attempt to add to the layer cache once the limit is reached.  We intend to enhance the cache manager in a future release to allow specification of a maximum cache size in bytes, with the cache manager employing an LRU algorithm to age out stale cache entries when the maximum cache size is reached.
 					</td>
 				</tr>
+                                <tr>
+                                        <td>
+                                                <strong>options</strong></td>
+                                        <td>
+                                                        Specifies the filename of the properties file containing Aggregator <a href="Options">options</a>.  If not specified, the default options file is aggregator.properties in the home directory of the user that launched the server.
+                                        </td>
+                                </tr>
 			</tbody>
 		</table>
