@@ -47,7 +47,6 @@ The Aggregator supports the following servlet init-params:
 					<td>
 							Specifies the maximum allowed number of layer cache entries. The default value is -1, which specifies no limit.
 							This parameter is intended to guard against possible DOS attacks which might attempt to consume all available disk space on the server by methodically sending requests for layers with random combinations of modules.  By specifying an upper limit on the number of layer cache entries, this situation can be avoided.
-
 							The current implementation simply starts rejecting requests which attempt to add to the layer cache once the limit is reached.  We intend to enhance the cache manager in a future release to allow specification of a maximum cache size in bytes, with the cache manager employing an LRU algorithm to age out stale cache entries when the maximum cache size is reached.
 					</td>
 				</tr>
