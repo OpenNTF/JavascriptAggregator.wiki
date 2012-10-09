@@ -130,14 +130,14 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>cacheBust</strong></td>
 					<td>
-						An arbitrary string specified by the application that is associated with the serialized meta-data for aggregator caches and the module dependency maps.&nbsp; When these data structures are de-serialized on server restarts, the saved value is compared against the value that is read from the current config, and if the values don't match, then the de-serialized data is discarded and the caches and dependency maps are deleted and rebuilt.</td>
+						An arbitrary string specified by the application that is associated with the serialized meta-data for Aggregator caches and the module dependency maps.&nbsp; When these data structures are de-serialized on server restarts, the saved value is compared against the value that is read from the current config, and if the values don't match, then the de-serialized data is discarded and the caches and dependency maps are deleted and rebuilt.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>notice</strong></td>
 					<td>
 						<p>
-							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every aggregator response.&nbsp; The notice text should be in the form of a JavaScript block comment.&nbsp; The Aggregator does not do any processing on the notice text.</p>
+							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.&nbsp; The notice text should be in the form of a JavaScript block comment.&nbsp; The Aggregator does not do any processing on the notice text.</p>
 						<p>
 							If the URI is relative, it is assumed to be relative to the location of the config file.</p>
 					</td>
