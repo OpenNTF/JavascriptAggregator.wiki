@@ -33,4 +33,126 @@ When the server-side config javascript is being evaluated, the following JavaScr
 
 The **baseUrl**, **paths** and **location** properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
-Config properties
+## Config properties
+		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%; margin-bottom: 1em;">
+			<thead>
+				<tr>
+					<th scope="col" style="width: 100px;">
+						Property Name</th>
+					<th scope="col">
+						Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<strong>baseUrl</strong></td>
+					<td>
+						<p>
+							The base URI to use for all relative URIs specified in this config.&nbsp; If baseUrl is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.&nbsp; Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.&nbsp; This property may specify a single URI or primary and override URIs as described in <strong>Override URIs.</strong></p>
+						<p>
+							Files and folders located under the folder specified by baseUrl are not scanned when the Aggregator builds the module dependency map used for <a>require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>paths</strong></td>
+					<td>
+						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to baseUrl, unless the URI starts with a "/" or specfies a protocol.&nbsp; Path entries may specify a single URI or primary and override URIs as described in <strong>Override URIs.&nbsp; </strong>If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>packages</strong></td>
+					<td>
+						Defines the packages for the application.&nbsp; A package can be assocated with a module name/prefix.&nbsp; The package config can specify the following properties for a specific package:
+						<ul>
+							<li>
+								<strong>name</strong>: The name of the package (used for the module name/prefix mapping)</li>
+							<li>
+								<strong>location</strong>: The location URI on the server. Locations are relative to the baseUrl configuration value, unless they contain a protocol or start with a front slash (/).&nbsp; Location entries may specify a single URI or primary and override URIs as described in <strong>Override URIs.&nbsp; </strong>If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</li>
+							<li>
+								<strong>main</strong>: The module id that should be used when someone does a require for the package.&nbsp; The default value is "./main", so only specify it if it differs from the default. Note that unlike <strong>location</strong>, which specifies the URI to a resource on the server, <strong>main</strong> specifies a module id that is mapped to a server resource using the defined <strong>paths</strong> and <strong>packages</strong>.&nbsp; It may specify a relative module id, in which case it is combined with the package name, or a non-relative module id, in which case it is used as specified.</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>aliases</strong></td>
+					<td>
+						Specifies an array of vector pairs with alias mappings.&nbsp; Each array entry is a two element array with the first element specifying the string to replace, and the second element specify the replacement.&nbsp; Two forms of alias mappings are supported.&nbsp; The first form is a simple string substitution mapping with the first entry specifying the string to replace and the second specifying the string to replace it with.&nbsp; For example:
+						<p>
+							<span style="font-family: courier new,courier,monospace;">aliases: [<br />
+							<br />
+							&nbsp;&nbsp;&nbsp; ["text", "dojo/text"]<br />
+							<br />
+							]</span></p>
+						<p>
+							The second form allows for regular expression pattern mapping and the specification of the replacement as a string or as a function, For replacement functions, the <span style="font-family:courier new,courier,monospace;">has()</span> function may be called to query the feature set specified in the request.&nbsp; Note that unlike the <span style="font-family:courier new,courier,monospace;">has()</span> function on the client, this <span style="font-family:courier new,courier,monospace;">has()</span> function returns either a boolean value, representing the value of the feature on the client after cooercing the value to a boolean type, or undefined if the feature was not specified in the request.</p>
+						<p>
+							<span style="font-family: courier new,courier,monospace;">aliases: [<br />
+							<br />
+							</span><span style="font-family:courier new,courier,monospace;">&nbsp;&nbsp;&nbsp; </span><span style="font-family: courier new,courier,monospace;">[</span><span style="font-family: courier new,courier,monospace;">/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]</span><br />
+							<br />
+							<span style="font-family: courier new,courier,monospace;">&nbsp;&nbsp;&nbsp; </span><span style="font-family: courier new,courier,monospace;">[/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]</span>,<br />
+							<br />
+							]</p>
+						<p>
+							Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.&nbsp; In general, server-side and client-side aliases should produce the same mappings.&nbsp; Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.&nbsp; Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.&nbsp; An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself. &nbsp; For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.&nbsp; This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.</p>
+						<p>
+							Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.</p>
+						<p>
+							In addition to the JavaScript variables defined in <strong>Scoped variables</strong> above, the following variables are defined and in scope and may be referenced by your alias resolver function:</p>
+						<ul>
+							<li>
+								has - function to test if a specified feature is defined in the feature set provided with the request</li>
+							<li>
+								&lt;user-defined&gt; - Any variables that you defined within your server-side config JavaScript and placed in global scope.</li>
+						</ul>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>depsIncludeBaseUrl</strong></td>
+					<td>
+						Optonal.&nbsp; If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>.&nbsp; If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.&nbsp; The default value is false.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>expires</strong></td>
+					<td>
+						Optional. Specifies the number of seconds in the future that cached responses in third-party caches should be validated by the server.&nbsp; Specifically, it specifies the value of the Cache-Control:max-age header that is returned with Aggregator responses.&nbsp; If this property is not specified, then no Cache-Control:max-age header is returned in the response.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>deps</strong></td>
+					<td>
+						Optional.&nbsp; This property is analogous to the client-side AMD config <strong>deps</strong> property, which specifies the modules that should be loaded before the application's require.callback method is called.&nbsp; On the server, this property is used to trim the list of expanded dependencies for all <a>require list expansions</a>.&nbsp; Any modules listed here, along with the nested dependencies of the listed modules, will be excluded from expanded require lists for all require() calls in the application.&nbsp; In general, the client-side and server-side AMD configs should both specify the same modules in the <strong>deps</strong> property, although, this is not a requirement.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>coerceUndefinedToFalse</strong></td>
+					<td>
+						If true, then the Aggregator will treat undefined features as if they were defined with a value of false. This applies to has.js feature trimming of javascript code. If this value is false, then has.js conditionals for undefined features are left unchanged. If the value is true, then conditionals involving undefined features are trimmed based on the value of the feature evaluating to false.&nbsp; The default value for this option is false.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>cacheBust</strong></td>
+					<td>
+						An arbitrary string specified by the application that is associated with the serialized meta-data for aggregator caches and the module dependency maps.&nbsp; When these data structures are de-serialized on server restarts, the saved value is compared against the value that is read from the current config, and if the values don't match, then the de-serialized data is discarded and the caches and dependency maps are deleted and rebuilt.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>notice</strong></td>
+					<td>
+						<p>
+							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every aggregator response.&nbsp; The notice text should be in the form of a JavaScript block comment.&nbsp; The Aggregator does not do any processing on the notice text.</p>
+						<p>
+							If the URI is relative, it is assumed to be relative to the location of the config file.</p>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						Aggregator extensions may support additional properties.&nbsp; For example, the <a>CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
+				</tr>
+			</tbody>
+		</table>
