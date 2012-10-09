@@ -1,0 +1,73 @@
+When the Aggregator bundle is activated, it registers a CommandProvider that responds to commands entered in the OSGi console beginning with the token 'aggregator'.  The CommandProvider supports the following commands:
+		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%">
+			<thead>
+				<tr>
+					<th scope="col" style="width: 350px;">
+						Command</th>
+					<th scope="col">
+						Description</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td style="width: 400px;">
+						<strong><code>aggregator help</code></strong></td>
+					<td>
+						Displays a list of Aggregator commands and their function</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator list</code></strong></td>
+					<td>
+						Lists the names of the currently active servlets.  In order for a servlet to be a member of this list, it must have been started.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator reloadconfig &lt;<em>servlet</em>&gt;</code></strong></td>
+					<td>
+						Reloads the server-side AMD config for the specified servlet.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator validatedeps &lt;<em>servlet</em>&gt; [clean] </code></strong></td>
+					<td>
+						Validates the module dependency graph by by scanning module last modified dates looking for new/removed/modified modules and updates the dependency graph as needed.&nbsp; If the clean parameter is specified, then the dependency graph is built from scratch and all the modules will be opened and parsed to determine each module's dependencies.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator getdeps &lt;<em>servlet</em>&gt; &lt;<em>module</em>&gt; [&lt;<em>feature list</em>&gt;]</code></strong></td>
+					<td>
+						Lists the expanded set of dependencies for the specified module on the specified servlet.&nbsp; If a feature list is specified, then the feature list will be used in resolving module dependency chains involving modules using the has! loader plugin.&nbsp; Features are specified as a comma separated list of feature names.&nbsp; If the feature name is preceded by a !, then the feature value is false, otherwise, the value is true.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator clearcache &lt;<em>servlet</em>&gt;</code></strong></td>
+					<td>
+						Clears the Aggregator cache for the specified servlet.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator dumpcache &lt;<em>servlet</em>&gt; &lt;<em>regexp</em>&gt;</code></strong></td>
+					<td>
+						Dumps details about the Aggregator cache for the specified servlet.&nbsp; If a regular expression is specified, then only cache entries matching the regular expression will be displayed.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code">aggregator getoptions &lt;servlet&gt;</span></strong></td>
+					<td>
+						Lists the currently defined Aggregator options and their values.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator setoption &lt;servlet&gt; &lt;<em>propname</em>&gt; &lt;<em>propvalue</em>&gt;</code></strong></td>
+					<td>
+						Sets the specified option to the specifaied value.&nbsp; The new value is persisted to aggregator.properties in the home directory of the user that launched the server, and so will persist across server restarts.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong><code>aggregator getoptions &lt;servlet&gt;</code></strong></td>
+					<td>
+						Displays the string representation of the evaluated <a href="The-Server-side-AMD-Config-file">server-side config</a></td>
+				</tr>
+			</tbody>
+		</table>
