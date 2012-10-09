@@ -81,24 +81,15 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 						<strong>aliases</strong></td>
 					<td>
 						Specifies an array of vector pairs with alias mappings.&nbsp; Each array entry is a two element array with the first element specifying the string to replace, and the second element specify the replacement.&nbsp; Two forms of alias mappings are supported.&nbsp; The first form is a simple string substitution mapping with the first entry specifying the string to replace and the second specifying the string to replace it with.&nbsp; For example:
-						<p>
-							<span style="font-family: courier new,courier,monospace;">aliases: [<br />
-							<br />
-							&nbsp;&nbsp;&nbsp; ["text", "dojo/text"]<br />
-							<br />
-							]</span></p>
-						<p>
-							The second form allows for regular expression pattern mapping and the specification of the replacement as a string or as a function, For replacement functions, the <span style="font-family:courier new,courier,monospace;">has()</span> function may be called to query the feature set specified in the request.&nbsp; Note that unlike the <span style="font-family:courier new,courier,monospace;">has()</span> function on the client, this <span style="font-family:courier new,courier,monospace;">has()</span> function returns either a boolean value, representing the value of the feature on the client after cooercing the value to a boolean type, or undefined if the feature was not specified in the request.</p>
-						<p>
-							<span style="font-family: courier new,courier,monospace;">aliases: [<br />
-							<br />
-							</span><span style="font-family:courier new,courier,monospace;">&nbsp;&nbsp;&nbsp; </span><span style="font-family: courier new,courier,monospace;">[</span><span style="font-family: courier new,courier,monospace;">/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]</span><br />
-							<br />
-							<span style="font-family: courier new,courier,monospace;">&nbsp;&nbsp;&nbsp; </span><span style="font-family: courier new,courier,monospace;">[/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]</span>,<br />
-							<br />
-							]</p>
-						<p>
-							Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.&nbsp; In general, server-side and client-side aliases should produce the same mappings.&nbsp; Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.&nbsp; Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.&nbsp; An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself. &nbsp; For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.&nbsp; This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.</p>
+<pre>aliases: [
+    ["text", "dojo/text"]
+]</pre>
+The second form allows for regular expression pattern mapping and the specification of the replacement as a string or as a function, For replacement functions, the <span style="font-family:courier new,courier,monospace;">has()</span> function may be called to query the feature set specified in the request.&nbsp; Note that unlike the <span style="font-family:courier new,courier,monospace;">has()</span> function on the client, this <span style="font-family:courier new,courier,monospace;">has()</span> function returns either a boolean value, representing the value of the feature on the client after cooercing the value to a boolean type, or undefined if the feature was not specified in the request.
+<pre>aliases: [
+    [/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]
+    [/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]
+]</pre>
+Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.&nbsp; In general, server-side and client-side aliases should produce the same mappings.&nbsp; Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.&nbsp; Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.&nbsp; An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself. &nbsp; For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.&nbsp; This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
 						<p>
 							Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.</p>
 						<p>
