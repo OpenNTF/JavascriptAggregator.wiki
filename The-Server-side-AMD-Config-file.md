@@ -1,5 +1,5 @@
 The server-side AMD configuration is a JavaScript object that closely mirrors the client-side AMD configuration as detailed on the [RequreJS](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/RequreJS) web site and defines the paths and packages that relate AMD module identifiers to JavaScript and other resources, however, instead of specifying web resources, the server-side AMD config specifies URIs to resources on the server.  The config file itself is specified as a resource URI.  If the URI is not absolute (i.e. protocol specified), then the it is assumed to reside in the OSGi bundle that contains the plugin.xml defining the servlet.
-Server-side resources are specified using Universal Resource Identifiers (URIs) as specified by the java.net.URI class.  JAGGR provides support for URIs using the standard **file** protocol for files that reside on the server's file system, and the non-standard, JAGGR defined, **namedbundleresource** protocol for resources residing in OSGi bundles.
+Server-side resources are specified using Universal Resource Identifiers (URIs) as specified by the java.net.URI class.  The Aggregator provides support for URIs using the standard **file** protocol for files that reside on the server's file system, and the non-standard, Aggregator defined, **namedbundleresource** protocol for resources residing in OSGi bundles.
 
 The URI to the server-side AMD config file is specified using the **config** [servlet init-param](servlet-init-params) in the <servlet> element defining the servlet.
 
@@ -9,11 +9,11 @@ The **namedbundleresource** protocol allows resources to be specified using the 
 
 <pre>namedbundleresource://org.dojo.dojo-1.7/dojo</pre>
 
-which specifies the resource path **dojo** within the OSGi bundle with the symbolic name **org.dojo.dojo-1.7**.  URIs specified using the **namedbundleresource** protocol are not universal because multiple resources residing in different bundles using the same symbolic name may exist, and which resource the URI resolves to depends on the behavior of the OSGi class loader as it relates to resolving bundles.  This ambiguity violates the rules governing URIs.  It is, never the less, convenient to be able to specify resources that reside in named bundles using the URI syntax, so JAGGR supports the use of the **namedbundleresource** protocol for URIs specified within the server-side AMD config file.  The ambiguity around which bundle to use is dealt with by ensuring that the class loader of the application's bundle (the bundle containing the plugin.xml defining the servlet) is always used to load the bundle whose name is specified in the host part of the URI.
+which specifies the resource path **dojo** within the OSGi bundle with the symbolic name **org.dojo.dojo-1.7**.  URIs specified using the **namedbundleresource** protocol are not universal because multiple resources residing in different bundles using the same symbolic name may exist, and which resource the URI resolves to depends on the behavior of the OSGi class loader as it relates to resolving bundles.  This ambiguity violates the rules governing URIs.  It is, never the less, convenient to be able to specify resources that reside in named bundles using the URI syntax, so the Aggregator supports the use of the **namedbundleresource** protocol for URIs specified within the server-side AMD config file.  The ambiguity around which bundle to use is dealt with by ensuring that the class loader of the application's bundle (the bundle containing the plugin.xml defining the servlet) is always used to load the bundle whose name is specified in the host part of the URI.
 
 ## Other URI protocols
 
-JAGGR may be extended using the **com.ibm.jaggr.service.resourcefactory** extension point to support additional URI protocols, providing the ability to extend support to include resources residing within jar files, databases, etc.  The default **file** and **namedbundleresource** protocols are supported using classes that implement this extension.
+The Aggregator may be extended using the **com.ibm.jaggr.service.resourcefactory** extension point to support additional URI protocols, providing the ability to extend support to include resources residing within jar files, databases, etc.  The default **file** and **namedbundleresource** protocols are supported using classes that implement this extension.
 
 ## Variable property substitution
 
@@ -24,7 +24,7 @@ Strings of the form ${property-name} may appear anywhere within the config JavaS
 When the server-side config javascript is being evaluated, the following JavaScript variables are defined and in scope, and may be referenced by JavaScript expressions in your config:
 <dl>
 <dt>initParams</dt><dd>An object of the name-value pairs defined in the <a href="servlet-init-params">servlet-init-params</a></dd>
-<dt>options<dt><dd>An object of the name-value pairs defined in the <a href="JAGGR-Options">JAGGR Options</a></dd>
+<dt>options<dt><dd>An object of the name-value pairs defined in the Aggregator <a href="Options">options</a></dd>
 <dt>headers</dt><dd>An object of the name-value pairs specified in the bundle manifest for the contributing bundle (i.e. the bundle that instantiated the servlet)</dd>
 <dt>console</dt><dd>An object containing logging methods such as error, warn, info and log.  These methods can be used to write messages to the server logs from javascript code in the config</dd>
 </dl>
@@ -52,7 +52,7 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 						<p>
 							The base URI to use for all relative URIs specified in this config.&nbsp; If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.&nbsp; Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.&nbsp; This property may specify a single URI or primary and override URIs as described in <strong>Override URIs.</strong></p>
 						<p>
-							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when JAGGR builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
+							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
 					</td>
 				</tr>
 				<tr>
@@ -106,7 +106,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>depsIncludeBaseUrl</strong></td>
 					<td>
-						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when JAGGR builds the module dependency map used for <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>.&nbsp; If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.&nbsp; The default value is false.</td>
+						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>.&nbsp; If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.&nbsp; The default value is false.</td>
 				</tr>
 				<tr>
 					<td>
