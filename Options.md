@@ -74,3 +74,12 @@ The following options may be specified in the properties file, or set while the 
 			</tr>
 		</tbody>
 	</table>
+In addition to the options listed above, Aggregator extension may define their own options that they support.
+
+## Related console commands
+
+The Aggregator supports the following [console commands](Console-commands) relating to server options:
+
+`aggregator getoptions` - Lists the currently defined options and their values.
+
+<code>aggregator setoption <i>&lt;propname&gt; &lt;propvalue&gt;</i></code> - Persistently sets the specified option to the specified value (aggregator.properties is updated)
