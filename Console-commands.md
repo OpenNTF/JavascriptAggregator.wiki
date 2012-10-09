@@ -71,3 +71,4 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 				</tr>
 			</tbody>
 		</table>
+_Note: some implementations of the OSGi servlet bridge delay activation of servlet bundles until after the first HTTP request directed to the servlet is received.  If the aggregator does not seem to be responding to console commands, try sending a request to an aggregator servlet to activate the bundle.  Alternatively, you can use the start console command to activate the aggregator._
