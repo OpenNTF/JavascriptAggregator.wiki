@@ -1,5 +1,4 @@
-
-JAGGR will consolidate requests for i18n resources based on the available locales.  If a request is made for a non-locale specific resource (e.g. dijit/nls/common), then JAGGR will include in the response the locale specific versions of the resource for the locales specified in the request.
+The Aggregator will consolidate requests for i18n resources based on the available locales.  If a request is made for a non-locale specific resource (e.g. dijit/nls/common), then the Aggregator will include in the response the locale specific versions of the resource for the locales specified in the request.
 
 i18n resources are assumed to reside in a directory named nls, with default resources residing in the nls directory and locale specific resources located in directories under the nls directory where the directory names are the same as the locale names.
 
