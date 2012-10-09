@@ -1,7 +1,7 @@
 The server-side AMD configuration is a JavaScript object that closely mirrors the client-side AMD configuration as detailed on the [RequreJS](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/RequreJS) web site and defines the paths and packages that relate AMD module identifiers to JavaScript and other resources, however, instead of specifying web resources, the server-side AMD config specifies URIs to resources on the server.  The config file itself is specified as a resource URI.  If the URI is not absolute (i.e. protocol specified), then the it is assumed to reside in the OSGi bundle that contains the plugin.xml defining the servlet.
 Server-side resources are specified using Universal Resource Identifiers (URIs) as specified by the java.net.URI class.  JAGGR provides support for URIs using the standard **file** protocol for files that reside on the server's file system, and the non-standard, JAGGR defined, **namedbundleresource** protocol for resources residing in OSGi bundles.
 
-The URI to the server-side AMD config file is specified using the **config** [servlet init-param]() in the <servlet> element defining the servlet.
+The URI to the server-side AMD config file is specified using the **config** [servlet init-param](wiki/servlet-init-params) in the <servlet> element defining the servlet.
 
 ## The namedbundleresource protocol
 
