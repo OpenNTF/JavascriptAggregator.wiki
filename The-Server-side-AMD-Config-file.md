@@ -148,3 +148,58 @@ Server-side aliases are provided in support of client-side aliases, which are su
 				</tr>
 			</tbody>
 		</table>
+## Config file example
+<pre>
+{
+    /*
+     * Paths are relative the WebContent folder of the bundle containing this config.
+     */
+    baseUrl: ['WebContent', '${MYAPP_CUSTOMIZATIONS}'],
+   
+    packages: [
+        {
+            name: 'dojo',
+            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dojo', 'dojo'],
+            lib: '.'
+        },
+        {
+            name: 'dijit',
+            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dijit', 'dijit'],
+            lib: '.'
+        },
+
+        {
+            name: 'dojox',
+            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dojox', 'dojox'],
+            lib: '.'
+        }
+    ],
+
+    paths: {
+        "css": "js/css"   // uses override path derived from baseUrl (i.e. ${MYAPP_CUSTOMIZATIONS}/js/css)
+    },
+    expires: 3153600,
+    cacheBust: headers["Bundle-Version"]
+}
+</pre>
+## Defining JavaScript variables that may be referenced by alias resolver functions
+
+The following example shows how you can define a JavaScript function that can later be called from within an alias resolver function:
+<pre>
+(function() {
+    /* Define transform function in global scope */
+    function transform(a, b, c) {
+        a+(has("foo")?"/foo/":(has("bar")?"/bar/":c))+b
+    };
+
+    return {
+        baseUrl: '...',
+   
+        packages: [...],
+
+        aliases: [
+            [/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return transform($1, $2, '/backend/');}],
+        ],
+    };
+})();
+</pre>
