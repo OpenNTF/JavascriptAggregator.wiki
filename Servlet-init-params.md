@@ -1,5 +1,4 @@
 Servlet specific options may be specified using servlet init-params in the plugin.xml used to define the servlet as in the following example:
-<span style="color:red">
 <pre>
     &lt;extension point="org.eclipse.equinox.http.registry.servlets"&gt;
         &lt;servlet alias="/testaggr" class="<strong>com.ibm.jaggr.service.impl.AggregatorImpl</strong>"&gt;
@@ -7,7 +6,6 @@ Servlet specific options may be specified using servlet init-params in the plugi
         &lt;/servlet&gt;
     &lt;/extension&gt;
 </pre>
-</span>
 JAGGR supports the following servlet init-params:
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
 			<thead>
