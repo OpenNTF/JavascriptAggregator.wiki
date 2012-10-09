@@ -6,7 +6,7 @@ Servlet specific options may be specified using servlet init-params in the plugi
         &lt;/servlet&gt;
     &lt;/extension&gt;
 </pre>
-JAGGR supports the following servlet init-params:
+The Aggregator supports the following servlet init-params:
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
 			<thead>
 				<tr>
@@ -27,19 +27,19 @@ JAGGR supports the following servlet init-params:
 					<td>
 						<strong>modulebuilders</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.modulebuilders </strong>extension point that is used by the application.&nbsp; More than one <strong>modulebuilders</strong> init-param may be specified.&nbsp; If none are specified, then the <strong>default.modulebuilders </strong>extension defined in JAGGR's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of module builder extensions.</td>
+						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.modulebuilders </strong>extension point that is used by the application.&nbsp; More than one <strong>modulebuilders</strong> init-param may be specified.&nbsp; If none are specified, then the <strong>default.modulebuilders </strong>extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of module builder extensions.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>resourcefactories</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.resourcefactries </strong>extension point that is used by the application.&nbsp; More than one <strong>resourcefactories </strong>extension may be specified.&nbsp; If none are specified, then the <strong>default.modulebilders</strong> extension defined in JAGGR's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of resource factory extensions.</td>
+						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.resourcefactries </strong>extension point that is used by the application.&nbsp; More than one <strong>resourcefactories </strong>extension may be specified.&nbsp; If none are specified, then the <strong>default.modulebilders</strong> extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of resource factory extensions.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>httptransport</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.httptransport </strong>extension point that is used by the application.&nbsp; If not specified, the <strong>dojo.httptransport</strong> extension defined in JAGGR's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of http transport extensions.</td>
+						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.httptransport </strong>extension point that is used by the application.&nbsp; If not specified, the <strong>dojo.httptransport</strong> extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of http transport extensions.</td>
 				</tr>
 				<tr>
 					<td>
