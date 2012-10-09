@@ -34,6 +34,7 @@ When the server-side config javascript is being evaluated, the following JavaScr
 The **baseUrl**, **paths** and **location** properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
 ## Config properties
+&nbsp;
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%; margin-bottom: 1em;">
 			<thead>
 				<tr>
@@ -49,9 +50,9 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 						<strong>baseUrl</strong></td>
 					<td>
 						<p>
-							The base URI to use for all relative URIs specified in this config.&nbsp; If baseUrl is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.&nbsp; Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.&nbsp; This property may specify a single URI or primary and override URIs as described in <strong>Override URIs.</strong></p>
+							The base URI to use for all relative URIs specified in this config.&nbsp; If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.&nbsp; Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.&nbsp; This property may specify a single URI or primary and override URIs as described in <strong>Override URIs.</strong></p>
 						<p>
-							Files and folders located under the folder specified by baseUrl are not scanned when the Aggregator builds the module dependency map used for <a>require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
+							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when JAGGR builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
 					</td>
 				</tr>
 				<tr>
