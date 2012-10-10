@@ -16,3 +16,4 @@ You can build any of the projects by right clicking on it and choosing:
  2. Create a fork of this project and obtain the url for your fork (standard GitHub stuff)
  3. Right click -> Import...  
 ![Import](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/import.png)
+ 4. 
