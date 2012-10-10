@@ -1,4 +1,4 @@
-We primarily use [eclipse](http://www.eclipse.org)(Indigo) when developing this project.  We use [maven](http://maven.apache.org/guides/getting-started/index.html) to build it with the [m2e](http://eclipse.org/m2e) plugin in eclipse.
+We primarily use [eclipse](http://www.eclipse.org)(Indigo) when developing this project.  We use [maven](http://maven.apache.org/guides/getting-started/index.html) to build it with the [m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit) plugins in eclipse.
 
 The project root consists of 3 child maven projects:
  1. `jaggr-service` - The aggregator.
@@ -9,3 +9,10 @@ Once all of the maven projects are imported into your workspace, you should buil
 
 You can build any of the projects by right clicking on it and choosing:
 `Run As -> Maven build`
+
+## Getting the source code (under construction)
+*Note: These instructions may vary slightly over time.*
+ 1. Ensure that you've installed [m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit).
+ 2. Create a fork of this project and obtain the url for your fork (standard GitHub stuff)
+ 3. Right click -> Import...  
+![Import](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/import.png)
