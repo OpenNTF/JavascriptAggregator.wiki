@@ -19,3 +19,8 @@ You can build any of the projects by right clicking on it and choosing:
  4. Choose **Git -> Projects from Git**, **Next**, then **URI**
  5. Fill in the info from step 2 and click **Next**  
 ![git](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/git.png)
+ 6. Chose the options that suit you on the next few screens
+ 7. When you get to the project import screen, choose to import the existing project  
+![gitwizard](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/gitwizard.png)
+ 8. Select the **jaggr** project and choose finish. You should now have the jaggr project in your workspace.
+ 9. Right click on the jaggr project and choose **Import...** then **Maven -> Existing Maven Projects** 
