@@ -61,7 +61,7 @@ URL length considerations
 
 Depending on the size and complexity of the application, and what frameworks are employed, the size of the feature list on the client may become significant.  This can present challenges when trying to squeeze the feature list, together with the requested module names, into the URL without exceeding the maximum URL length.  The Aggregator provides a couple of options for dealing with this constraint.
 
-## Sending the feature list in a cookie <a name="feature-list-cookie></a>
+## Sending the feature list in a cookie <a name="feature-list-cookie"></a>
 
 The Aggregator provides the ability to utilize a browser cookie for sending the feature list to the server when requesting modules, freeing up space in the URL to specify modules.  To employ this capability, simply require the module "combo/featureCookie" in your initial require call or in the deps property of your client-side AMD loader config.  When this module is loaded, the feature list will be sent to the server in a cookie named has for all Aggregator requests.  In order to ensure cache coherency, an MD5 hash of the cookie is included in the URL using the hashash query arg.  The "combo/featureCookie" module depends on the "dojo/cookie" and "dojox/md5" modules.
 
