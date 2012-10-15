@@ -17,4 +17,5 @@ You can build any of the projects by right clicking on it and choosing:
  3. Right click -> Import...  
 ![Import](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/import.png)
  4. Choose **Git -> Projects from Git**, **Next**, then **URI**
- 5. 
+ 5. Fill in the info from step 2 and click **Next**  
+![git](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/git.png)
