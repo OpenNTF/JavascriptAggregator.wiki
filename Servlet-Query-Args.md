@@ -55,7 +55,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>opt</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>optimize</strong> <a href="">loader extension config</a> property.  Values may be one of <code>simple</code>, <code>whitespace</code>, or <code>none</code>.</td>
+					This query arg corresponds to the <strong>optimize</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>simple</code>, <code>whitespace</code>, or <code>none</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -67,7 +67,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>re</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>expandRequire </strong><a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/The%20loader%20extension%20config" lconnwikimacro="wikilink" lconnwikiparamwikipage="The loader extension config">loader extension config</a> property.&nbsp; Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>.</td>
+					This query arg corresponds to the <strong>expandRequire</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -79,7 +79,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>en</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>exportNames </strong><a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/The%20loader%20extension%20config" lconnwikimacro="wikilink" lconnwikiparamwikipage="The loader extension config">loader extension config</a> property. Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>.</td>
+					This query arg corresponds to the <strong>exportNames</strong><a href="The-loader-extension-config"></a> property. Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
