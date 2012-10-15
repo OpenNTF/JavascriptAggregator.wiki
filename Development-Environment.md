@@ -12,7 +12,7 @@ You can build any of the projects by right clicking on it and choosing:
 
 ## Getting the source code (under construction)
 *Note: These instructions may vary slightly over time.*
- 1. Ensure that you've installed [m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit).
+ 1. Ensure that you've installed [m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit).  These should both be contained in the default repository for eclipse.
  2. Create a fork of this project and obtain the url for your fork (standard GitHub stuff)
  3. Right click -> Import...  
 ![Import](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/import.png)
