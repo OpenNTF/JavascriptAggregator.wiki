@@ -127,7 +127,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>configVarName</strong></td>
 				<td>
-					Specifies the name of the config var used for the loader config.&nbsp; The default is "require".&nbsp; This parameter may be used to specify an alternate config var name if something other than "require" is used.&nbsp; This information is needed only for the initial request that loads the loader config and the loader.&nbsp; It is used to help the aggregator locate the loader config <strong>deps</strong> property so that it can expand the module list specified in the <strong>deps</strong> property to include nested dependencies.&nbsp; See <a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion" lconnwikimacro="wikilink" lconnwikiparamwikipage="Require list expansion">Require list expansion</a> for more details.</td>
+					Specifies the name of the config var used for the loader config.  The default is <strong>require</strong>.  This parameter may be used to specify an alternate config var name if something other than <strong>require</strong> is used.  This information is needed only for the initial request that loads the loader config and the loader.  It is used to help the Aggregator locate the loader config <strong>deps</strong> property so that it can expand the module list specified in the <strong>deps</strong> property to include nested dependencies.  See <a href="Require-list-expansion">Require list expansion</a> for more details.</td>
 				<td>
 					&nbsp;</td>
 			</tr>
@@ -135,7 +135,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>inlineImports</strong></td>
 				<td>
-					A debugging aid to disable inlining of CSS imports for the request.&nbsp; See <a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/CSS%20Optimizations" lconnwikimacro="wikilink" lconnwikiparamwikipage="CSS Optimizations">CSS Optimizations</a>.&nbsp; Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>, although specifying <span style="font-family:courier new,courier,monospace;">"true" <span style="font-family:arial,helvetica,sans-serif;">or <span style="font-family:courier new,courier,monospace;">"1" <span style="font-family:arial,helvetica,sans-serif;">has the same effect as not specifying anything.</span></span></span></span></td>
+					A debugging aid to disable inlining of CSS imports for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code>has the same effect as not specifying anything.</td>
 				<td>
 					<p>
 						default.modulebuilders</p>
@@ -147,7 +147,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>inlineImages</strong></td>
 				<td>
-					A debugging aid to disable inlining of images in CSS files for the request.&nbsp; See <a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/CSS%20Optimizations" lconnwikimacro="wikilink" lconnwikiparamwikipage="CSS Optimizations">CSS Optimizations</a>.&nbsp; Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>, although specifying <span style="font-family:courier new,courier,monospace;">"true" <span style="font-family:arial,helvetica,sans-serif;">or <span style="font-family:courier new,courier,monospace;">"1" <span style="font-family:arial,helvetica,sans-serif;">has the same effect as not specifying anything.</span></span></span></span></td>
+					A debugging aid to disable inlining of images in CSS files for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>  Values may be one of <code>true</code>,<code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code> has the same effect as not specifying anything.</td>
 				<td>
 					<p>
 						default.modulebuilders</p>
