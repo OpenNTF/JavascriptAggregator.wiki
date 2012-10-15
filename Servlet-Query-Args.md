@@ -91,7 +91,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>fn</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>showFilenames</strong> <a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/The%20loader%20extension%20config" lconnwikimacro="wikilink" lconnwikiparamwikipage="The loader extension config">loader extension config</a> property.&nbsp; Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>.</td>
+					This query arg corresponds to the <strong>showFilenames</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -103,7 +103,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>nc</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the<span style="font-weight: bold;"> noCache</span> <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/The%20loader%20extension%20config">loader extension config</a> property.&nbsp; Values may be one of <span style="font-family: courier new,courier,monospace;">"true"<span style="font-family: arial,helvetica,sans-serif;">,</span> "false"<span style="font-family: arial,helvetica,sans-serif;">,</span> "1" </span>or <span style="font-family: courier new,courier,monospace;">"0"</span>.</td>
+					This query arg corresponds to the <strong>noCache</code> <a href="The-loader-extension-config"> property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -112,13 +112,13 @@ Some query args have short-name aliases that are used by the transport when it g
 					<strong>required</strong></td>
 				<td>
 					<p>
-						Specifies a comma delimited list of module names.&nbsp; These modules, together with all of the modules' dependencies that do not specify a loader plugin, will be included in the response.&nbsp; The Aggregator never processes loader plugins (except for the has! plugin), so any expanded dependencies that specify a loader plugin will need to be resolved by the loader on the client and will require additional, loader generated, requests.&nbsp;</p>
+						Specifies a comma delimited list of module names.  These modules, together with all of the modules' dependencies that do not specify a loader plugin, will be included in the response.  The Aggregator never processes loader plugins (except for the has! plugin), so any expanded dependencies that specify a loader plugin will need to be resolved by the loader on the client and will require additional, loader generated, requests.</p>
 					<p>
-						This feature is provided for use by application generated URLs that load the AMD loader and loader config.&nbsp; It is never used in Aggregator generated URLs.&nbsp; Its purpose is to provide the ability to load, together with the loader itself, a bootstrap layer of modules for the application.</p>
+						This feature is provided for use by application generated URLs that load the AMD loader and loader config.  It is never used in Aggregator generated URLs.  Its purpose is to provide the ability to load, together with the loader itself, a bootstrap layer of modules for the application.</p>
 					<p>
-						If you require any modules loaded in this manner to be resolved before the first loader generated requests are sent to the aggregator (for example, a feature sniffing module that defines the feature set used by the application), then that module's expanded dependencies should not include anything that specifies a loader plugin, otherwise, the dependencies for the required module will not be satisfied with the initial request and additional, loader generated, requests will be needed before the required module can be initialized.&nbsp; The one exception to this rule is the has! plugin will be evaluated if the specified feature is contained in the feature set provided with the request.&nbsp; If a module id uses the has plugin with a feature that is not included in the feature set provided with the request, then the referenced module will not be loaded and additional, loader generated, requests may be needed to satisfy the module's dependencies.&nbsp; An easy way to determine the expanded dependencies for a module is to use the <span style="font-family: courier new,courier,monospace;">"aggregator getdeps" <a href="/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Console%20Commands" lconnwikimacro="wikilink" lconnwikiparamwikipage="Console Commands">console command</a><span style="font-family: arial,helvetica,sans-serif;">. </span></span></p>
+						If you require any modules loaded in this manner to be resolved before the first loader generated requests are sent to the Aggregator (for example, a feature sniffing module that defines the feature set used by the application), then that module's expanded dependencies should not include anything that specifies a loader plugin, otherwise, the dependencies for the required module will not be satisfied with the initial request and additional, loader generated, requests will be needed before the required module can be initialized.  The one exception to this rule is the has! plugin will be evaluated if the specified feature is contained in the feature set provided with the request.  If a module id uses the has plugin with a feature that is not included in the feature set provided with the request, then the referenced module will not be loaded and additional, loader generated, requests may be needed to satisfy the module's dependencies.  An easy way to determine the expanded dependencies for a module is to use the <code>aggregator getdeps <a href="Console-commands">console command</a>.</p>
 					<p>
-						The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg.&nbsp;</p>
+						The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg.</p>
 				</td>
 				<td>
 					dojo.httptransport</td>
