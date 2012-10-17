@@ -10,7 +10,7 @@ Once all of the maven projects are imported into your workspace, you should buil
 You can build any of the projects by right clicking on it and choosing:
 **Run As -> Maven build**
 
-## Getting the source code (under construction)
+## Getting the source code
 *Note: These instructions may vary slightly over time.*
  1. Ensure that you've installed [egit](http://www.eclipse.org/egit) and [jgit](http://www.jgit.org) too if you don't have git installed on your machine.  
 You will also need to install [m2e](http://eclipse.org/m2e).  We've had the best luck installing at least version 1.2 from [the repository listed on the m2e site](http://eclipse.org/m2e/download).
@@ -26,3 +26,6 @@ You will also need to install [m2e](http://eclipse.org/m2e).  We've had the best
  8. Select the **jaggr** project and choose finish. You should now have the jaggr project in your workspace.
  9. Right click on the jaggr project and choose **Import...** then **Maven -> Existing Maven Projects** 
  10. Select the **jaggr-service**, **jaggr-sample**, and **jaggr-sample-dojo** projects and click finish.
+
+ ## Building the source code (under construction)
+  1. 
