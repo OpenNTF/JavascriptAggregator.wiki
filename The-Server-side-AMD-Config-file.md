@@ -19,7 +19,7 @@ The Aggregator may be extended using the [com.ibm.jaggr.service.resourcefactory]
 
 Strings of the form ${_property-name_} may appear anywhere within the config JavaScript and will be replaced with the value of the named property.  The value is obtained by calling BundleContext.getPropery() using the BundleContext of the contributing bundle, or if the named property is not defined there, then by calling any registered OSGi services that support the **com.ibm.jaggr.service.IVariableResolver** interface.  Variable property substitution is performed before script evaluation.  If a value cannot be found for a named property, then the string is left un-modified.
 
-## Scoped variables
+## <a id="scopedvars"></a>Scoped variables
 
 When the server-side config javascript is being evaluated, the following JavaScript variables are defined and in scope, and may be referenced by JavaScript expressions in your config:
 <dl>
@@ -29,12 +29,12 @@ When the server-side config javascript is being evaluated, the following JavaScr
 <dt>console</dt><dd>An object containing logging methods such as error, warn, info and log.  These methods can be used to write messages to the server logs from javascript code in the config</dd>
 </dl>
 
-## <a id="override"></>Override URIs
+## <a id="override"></a>Override URIs
 
 The **baseUrl**, **paths** and **location** properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
 ## Config properties
-
+&nbsp;
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%; margin-bottom: 1em;">
 			<thead>
 				<tr>
@@ -50,8 +50,8 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 						<strong>baseUrl</strong></td>
 					<td>
 						<p>
-							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <strong>Override URIs.</strong></p>
-						<p>
+							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="override">Override URIs.</a>
+
 							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
 					</td>
 				</tr>
@@ -59,7 +59,7 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 					<td>
 						<strong>paths</strong></td>
 					<td>
-						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to baseUrl, unless the URI starts with a "/" or specfies a protocol.  Path entries may specify a single URI or primary and override URIs as described in [Override URIs](#overrride).  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</td>
+						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to baseUrl, unless the URI starts with a "/" or specfies a protocol.  Path entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</td>
 				</tr>
 				<tr>
 					<td>
@@ -89,11 +89,11 @@ The second form allows for regular expression pattern mapping and the specificat
     [/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]
     [/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]
 ]</pre>
-Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.&nbsp; This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
+Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.  This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
 						<p>
 							Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.</p>
 						<p>
-							In addition to the JavaScript variables defined in <strong>Scoped variables</strong> above, the following variables are defined and in scope and may be referenced by your alias resolver function:</p>
+							In addition to the JavaScript variables defined in <a href="#scopedvars">Scoped variables</a> above, the following variables are defined and in scope and may be referenced by your alias resolver function:</p>
 						<ul>
 							<li>
 								has - function to test if a specified feature is defined in the feature set provided with the request</li>
@@ -106,31 +106,31 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>depsIncludeBaseUrl</strong></td>
 					<td>
-						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>.&nbsp; If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.&nbsp; The default value is false.</td>
+						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>.  If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.  The default value is false.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>expires</strong></td>
 					<td>
-						Optional. Specifies the number of seconds in the future that cached responses in third-party caches should be validated by the server.&nbsp; Specifically, it specifies the value of the Cache-Control:max-age header that is returned with Aggregator responses.&nbsp; If this property is not specified, then no Cache-Control:max-age header is returned in the response.</td>
+						Optional. Specifies the number of seconds in the future that cached responses in third-party caches should be validated by the server.  Specifically, it specifies the value of the Cache-Control:max-age header that is returned with Aggregator responses.  If this property is not specified, then no Cache-Control:max-age header is returned in the response.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>deps</strong></td>
 					<td>
-						Optional.&nbsp; This property is analogous to the client-side AMD config <strong>deps</strong> property, which specifies the modules that should be loaded before the application's require.callback method is called.&nbsp; On the server, this property is used to trim the list of expanded dependencies for all <a>require list expansions</a>.&nbsp; Any modules listed here, along with the nested dependencies of the listed modules, will be excluded from expanded require lists for all require() calls in the application.&nbsp; In general, the client-side and server-side AMD configs should both specify the same modules in the <strong>deps</strong> property, although, this is not a requirement.</td>
+						Optional.  This property is analogous to the client-side AMD config <strong>deps</strong> property, which specifies the modules that should be loaded before the application's require.callback method is called.  On the server, this property is used to trim the list of expanded dependencies for all <a>require list expansions</a>.  Any modules listed here, along with the nested dependencies of the listed modules, will be excluded from expanded require lists for all require() calls in the application.  In general, the client-side and server-side AMD configs should both specify the same modules in the <strong>deps</strong> property, although, this is not a requirement.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>coerceUndefinedToFalse</strong></td>
 					<td>
-						If true, then the Aggregator will treat undefined features as if they were defined with a value of false. This applies to has.js feature trimming of javascript code. If this value is false, then has.js conditionals for undefined features are left unchanged. If the value is true, then conditionals involving undefined features are trimmed based on the value of the feature evaluating to false.&nbsp; The default value for this option is false.</td>
+						If true, then the Aggregator will treat undefined features as if they were defined with a value of false. This applies to has.js feature trimming of javascript code. If this value is false, then has.js conditionals for undefined features are left unchanged. If the value is true, then conditionals involving undefined features are trimmed based on the value of the feature evaluating to false.  The default value for this option is false.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>cacheBust</strong></td>
 					<td>
-						An arbitrary string specified by the application that is associated with the serialized meta-data for Aggregator caches and the module dependency maps.&nbsp; When these data structures are de-serialized on server restarts, the saved value is compared against the value that is read from the current config, and if the values don't match, then the de-serialized data is discarded and the caches and dependency maps are deleted and rebuilt.</td>
+						An arbitrary string specified by the application that is associated with the serialized meta-data for Aggregator caches and the module dependency maps.  When these data structures are de-serialized on server restarts, the saved value is compared against the value that is read from the current config, and if the values don't match, then the de-serialized data is discarded and the caches and dependency maps are deleted and rebuilt.</td>
 				</tr>
 				<tr>
 					<td>
