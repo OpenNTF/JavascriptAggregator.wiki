@@ -1,4 +1,4 @@
-The Aggregator will remove code that is not needed for a particular request from JavaScript modules in order to minimize their size.  How does the Aggregator decide if code is not needed?  By scanning the code for has.js feature tests and removing the unneeded code based on the feature set specified in the request.  The HTTP transport plug-in extension is responsible for passing along the feature set specified on the browser in the request.  The default HTTP transport does this by encoding the feature set in the URL as a query arg, or optionally specifying it in a cookie in order to conserve URL space for specifying modules. 
+The Aggregator will remove code that is not needed for a particular request from JavaScript modules in order to minimize their size.  How does the Aggregator decide if code is not needed?  By scanning the code for [has.js](http://davidwalsh.name/hasjs) feature tests and removing the unneeded code based on the feature set specified in the request.  The HTTP transport plug-in extension is responsible for passing along the feature set specified on the browser in the request.  The default HTTP transport does this by encoding the feature set in the URL as a query arg, or optionally specifying it in a cookie in order to conserve URL space for specifying modules. 
 
 ## Has.js Feature Detection
 
@@ -63,8 +63,8 @@ Depending on the size and complexity of the application, and what frameworks are
 
 ## <a id="feature-list-cookie"></a>Sending the feature list in a cookie
 
-The Aggregator provides the ability to utilize a browser cookie for sending the feature list to the server when requesting modules, freeing up space in the URL to specify modules.  To employ this capability, simply require the module "combo/featureCookie" in your initial require call or in the deps property of your client-side AMD loader config.  When this module is loaded, the feature list will be sent to the server in a cookie named has for all Aggregator requests.  In order to ensure cache coherency, an MD5 hash of the cookie is included in the URL using the hashash query arg.  The "combo/featureCookie" module depends on the "dojo/cookie" and "dojox/md5" modules.
+The Aggregator provides the ability to utilize a browser cookie for sending the feature list to the server when requesting modules, freeing up space in the URL to specify modules.  To employ this capability, simply require the module "combo/featureCookie" in your initial require call or in the **deps** property of your client-side AMD loader config.  When this module is loaded, the feature list will be sent to the server in a cookie named has for all Aggregator requests.  In order to ensure cache coherency, an MD5 hash of the cookie is included in the URL using the **hashash** query arg.  The "combo/featureCookie" module depends on the "dojo/cookie" and "dojox/md5" modules.
 
 ## Filtering the feature list
 
-You can also limit the size of the feature list that is sent to the server by providing a filter function using the featureFilter property of the loader extension config
+You can also limit the size of the feature list that is sent to the server by providing a filter function using the featureFilter property of the [loader extension config](The-loader-extension-config)
