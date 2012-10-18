@@ -51,7 +51,7 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 					<td>
 							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs.</a>
 &nbsp;
-							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
+							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.
 					</td>
 				</tr>
 				<tr>
@@ -89,10 +89,10 @@ The second form allows for regular expression pattern mapping and the specificat
     [/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]
 ]</pre>
 Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in <a href="Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/Require%20list%20expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.  This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
-						<p>
-							Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.</p>
-						<p>
-							In addition to the JavaScript variables defined in <a href="#scopedvars">Scoped variables</a> above, the following variables are defined and in scope and may be referenced by your alias resolver function:</p>
+						
+							Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.
+						
+							In addition to the JavaScript variables defined in <a href="#scopedvars">Scoped variables</a> above, the following variables are defined and in scope and may be referenced by your alias resolver function:
 						<ul>
 							<li>
 								has - function to test if a specified feature is defined in the feature set provided with the request</li>
@@ -135,19 +135,20 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>notice</strong></td>
 					<td>
-						<p>
-							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.  The notice text should be in the form of a JavaScript block comment.  The Aggregator does not do any processing on the notice text.</p>
-						<p>
-							If the URI is relative, it is assumed to be relative to the location of the config file.</p>
+							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.  The notice text should be in the form of a JavaScript block comment.  The Aggregator does not do any processing on the notice text.
+						
+							If the URI is relative, it is assumed to be relative to the location of the config file.
 					</td>
 				</tr>
 				<tr>
 					<td colspan="2">
-						Aggregator extensions may support additional properties.  For example, the <a>CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
+						Aggregator extensions may support additional properties.  For example, the <a href="CSS-Optimizations">CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
 				</tr>
 			</tbody>
 		</table>
-## Config file example
+
+<h2>Config file example</h2>
+
 <pre>
 {
     /*
@@ -158,18 +159,18 @@ Server-side aliases are provided in support of client-side aliases, which are su
     packages: [
         {
             name: 'dojo',
-            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dojo', 'dojo'],
+            location: ['namedbundleresource://org.dojo-1.8.res/WebContent/dojo', 'dojo'],
             lib: '.'
         },
         {
             name: 'dijit',
-            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dijit', 'dijit'],
+            location: ['namedbundleresource://org.dojo-1.8.res/WebContent/dijit', 'dijit'],
             lib: '.'
         },
 
         {
             name: 'dojox',
-            location: ['namedbundleresource://org.dojo-1.7.res/WebContent/dojox', 'dojox'],
+            location: ['namedbundleresource://org.dojo-1.8.res/WebContent/dojox', 'dojox'],
             lib: '.'
         }
     ],
