@@ -49,9 +49,8 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 					<td>
 						<strong>baseUrl</strong></td>
 					<td>
-						<p>
-							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="override">Override URIs.</a>
-
+							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs.</a>
+&nbsp;
 							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.</p>
 					</td>
 				</tr>
@@ -137,14 +136,14 @@ Server-side aliases are provided in support of client-side aliases, which are su
 						<strong>notice</strong></td>
 					<td>
 						<p>
-							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.&nbsp; The notice text should be in the form of a JavaScript block comment.&nbsp; The Aggregator does not do any processing on the notice text.</p>
+							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.  The notice text should be in the form of a JavaScript block comment.  The Aggregator does not do any processing on the notice text.</p>
 						<p>
 							If the URI is relative, it is assumed to be relative to the location of the config file.</p>
 					</td>
 				</tr>
 				<tr>
 					<td colspan="2">
-						Aggregator extensions may support additional properties.&nbsp; For example, the <a>CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
+						Aggregator extensions may support additional properties.  For example, the <a>CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
 				</tr>
 			</tbody>
 		</table>
