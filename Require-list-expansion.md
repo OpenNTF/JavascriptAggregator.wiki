@@ -129,7 +129,7 @@ define(["require", "dijit"], function(require, dijit) {
 </pre>
 In this example, the expanded dependency list for the require call will be smaller because is will exclude all of dijit's declared and nested dependencies.
 
-See [(Proposed) Mitigating the impact of require list expansion with expanded module list consolidation](%40Proposed%41-Mitigating-the-impact-of-require-list-expansion-with-expanded-module-list-consolidation) for a proposed technique to further mitigate the impact of require list expansion on code size.
+See [(Proposed) Mitigating the impact of require list expansion with expanded module list consolidation](%28Proposed%29-Mitigating-the-impact-of-require-list-expansion-with-expanded-module-list-consolidation) for a proposed technique to further mitigate the impact of require list expansion on code size.
 
 ## Analyzing require list expansion
 
