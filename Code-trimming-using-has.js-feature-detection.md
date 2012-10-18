@@ -67,4 +67,4 @@ The Aggregator provides the ability to utilize a browser cookie for sending the 
 
 ## Filtering the feature list
 
-You can also limit the size of the feature list that is sent to the server by providing a filter function using the featureFilter property of the [loader extension config](The-loader-extension-config)
+You can also limit the size of the feature list that is sent to the server by providing a filter function using the **featureFilter** property of the [loader extension config](The-loader-extension-config)
