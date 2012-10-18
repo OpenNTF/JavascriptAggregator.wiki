@@ -6,10 +6,12 @@ Require list expansion is done by the Aggregator as part of the JavaScript minif
 	console.log("moduleA loaded");
 });</pre>
 and assuming that moduleA lists in it's define() function that it depends on moduleB, and moduleB lists in it's define() function that it depends on moduleC, then the resulting JavaScript output by the Aggregator will look like the following:
-<pre>require(["moduleA","moduleB","moduleC"],function(moduleA){console.log("moduleA loaded");});</pre>
+<pre>
+require(["moduleA","moduleB","moduleC"],function(moduleA){console.log("moduleA loaded");});
+</pre>
 Note that expanded dependencies are always specified following the initial, explicit, require list which is not modified by the Aggregator. Only dependencies which are specified as a string literal within an anonymous array declared inside the require call are expanded. Anything else (i.e. an array reference or a reference to a string within the anonymous array) are left as is.
 
-Require list expansion can also be performed for the **deps** property in the client-side AMD loader config.  The **deps** property must be assigned an array literal, and must be a property of an object called **require**, or else an object who's name is specified by the **configVarName** servlet query arg.  The following forms of **deps** property assignment are recognized by the Aggregator for the purpose of expanding the specified dependency list:
+Require list expansion can also be performed for the **deps** property in the client-side AMD loader config.  The **deps** property must be assigned an array literal, and must be a property of an object called **require**, or else an object who's name is specified by the **configVarName** [servlet query arg](Servlet-query-args).  The following forms of **deps** property assignment are recognized by the Aggregator for the purpose of expanding the specified dependency list:
 <pre>
 require.deps = [...];
 require = { deps: [...] };
@@ -17,10 +19,10 @@ var require = { deps: [...] };
 require: { deps: [...] }};
 obj.require = { deps: [...] };
 </pre>
-This feature is complementary with, but not directly tied to, filtering of expanded dependencies using the **deps** property in the server-side AMD config.
+This feature is complementary with, but not directly tied to, filtering of expanded dependencies using the **deps** property in the [server-side AMD config](The-Server-side-AMD-Config-file).
  
 
-Require list expansion is optional, and is enabled by setting the **expandRequire** property in the loader extension config.
+Require list expansion is optional, and is enabled by setting the **expandRequire** property in the [loader extension config](The-loader-extension-config).
 
 ## Require list expansion vs. response expansion
 
@@ -32,7 +34,7 @@ The Aggregator tries to minimize the impact of require list expansion on modules
 
 ## Trimming of expanded require lists
 
-Expanded require lists are trimmed to exclude the modules specified in the server-side AMD config deps property, including all of the listed module's expanded dependencies.
+Expanded require lists are trimmed to exclude the modules specified in the [server-side AMD config](The-Server-side-AMD-Config-file) **deps** property, including all of the listed module's expanded dependencies.
 
 Expanded require lists are also trimmed to exclude any required (explicit and expanded) modules from containing closures. So in the following example:
 <pre>define(["foo"], function(foo) { 
@@ -56,17 +58,17 @@ The Aggregator recognizes has! loader plugins specified using any path, so has!,
 
 ## Performance considerations
 
-In order to perform require list explosion, the Aggregator builds a dependency graph of all of the AMD modules contained within the resource bundles and directories specified by the server-side AMD configuration. This involves opening each javascript file and parsing the javascript to locate and identify the module's dependencies as specified in the define() for the module. This is somewhat time consuming and can over a minute the first time the servlet is initialized. The dependency graph is serialized to disk and on subsequent server restarts, the serialized dependency graph is de-serialized and re-used. Because of the poor performance of file last-modified checking in Java, the de-serialized dependency graph is NOT validated against the last-modified times of the source files on every server restart unless specifically enabled Aggregator options setting.  Java 7 introduces the java.nio.file package, which provides facilities for efficiently traversing a directory tree and querying directory entry meta-data, including file last-modified times. It is anticipated that the performance improvements realized by using these facilities will enable dependency graph validation at servlet initialization within a reasonable amount of time, and will be enabled by default.
+In order to perform require list explosion, the Aggregator builds a dependency graph of all of the AMD modules contained within the resource bundles and directories specified by the [server-side AMD configuration](The-Server-side-AMD-Config-file). This involves opening each javascript file and parsing the javascript to locate and identify the module's dependencies as specified in the define() for the module. This is somewhat time consuming and can over a minute the first time the servlet is initialized. The dependency graph is serialized to disk and on subsequent server restarts, the serialized dependency graph is de-serialized and re-used. Because of the poor performance of file last-modified checking in Java, the de-serialized dependency graph is NOT validated against the last-modified times of the source files on every server restart unless specifically enabled [Aggregator options](Options) setting.  Java 7 introduces the [java.nio.file](http://openjdk.java.net/projects/nio/javadoc/java/nio/file/package-summary.html) package, which provides facilities for efficiently traversing a directory tree and querying directory entry meta-data, including file last-modified times. It is anticipated that the performance improvements realized by using these facilities will enable dependency graph validation at servlet initialization within a reasonable amount of time, and will be enabled by default.
 
-Validation of dependencies is performed at servlet initialization if the **validateDepsOnStartup** Aggregator option is enabled. In any case, you can validate dependencies after making a change to source files that affect dependencies using the following console command:
+Validation of dependencies is performed at servlet initialization if the **validateDepsOnStartup** Aggregator option is enabled. In any case, you can validate dependencies after making a change to source files that affect dependencies using the following [console command](Console-commands):
 <pre>
-aggregator validateDeps <servlet-name> [clean]
+aggregator validateDeps &lt;servlet-name&gt; [clean]
 </pre>
 where the optional clean argument tells the Aggregator to discard its cached dependency list and rebuild it from scratch, re-parsing all AMD modules regardless of whether the file has changed since it was last parsed for dependencies.
 
-Changes to server-side AMD config files can similarly affect dependencies. Because config file changes require the dependency graph to be re-validated, these changes also will NOT be detected on server restart unless enabled by properties settings as indicated above. When making changes to config files, run the console command
+Changes to [server-side AMD config files](The-Server-side-AMD-Config-file) can similarly affect dependencies. Because config file changes require the dependency graph to be re-validated, these changes also will **NOT** be detected on server restart unless enabled by properties settings as indicated above. When making changes to config files, run the console command
 <pre>
-aggregator reloadconfig <servlet-name>
+aggregator reloadconfig &lt;servlet-name&gt;
 </pre>
 in order to reload the config file, re-validate the dependencies and realize the effect of these changes in the Aggregator.
 
@@ -76,9 +78,9 @@ The above console commands are provided for use in a development environment whe
 
 Require list expansion has important caching implications for developers. Because changes to the require list in a module's define() function can have ripple effects that extend to other cached responses in ways that are difficult to evaluate efficiently, the Aggregator does not attempt to detect these changes. Instead, when validating dependencies, if a module's required dependencies are determined to have changed, then the entire cache for that servlet is invalidated. This is the equivalent of executing a clearcache console command for the effected servlet.
 
-Because re-validation of the dependency graph is only performed at server restart (if enabled by option setting)  or in response to a console command, this means that if you edit a module's dependencies and save those changes, then any responses from the Aggregator that include the changed module will have that module's changes (as long as the developmentMode option is enabled), but any expanded require lists in other modules that include the changed module's dependencies will be stale until dependencies have been re-validated.
+Because re-validation of the dependency graph is only performed at server restart (if enabled by option setting)  or in response to a console command, this means that if you edit a module's dependencies and save those changes, then any responses from the Aggregator that include the changed module will have that module's changes (as long as the **developmentMode** option is enabled), but any expanded require lists in other modules that include the changed module's dependencies will be stale until dependencies have been re-validated.
 
-Note that using the clearcache console command is not sufficient to rebuild the expanded require lists because this will just cause the new responses to be built using the stale dependency graph. The dependency graph will not be rebuilt until dependencies are re-validated, however, re-validation does perform the equivalent of clearcache console command if dependencies have changes.
+Note that using the <code>clearcache</code> console command is not sufficient to rebuild the expanded require lists because this will just cause the new responses to be built using the stale dependency graph. The dependency graph will not be rebuilt until dependencies are re-validated, however, re-validation does perform the equivalent of clearcache console command if dependencies have changes.
 
 ## Deleting the cache directories
 
@@ -105,7 +107,7 @@ Because getNamdeDlg is in a JavaScript module, the dependency list in the requir
 
 ## Minimizing the impact of require list expansion on code size
 
-Require list expansion necessarily increases the size of the JavaScript code.  While much of the resulting increase is in the form of repeated patterns that will compress nicely when the response is gzip encoded, it is still desirable to limit the expansion to the extent possible.  This can be done by taking advantage of the Aggregator's ability to trim expanded require lists to exclude modules which are known to already be loaded.  There are two ways that the Aggregator knows about already loaded modules.  As previously described, one way is the server-side AMD config **deps** property, and the other way is the dependency lists of containing require() or define() closures.  In order to take full advantage of the later, it is necessary to ensure that the dependency lists of any containing define() function is complete.  The dependency lists of define functions are not expanded in the JavaScript code, yet the expanded dependency lists of define functions are excluded from the expanded dependencies of any nested require calls.
+Require list expansion necessarily increases the size of the JavaScript code.  While much of the resulting increase is in the form of repeated patterns that will compress nicely when the response is gzip encoded, it is still desirable to limit the expansion to the extent possible.  This can be done by taking advantage of the Aggregator's ability to trim expanded require lists to exclude modules which are known to already be loaded.  There are two ways that the Aggregator knows about already loaded modules.  As previously described, one way is the [server-side AMD config](The-Server-side-AMD-Config-file) **deps** property, and the other way is the dependency lists of containing require() or define() closures.  In order to take full advantage of the later, it is necessary to ensure that the dependency lists of any containing define() function is complete.  The dependency lists of define functions are not expanded in the JavaScript code, yet the expanded dependency lists of define functions are excluded from the expanded dependencies of any nested require calls.
 
 For example, if a module requires dijit, but it is known that the dijit sub-system is already loaded, you might choose to omit dijit from the dependency list in the define function for the module and use the global dijit reference to access dijit methods:
 <pre>
@@ -132,6 +134,6 @@ See (Proposed) Mitigating the impact of require list expansion with expanded mod
 ## Analyzing require list expansion
 
 The Aggregator provides the following tools for analyzing require list expansion:
-* getdeps console command - The getdeps console command can be used to determine the expanded dependencies of any module.
-* expandRequires="log" loader extension config param - This loader extension config param enables logging of require list expansion details to the browser console using console.log().  This information can be used to help determine how require lists are expanded, and why individual modules are included, or not include, in the expansion. 
+* **getdeps** [console command](Console-commands) - this command can be used to determine the expanded dependencies of any module.
+* **expandRequires="log"** [loader extension config param](The-loader-extension-config) - Enables logging of require list expansion details to the browser console using console.log().  This information can be used to help determine how require lists are expanded, and why individual modules are included, or not include, in the expansion. 
 
