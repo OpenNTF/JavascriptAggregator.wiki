@@ -1,4 +1,4 @@
-The Aggregator provides a CSS module builder for building/minifying CSS files.  This feature may be used in conjunction with a CSS loader plugin which delegates to the text plugin for loading the resource and then inserts the CSS into the browser using a dynamically created style sheet.  An example of such a plugin is provided in the sample application.
+The Aggregator provides a CSS module builder for building/minifying CSS files.  This feature may be used in conjunction with a CSS loader plugin which delegates to the text plugin for loading the resource and then inserts the CSS into the browser using a dynamically created style sheet.  An [example](../blob/master/jaggr-sample/WebContent/js/css.js) of such a plugin is provided in the sample application.
 
 The CSS module builder performs the following optimizations on CSS resources (resources who's module names end with .css):
 
