@@ -41,7 +41,7 @@ if (has("IE") &lt;= 6) {
    // IE7 and above
 }
 </pre>
-Obviously, using the result of the has function call coerced to a boolean value will not yield the desired results, and passing the non-boolean result of the function call to the server is not a viable option since there is nothing to prevent a has function from returning the entire text of War and Peace.  Consequently, the Aggregator will only perform code trimming for feature tests that unambiguously treat the value returned by the has call as a boolean type.  This, unfortunately, does not include the following:
+Obviously, using the result of the has function call coerced to a boolean value will not yield the desired results, and passing the non-boolean result of the function call to the server is not a viable option since there is nothing to prevent a has function from returning the entire text of War and Peace.  Consequently, the Aggregator will only perform code trimming for feature tests that unambiguously treat the value returned by the has call as a boolean type.  This, unfortunately, **does not** include the following:
 
 <pre>if (has("myFeature") == true)</pre>
 
