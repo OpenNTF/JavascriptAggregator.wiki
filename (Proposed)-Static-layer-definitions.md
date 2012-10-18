@@ -2,7 +2,7 @@ Static layers are pre-defined groups of modules that are loaded as a unit.  It m
 
 ## Defining static layers
 
-Static layers are defined in the [server-side AMD config](The-Server-side-AMD-Config-file] using the layers property.  The layers property is an array of layer name/array pairs.  The layer name specifies the name of the module that defines the layer.  A layer module is no different than any other module, except that it usually doesn't contain any executable code other than the define() function that specifies the layer's dependencies.  The layer consists of all of the module's declared and nested dependencies, minus the dependencies specified by the array.  The array specifies the list of modules who's declared and nested dependencies should be excluded from the current layer.  Following is an example of a layer definition:
+Static layers are defined in the [server-side AMD config](The-Server-side-AMD-Config-file) using the layers property.  The layers property is an array of layer name/array pairs.  The layer name specifies the name of the module that defines the layer.  A layer module is no different than any other module, except that it usually doesn't contain any executable code other than the define() function that specifies the layer's dependencies.  The layer consists of all of the module's declared and nested dependencies, minus the dependencies specified by the array.  The array specifies the list of modules who's declared and nested dependencies should be excluded from the current layer.  Following is an example of a layer definition:
 <pre>
 layers: {
     dijit/_base: [],
