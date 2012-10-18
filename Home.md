@@ -1,6 +1,6 @@
 ## This wiki is under construction
 
-The purpose of this wiki is to provide useful information about the Javascript Aggregator (JAGGR) project.  JAGGR (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an AMD loader that supports the loader extension API.  At the time of this writing, the Dojo loader in Dojo 1.7.3 and 1.8 supports this API.
+The purpose of this wiki is to provide useful information about the Javascript Aggregator (JAGGR) project.  JAGGR (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an AMD loader that supports the loader extension API.  At the time of this writing, the Dojo loader in Dojo 1.7.3 and 1.8 supports this API, and Dojo 1.7.1 or 1.7.2 may be used with this patch [http://bugs.dojotoolkit.org/ticket/14198](http://bugs.dojotoolkit.org/ticket/14198).
 
 ## What is AMD?
 AMD stands for Asynchronous Module Definition.  The [AMD API](https://github.com/amdjs/amdjs-api/wiki/AMD) specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded.  Organizing JavaScript code into modules aids development by promoting modularization and code reuse, but can result in an excessive number of requests, impacting the performance of web applications. 
@@ -24,9 +24,9 @@ The Aggregator is an instance of the later approach.  It utilizes a client-side 
 
 The Aggregator supports extensibility through the eclipse extension registry which is supported by the OSGi framework.  Three extension points are provided.  They are:
 
-* com.ibm.servlets.amd.aggregator.resourcefactory - Provides the ability for third-parties to support resources in alternate repositories such as jar files, databases, etc.  By default, the Aggregator supports resources on the server's file system and in OSGi bundles.
-* com.ibm.serlvets.amd.aggregator.modulebuilderfactory - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  The Aggregator provides default implementations for the javascript and css builders.
-* com.ibm.servlets.amd.aggregator.httptransport - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request
+* [com.ibm.servlets.amd.aggregator.resourcefactory](Extensibility#resourcefactory) - Provides the ability for third-parties to support resources in alternate repositories such as jar files, databases, etc.  By default, the Aggregator supports resources on the server's file system and in OSGi bundles.
+* [com.ibm.serlvets.amd.aggregator.modulebuilderfactory](Extensibility#modulebuilderfactory) - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  The Aggregator provides default implementations for the javascript and css builders.
+* [com.ibm.servlets.amd.aggregator.httptransport](Extensibility#httptransport) - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request
 
 ## Transparency
 
