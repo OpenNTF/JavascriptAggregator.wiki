@@ -2,9 +2,9 @@ In order to utilize the Aggregator, your application must use an AMD loader to a
 
 Perform the following steps to configure your AMD based application to use the Aggregator:
 
-* Define the Aggregator servlet and server-side AMD config for your application
-* Add the the Aggregator loader extension config to your client-side AMD config
-* Load the Aggregator provided loader extension JavaScript
+* Define the [Aggregator servlet](The-Aggregator-servlet) and [server-side AMD config](The-Server-side-AMD-Config-file) for your application
+* Add the the Aggregator [loader extension config](The-loader-extension-config) to your client-side AMD config
+* Load the Aggregator provided [loader extension JavaScript](The-loader-extension-JavaScript)
 * Load the AMD loader (e.g. dojo.js)
 
 Note that the client-side AMD config, the loader extension JavaScript and the AMD loader must be loaded into the browser in the indicated order.  To bypass the Aggregator and load the application normally, simply skip the step of loading the loader extension JavaScript.
@@ -17,4 +17,4 @@ The Aggregator can be used to load the client-side AMD config, the loader extens
 
 In the above example, path separators in modules names have been replaced with the URL encoded representation (%2F).  The example assumes that the application has defined a servlet using the alias /aggr in the plugin.xml for the application's bundle.
 
-See the sample application, **com.ibm.amd.aggregator.sample**, for a working example of an AMD based application using the Aggregator.  To load the sample application using the Aggregator, use the URL http://<server>/testaggr/res/test.html.  To load the application without using the Aggregator, use the URL http://<server>/testaggr/test-no-aggr.html.
+See the [sample application](../tree/master/jaggr-sample) for a working example of an AMD based application using the Aggregator.  To load the sample application using the Aggregator, use the URL http://<server>/testaggr/res/test.html.  To load the application without using the Aggregator, use the URL http://<server>/testaggr/test-no-aggr.html.
