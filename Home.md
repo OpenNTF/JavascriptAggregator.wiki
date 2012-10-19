@@ -49,3 +49,4 @@ A major design goal for the project is that it's use is transparent to the appli
      * [Servlet query args](wiki/Servlet-query-args)
      * [Options](wiki/Options)
      * [Console commands](wiki/Console-commands)
+* [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
