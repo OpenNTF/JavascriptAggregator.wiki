@@ -8,7 +8,7 @@
 5. Select Workspace and de-select Target Plaform
 6. Expand Target Platform and select org.eclipse.equinox.http.jetty
 7. Click Add Required Bundles
-![Import](//raw.github.com/wiki/chuckdumont/JavascriptAggregator/Running-the-sample-application-in-Eclipse.images/run-config.png)
+![Import](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Running-the-sample-application-in-Eclipse.images/run-config.png)
 8. Click Run
 
 Open a web browser and enter the URL http://localhost/testaggr/res/test.html
