@@ -1,6 +1,6 @@
 ## This wiki is under construction
 
-The purpose of this wiki is to provide useful information about the Javascript Aggregator (JAGGR) project.  JAGGR (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an AMD loader that supports the [loader extension API](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service).  At the time of this writing, the Dojo loader in Dojo 1.7.3 and 1.8 supports this API, and Dojo 1.7.1 or 1.7.2 may be used with this patch [http://bugs.dojotoolkit.org/ticket/14198](http://bugs.dojotoolkit.org/ticket/14198).
+The purpose of this wiki is to provide useful information about the Javascript Aggregator (JAGGR) project.  JAGGR (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an AMD loader that supports the [loader extension API](AMD-Loader-Spec-extension-to-support-aggregation-service).  At the time of this writing, the Dojo loader in Dojo 1.7.3 and 1.8 supports this API, and Dojo 1.7.1 or 1.7.2 may be used with this patch [http://bugs.dojotoolkit.org/ticket/14198](http://bugs.dojotoolkit.org/ticket/14198).
 
 ## What is AMD?
 AMD stands for Asynchronous Module Definition.  The [AMD API](https://github.com/amdjs/amdjs-api/wiki/AMD) specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded.  Organizing JavaScript code into modules aids development by promoting modularization and code reuse, but can result in an excessive number of requests, impacting the performance of web applications. 
@@ -13,8 +13,8 @@ There are two general approaches to resolving this problem:
 
 The Aggregator is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the Aggregator also provides:
 
-* [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler
-* [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
+* [JavaScript minification](JavaScript-minification) using the Google Closure compiler
+* [Code trimming using has.js feature detection](Code-trimming-using-has.js-feature-detection)
 * [Require list expansion](wiki/Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
 * [CSS Optimizations](wiki/CSS-optimizations)
 * [i18n resource consolidation](wiki/i18n-resource-consolidation)
@@ -31,3 +31,21 @@ The Aggregator supports extensibility through the eclipse extension registry whi
 ## Transparency
 
 A major design goal for the project is that it's use is transparent to the application.  This means that the Aggregator does not impose any coding requirements or provide any API for use by the client application (other than requiring a loader config property).  If your application is written to use an AMD loader, and that loader supports the loader extension API, then you may start using the Aggregator by providing a bit of config information and loading the script that contains the loader extension code.  And you can easily switch between using, or not using, the Aggregator simply by choosing whether or not to load the loader extension code.
+
+## Table of Contents
+* Features
+     * [JavaScript minification](JavaScript-minification)
+     * [Code trimming using has.js feature detection](Code-trimming-using-has.js-feature-detection)
+     * [Require list expansion](Require-list-expansion)
+     * [CSS Optimizations](CSS-optimizations)
+     * [i18n resource consolidation](i18n-resource-consolidation)
+     * [Caching](Caching)
+* Using the Aggregator
+     * [The Aggregator servlet](The-Aggregator-servlet)
+     * [The Server-side AMD Config file](The-Server-side-AMD-Config-file)
+     * [The loader extension JavaScript](The-loader-extension-javascript)
+     * [The loader extension config](The-loader-extension-config)
+     * [Servlet init-params](Servlet-init-params)
+     * [Servlet query args](Servlet-query-args)
+     * [Options](Options)
+     * [Console commands](Console-commands)
