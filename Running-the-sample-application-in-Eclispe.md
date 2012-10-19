@@ -12,5 +12,6 @@
 8. Click Run
 
 Open a web browser and enter the URL http://localhost/testaggr/res/test.html
+
 To load the application without using the Aggregator, use the URL http://localhost/testaggr/res/test-no-aggr.html
 
