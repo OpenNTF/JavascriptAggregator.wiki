@@ -15,18 +15,18 @@ The Aggregator is an instance of the later approach.  It utilizes a client-side 
 
 * [JavaScript minification](JavaScript-minification) using the Google Closure compiler
 * [Code trimming using has.js feature detection](Code-trimming-using-has.js-feature-detection)
-* [Require list expansion](wiki/Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
-* [CSS Optimizations](wiki/CSS-optimizations)
-* [i18n resource consolidation](wiki/i18n-resource-consolidation)
-* [Caching](wiki/Caching) of previously built/minified output for quicker response on subsequent requests
+* [Require list expansion](Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
+* [CSS Optimizations](CSS-optimizations)
+* [i18n resource consolidation](i18n-resource-consolidation)
+* [Caching](Caching) of previously built/minified output for quicker response on subsequent requests
 
 ##Extensibility
 
 The Aggregator supports extensibility through the eclipse extension registry which is supported by the OSGi framework.  Three extension points are provided.  They are:
 
-* [com.ibm.jaggr.service.resourcefactory](wiki/Extensibility#wiki-resourcefactory) - Provides the ability for third-parties to support resources in alternate repositories such as jar files, databases, etc.  By default, the Aggregator supports resources on the server's file system and in OSGi bundles.
-* [com.ibm.jaggr.service.modulebuilder](wiki/Extensibility#wiki-modulebuilder) - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  The Aggregator provides default implementations for the javascript and css builders.
-* [com.ibm.jaggr.service.httptransport](wiki/Extensibility#wiki-httptransport) - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request
+* [com.ibm.jaggr.service.resourcefactory](Extensibility#wiki-resourcefactory) - Provides the ability for third-parties to support resources in alternate repositories such as jar files, databases, etc.  By default, the Aggregator supports resources on the server's file system and in OSGi bundles.
+* [com.ibm.jaggr.service.modulebuilder](Extensibility#wiki-modulebuilder) - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  The Aggregator provides default implementations for the javascript and css builders.
+* [com.ibm.jaggr.service.httptransport](Extensibility#wiki-httptransport) - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request
 
 ## Transparency
 
