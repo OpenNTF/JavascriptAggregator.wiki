@@ -49,6 +49,8 @@ A major design goal for the project is that it's use is transparent to the appli
      * [Servlet query args](wiki/Servlet-query-args)
      * [Options](wiki/Options)
      * [Console commands](wiki/Console-commands)
+* Development
+     * [Development Environment](wiki/Development-Environment)
+     * [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
 * Specification
      * [AMD Loader Spec extension to support aggregation service](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service)
-* [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
