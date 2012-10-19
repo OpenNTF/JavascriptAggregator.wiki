@@ -52,5 +52,6 @@ A major design goal for the project is that it's use is transparent to the appli
 * Development
      * [Development Environment](wiki/Development-Environment)
      * [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
+     * [Proposed features](wiki/Proposed-features)
 * Specification
      * [AMD Loader Spec extension to support aggregation service](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service)
