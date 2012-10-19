@@ -23,13 +23,13 @@ You will also need to install [m2e](http://eclipse.org/m2e).  We've had the best
 least version 1.2 from [the repository listed on the m2e site](http://eclipse.org/m2e/download).
  1. Create a fork of this project and obtain the url for your fork (standard GitHub stuff)
  1. Right click -> Import...  
-![Import](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/import.png)
+![Import](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Development-Environment.images/import.png)
  1. Choose **Git -> Projects from Git**, **Next**, then **URI**
  1. Fill in the info from step 2 and click **Next**  
-![git](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/git.png)
+![git](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Development-Environment.images/git.png)
  1. Chose the options that suit you on the next few screens
  1. When you get to the project import screen, choose to import the existing project  
-![gitwizard](//raw.github.com/wiki/ddumontatibm/JavascriptAggregator/Development-Environment.images/gitwizard.png)
+![gitwizard](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Development-Environment.images/gitwizard.png)
  1. Select the **jaggr** project and choose finish. You should now have the jaggr project in your workspace.
  1. Right click on the jaggr project and choose **Import...** then **Maven -> Existing Maven Projects** 
  1. Select the **jaggr-service**, **jaggr-sample**, and **jaggr-sample-dojo** projects and click finish.
