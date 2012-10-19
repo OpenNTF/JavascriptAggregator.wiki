@@ -79,7 +79,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>en</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>exportNames</strong><a href="The-loader-extension-config"></a> property. Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+					This query arg corresponds to the <strong>exportNames</strong><a href="The-loader-extension-config">loader extension config</a> property. Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -103,7 +103,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>nc</strong></p>
 				</td>
 				<td>
-					This query arg corresponds to the <strong>noCache</code> <a href="The-loader-extension-config"> property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
+					This query arg corresponds to the <strong>noCache</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
