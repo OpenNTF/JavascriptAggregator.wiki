@@ -3,7 +3,7 @@
 ```
 karaf.framework=equinox
 ```
- 1. Start karaf (see karaf docs for how to start on your system or for running as a system service)
+ 1. Start Apache Karaf. _(see karaf docs for how to start on your system or for running as a system service)_
  1. Install the http feature:
 ```
 features:install http
