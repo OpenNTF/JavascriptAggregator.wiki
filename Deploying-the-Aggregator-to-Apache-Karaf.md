@@ -25,4 +25,4 @@ install mvn:org.eclipse.equinox.http/registry/1.0.0-v20070608
 ```
  1. Copy the 3 jaggr bundles to the `{karaf.install}/deploy` folder.
 
-You should now be able to start the jaggr bundles and view the sample app at http://yourserver.com:8080/testaggr/res/test.html
+You should now be able to start the jaggr bundles and view the sample app on your server (port 8080, or whatever you chose above) at `/testaggr/res/test.html`.
