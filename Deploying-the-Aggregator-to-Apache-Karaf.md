@@ -1,5 +1,5 @@
-http://karaf.apache.org/index/community/download.html
- 1. Download Apache Karaf and extract the zip where you want it deployed.
+
+ 1. [Download Apache Karaf](http://karaf.apache.org/index/community/download.html) and extract the zip where you want it deployed.
  1. Edit the `{karaf.install}/etc/config.properties` file to use equinox.
 ```
 karaf.framework=equinox
