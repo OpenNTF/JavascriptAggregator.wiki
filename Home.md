@@ -48,6 +48,7 @@ A major design goal for the project is that it's use is transparent to the appli
      * [Options](wiki/Options)
      * [Console commands](wiki/Console-commands)
 * Development
+     * [Contributing](wiki/Contributing)
      * [Development Environment](wiki/Development-Environment)
      * [Running the sample application in Eclipse](wiki/Running-the-sample-application-in-Eclispe)
      * [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
