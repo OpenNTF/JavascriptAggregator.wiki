@@ -1,6 +1,6 @@
 This section describes the URL query args that are honored by the Aggregator servlet. 
 
-In general, the core Aggregator does not know anything about URL query args.  The Aggregator relies on extensions implementing the **com.ibm.jaggr.service.httptransport** extension point to translate URL query args into request attributes defined by the [com.ibm.servlets.amd.aggregator.transport.IHttpTransport]() interface.  In addition, module builders (extensions implementing the **com.ibm.servlets.amd.aggregator.modulebuilder** extension point) may support additional query args.  The table below indicates which extension implements support for which query args.
+In general, the core Aggregator does not know anything about URL query args.  The Aggregator relies on extensions implementing the **com.ibm.jaggr.service.httptransport** extension point to translate URL query args into request attributes defined by the [com.ibm.jaggr.service.transport.IHttpTransport]() interface.  In addition, module builders (extensions implementing the **com.ibm.jaggr.service.modulebuilder** extension point) may support additional query args.  The table below indicates which extension implements support for which query args.
 
 Some query args have short-name aliases that are used by the transport when it generates a request in order to conserve URL space.  If a query arg has a short-name alias, it is listed below the long name version in the first column.
 	<table border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
