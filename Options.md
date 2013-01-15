@@ -72,6 +72,12 @@ The following options may be specified in the properties file, or set while the 
 				<td>
 					If true, then the server will verify the declared dependencies of AMD modules against the stored dependencies that were used to build the module dependency graph used in require list expansion, whenever a module is built/compiled and development mode is enabled.  The default value is true.  Set this option to false to disable verification of declared dependencies when development mode is enabled.</td>
 			</tr>
+			<tr>
+				<td>
+					<strong>cacheDirectory</strong></td>
+				<td>
+					Specifies a directory on the server that will be used for the Aggregator cache.  If not specified, then the state location for the bundle defining the Aggregator servlet is used.  <p>Note: If you specify a Microsoft Windows based file system path using forward slashes, be sure to escape them (e.g. c:\\\\temp) or they won't be read properly.  Alternatively, you may specify path separators using the back slash on any OS platform.</td>
+			</tr>
 		</tbody>
 	</table>
 In addition to the options listed above, Aggregator extension may define their own options that they support.
