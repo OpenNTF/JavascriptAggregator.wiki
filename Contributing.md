@@ -1,0 +1,3 @@
+This project is managed by [OpenNTF.org](http://openntf.org/Internal/home.nsf/dx/About_openNTF).  In order to contribute to this project, you must follow the [process provided by OpenNTF](http://openntf.org/Internal/home.nsf/dx/Contribution%20Process), specifically the section about becoming a contributor.
+
+Please include your name/account in any pull request sent to this project.  We cannot accept any contributions unless they are from an individual with a submitted (i/c)CLA.
