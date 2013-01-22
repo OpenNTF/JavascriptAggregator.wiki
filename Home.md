@@ -51,6 +51,7 @@ A major design goal for the project is that it's use is transparent to the appli
      * [Contributing](wiki/Contributing)
      * [Development Environment](wiki/Development-Environment)
      * [Running the sample application in Eclipse](wiki/Running-the-sample-application-in-Eclispe)
+     * [Running the sample application in Apache Karaf](wiki/Running-the-sample-application-in-Apache-Karaf)
      * [JavaDoc](http://openntf.github.com/JavascriptAggregator/doc/)
      * [Proposed features](wiki/Proposed-features)
 * Specification
