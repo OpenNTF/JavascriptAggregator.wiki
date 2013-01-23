@@ -56,3 +56,5 @@ A major design goal for the project is that it's use is transparent to the appli
      * [Proposed features](wiki/Proposed-features)
 * Specification
      * [AMD Loader Spec extension to support aggregation service](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service)
+* Help and questions
+     * [Q & A Forum](https://groups.google.com/forum/?fromgroups) (please read through the wiki first)
