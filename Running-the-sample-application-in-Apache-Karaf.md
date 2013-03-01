@@ -12,7 +12,7 @@ features:install http
 ```
 org.osgi.service.http.port=8080
 ```
- 1. Install requirements for jaggr to run.
+ 1. Install requirements for the JavascriptAggregator to run.
 ```
 install mvn:org.eclipse.core/runtime/3.3.100-v20070530
 install mvn:org.eclipse.equinox/org.eclipse.equinox.common/3.6.0.v20100503
