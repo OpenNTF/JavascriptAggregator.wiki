@@ -14,14 +14,14 @@ org.osgi.service.http.port=8080
 ```
  1. Install requirements for the JavascriptAggregator to run.
 ```
-install mvn:org.eclipse.core/runtime/3.3.100-v20070530
-install mvn:org.eclipse.equinox/org.eclipse.equinox.common/3.6.0.v20100503
-install mvn:org.eclipse.core/org.eclipse.core.jobs/3.5.0.v20100515
-install mvn:org.eclipse.equinox/org.eclipse.equinox.registry/3.5.0.v20100503
-install mvn:org.eclipse.equinox/org.eclipse.equinox.preferences/3.3.0.v20100503
-install mvn:org.eclipse.core/org.eclipse.core.contenttype/3.4.100.v20100505-1235
-install mvn:org.eclipse.equinox/org.eclipse.equinox.app/1.3.0.v20100512
-install mvn:org.eclipse.equinox.http/registry/1.0.0-v20070608
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.core.runtime_3.8.0.v20120521-2346.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.equinox.common_3.6.100.v20120522-1841.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.core.jobs_3.5.200.v20120521-2346.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.equinox.registry_3.5.200.v20120522-1841.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.equinox.preferences_3.5.0.v20120522-1841.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.core.contenttype_3.4.200.v20120523-2004.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.equinox.app_1.3.100.v20120522-1841.jar
+install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugins/org.eclipse.equinox.http.registry_1.1.200.v20120522-2049.jar
 ```
  1. Copy the 3 jaggr bundles to the `{karaf.install}/deploy` folder.
 
