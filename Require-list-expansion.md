@@ -58,7 +58,7 @@ The Aggregator recognizes has! loader plugins specified using any path, so has!,
 
 ## has! plugin branching in require list expansion
 
-When a feature specified in a has! plugin expression is not defined at the time that require list expansion is performed, aggregator will expand both branches of the conditional, conditionalizing the expanded dependencies for each branch using the has! loader plugin.  Consider the following require call:
+When a feature specified in a has! plugin expression is not defined at the time that require list expansion is performed, the aggregator will expand both branches of the conditional, conditionalizing the expanded dependencies for each branch using the has! loader plugin.  Consider the following require call:
 <pre>
 require(["has!foo?foo:bar"],
 </pre>
