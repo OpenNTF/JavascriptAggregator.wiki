@@ -118,7 +118,7 @@ Some query args have short-name aliases that are used by the transport when it g
 					<p>
 						This feature is provided for use by application generated URLs that load the AMD loader and loader config.  It is never used in Aggregator generated URLs.  Its purpose is to provide the ability to load, together with the loader itself, a bootstrap layer of modules for the application.</p>
 				<p>
-						The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg.</p>
+						The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg.  The general pattern is to specify non-AMD modules such as the loader and loader config using <strong>modules</strong> and the initially required AMD modules using <strong>required</strong>.</p>
 				</td>
 				<td>
 					dojo.httptransport</td>
