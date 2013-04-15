@@ -88,7 +88,11 @@ The second form allows for regular expression pattern mapping and the specificat
 <pre>
 aliases: [
     [/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]
-    [/^(.*)\/backend\/(.*)$/, function($0,$1,$2){return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;}]
+    [/^(.*)\/backend\/(.*)$/, 
+        function($0,$1,$2){
+            return $1+(has("foo")?"/foo/":(has("bar")?"/bar/":"/backend/"))+$2;
+        }
+    ]
 ]
 </pre>
 Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in <a href="Require-list-expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.  This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
@@ -141,6 +145,17 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					</td>
 				</tr>
 				<tr>
+					<td>
+						<strong>textPluginDelegators</strong></td>
+					<td>
+							Specifies an array of loader plugin module ids that delegate to the default text loader plugin.  When performing dependency expansion of modules specified using the <strong>required</strong> <a href="Servlet-Query-Args">URL query arg</a>, required modules that specify plugins included in this list will be included in the response as if they were required by the text plugin.</td>
+				</tr>
+				<tr>
+					<td>
+						<strong>jsPluginDelegators</strong></td>
+					<td>
+							Specifies an array of loader plugin module ids that delegate to the AMD loader for javascript modules.  An example of such a plugin is the i18n loader plugin (although this plugin is added automatically to jsPluginDelegators and so does not need to be explicitly specified in the config file).  When performing dependency expansion of modules specified using the <strong>required</strong> <a href="Servlet-Query-Args">URL query arg</a>, required modules that specify plugins included in this list will be included in the response as if they were required by the default AMD loader for javascript modules.</td>
+ 				<tr>
 					<td colspan="2">
 						Aggregator extensions may support additional properties.  For example, the <a href="CSS-Optimizations">CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
 				</tr>
