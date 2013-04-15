@@ -109,15 +109,15 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>
 			<tr>
 				<td>
-					<strong><a name="required" id="required">required</a></strong></td>
+					<strong>required</strong></td>
 				<td>
 					<p>
-						Specifies a comma delimited list of module names.  These modules, together with all of the modules' dependencies that do not specify a loader plugin, will be included in the response.  The Aggregator never processes loader plugins (except for the has! plugin), so any expanded dependencies that specify a loader plugin will need to be resolved by the loader on the client and will require additional, loader generated, requests.</p>
+						Specifies a comma delimited list of module names.  These modules, together with the modules' dependencies, will be included in the response.  Modules that specify a loader plugin will be included in the response if the plugin is the has! or text! loader plugin, or the plugin is listed in the <strong>testPluginDelegators</strong> or <strong>jsPluginDelegators</strong> properties in the <a href="The-Server-side-AMD-Config-file">Server-Side AMD Config</a> file.</p>
+					<p>
+						Note that unlike require list expansion, which only expands the dependency list of a require function call, expanded dependencies of modules specified by the <strong>required</strong> query arg are actually included in-line in the response.  Any modules not included in the response will be loaded using separate, loader generated, aggregator requests.
 					<p>
 						This feature is provided for use by application generated URLs that load the AMD loader and loader config.  It is never used in Aggregator generated URLs.  Its purpose is to provide the ability to load, together with the loader itself, a bootstrap layer of modules for the application.</p>
-					<p>
-						If you require any modules loaded in this manner to be resolved before the first loader generated requests are sent to the Aggregator (for example, a feature sniffing module that defines the feature set used by the application), then that module's expanded dependencies should not include anything that specifies a loader plugin, otherwise, the dependencies for the required module will not be satisfied with the initial request and additional, loader generated, requests will be needed before the required module can be initialized.  The one exception to this rule is the has! plugin will be evaluated if the specified feature is contained in the feature set provided with the request.  If a module id uses the has plugin with a feature that is not included in the feature set provided with the request, then the referenced module will not be loaded and additional, loader generated, requests may be needed to satisfy the module's dependencies.  An easy way to determine the expanded dependencies for a module is to use the <code>aggregator getdeps</code> <a href="Console-commands">console command</a>.</p>
-					<p>
+				<p>
 						The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg.</p>
 				</td>
 				<td>
