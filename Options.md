@@ -50,13 +50,13 @@ The following options may be specified in the properties file, or set while the 
 			</tr>
 			<tr>
 				<td>
-					<strong>skipHasFiltering</strong></td>
+					<strong>disableHasFiltering</strong></td>
 				<td>
 					If true, then the aggregator will not perform has.js feature trimming of javascript code.  The default value is false.</td>
 			</tr>
 			<tr>
 				<td>
-					<strong>skipRequireListExpansion</strong></td>
+					<strong>disableRequireListExpansion</strong></td>
 				<td>
 					If true, then the dependency lists in require() calls will not be expanded to include nested dependencies even if dependency list expansion was specified in the request.  The default value is false.</td>
 			</tr>
