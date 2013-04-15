@@ -112,7 +112,7 @@ Some query args have short-name aliases that are used by the transport when it g
 					<strong>required</strong></td>
 				<td>
 					<p>
-						Specifies a comma delimited list of module names.  These modules, together with the modules' dependencies, will be included in the response.  Modules that specify a loader plugin will be included in the response if the plugin is the has! or text! loader plugin, or the plugin is listed in the <strong>testPluginDelegators</strong> or <strong>jsPluginDelegators</strong> properties in the <a href="The-Server-side-AMD-Config-file">Server-Side AMD Config</a> file.</p>
+						Specifies a comma delimited list of module names.  These modules, together with the modules' dependencies, will be included in the response.  Modules that specify a loader plugin will be included in the response if the plugin is the has! or text! loader plugin, or the plugin is listed in the <strong>tetPluginDelegators</strong> or <strong>jsPluginDelegators</strong> properties in the <a href="The-Server-side-AMD-Config-file">Server-Side AMD Config</a> file.</p>
 					<p>
 						Note that unlike require list expansion, which only expands the dependency list of a require function call, expanded dependencies of modules specified by the <strong>required</strong> query arg are actually included in-line in the response.  Any modules not included in the response will be loaded using separate, loader generated, aggregator requests.
 					<p>
