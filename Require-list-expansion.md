@@ -52,9 +52,30 @@ define(["dojo", "dojo/has!host-browser?dojo/domReady", "dojo/has"], function(doj
 </pre>
 In this example, the domReady module will be loaded only if the host-browser feature is supported. 
 
-When expanding the dependency list of a require call who's dependencies include a module specified using the has! loader plugin, the Aggregator will include that module's dependencies in the set of expanded dependencies only if the feature specified by the plugin is supported as determined by the feature set provided in the request.  An important caveat is that the feature set used when the module dependencies are expanded is not necessarily the same as the feature set in effect when the require call is executed.  The code to add the test for the feature may not have run yet when the Aggregator tries to expand the module's dependencies, even though it will have been added by the time the require function is called.  This is not fatal, though.  It just means that additional requests may need to be made to load discovered dependencies.
+When expanding the dependency list of a require call who's dependencies include a module specified using the has! loader plugin, the Aggregator will include that module's dependencies in the set of expanded dependencies only if the feature specified by the plugin is supported as determined by the feature set provided in the request.  An important caveat is that the feature set used when the module dependencies are expanded is not necessarily the same as the feature set in effect when the require call is executed.  The code to add the test for the feature may not have run yet when the Aggregator tries to expand the module's dependencies, even though it will have been added by the time the require function is called.  If a feature specified using the has! loader plugin is not defined at the time that the require list is being expanded, then the aggregator will perform has! plugin branching (see below) to expand both branches of the expression, or if has! plugin branching is disabled by the *disableHasPluginBranching* option, then no dependency expansion of the modules in the expression will occur.
 
 The Aggregator recognizes has! loader plugins specified using any path, so has!, dojo/has!, foo/has!, etc. will all be recognized as the has! loader plugin and treated the same for the purposes of require list expansion.
+
+## has! plugin branching in require list expansion
+
+When a feature specified in a has! plugin expression is not defined at the time that require list expansion is performed, aggregator will expand both branches of the conditional, conditionalizing the expanded dependencies for each branch using the has! loader plugin.  Consider the following require call:
+<pre>
+require(["has!foo?foo:bar"],
+</pre>
+If the feature "foo" is defined when the aggregator performs require list expansion on this require call, then the require list will be expanded to include the expanded dependencies for either the module foo, or the module bar, depending upon the value of the feature.  If the feature "foo" is not defined, then the aggregator will include in the require list the expanded dependencies for both modules, prefixing each expanded dependency with the has! loader plugin conditional for the expanded branch.  For example, if the define function for the module foo is as follows:
+<pre>
+define(["foodep1", "foodep2"],
+</pre>
+and the define function for the module bar is as follows:
+<pre>
+define(["bardep1", "bardep2"],
+</pre>
+then the expanded dependencies for the require call above would be as follows:
+<pre>
+require(["has!foo?foo:bar", "has!foo?foodep1", "has!foo?foodep2", "has!foo?:bardep1", "has!foo?:bardep2"],
+</pre>
+Of course, the branched dependencies may themselves use the has! loader plugin for the same or other features, so the aggregator will combine the has! loader plugin expressions into nested has conditionals, detecting merged branches, redundant conditionals and mutually exclusive conditionals, and optimizing the plugin expressions or eliminating the dependency as appropriate.  The aggregator will also detect that if any module is unconditionally part of the expanded dependency list, then any has! loader plugin expressons in the expanded dependencies that conditionally require the module may be omitted.
+
 
 ## Performance considerations
 
