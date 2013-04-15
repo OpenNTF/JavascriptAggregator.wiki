@@ -109,7 +109,7 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>
 			<tr>
 				<td>
-					<strong><a id="required">required</a></strong></td>
+					<strong><a name="required" id="required">required</a></strong></td>
 				<td>
 					<p>
 						Specifies a comma delimited list of module names.  These modules, together with all of the modules' dependencies that do not specify a loader plugin, will be included in the response.  The Aggregator never processes loader plugins (except for the has! plugin), so any expanded dependencies that specify a loader plugin will need to be resolved by the loader on the client and will require additional, loader generated, requests.</p>
