@@ -41,6 +41,18 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>
 			<tr>
 				<td>
+					<p>
+						<strong>hasBranching</strong></p>
+					<p>
+						alias=<strong>hb</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>hasBranching</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
 					<strong>hashash</strong></td>
 				<td>
 					Specifies the MD5 hash of the feature set when the feature set is provided in the <strong>has</strong> cookie.  See <a href="https://github.com/OpenNTF/JavascriptAggregator/wiki/Code-trimming-using-has.js-feature-detection#wiki-feature-list-cookie">Sending the feature list in a cookie</a></td>
