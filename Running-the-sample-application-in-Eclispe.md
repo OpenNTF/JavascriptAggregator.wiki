@@ -11,7 +11,7 @@
 ![Import](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Running-the-sample-application-in-Eclipse.images/run-config.png)
 8. Click Run
 
-Open a web browser and enter the URL http://localhost/testaggr/res/test.html
+Open a web browser and enter the URL http://localhost/test/res/test.html
 
-To load the application without using the Aggregator, use the URL http://localhost/testaggr/res/test-no-aggr.html
+To load the application without using the Aggregator, use the URL http://localhost/test/res/test-no-aggr.html
 
