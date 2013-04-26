@@ -25,4 +25,4 @@ install http://download.eclipse.org/eclipse/updates/3.8/R-3.8-201206081200/plugi
 ```
  1. Copy the 3 jaggr bundles to the `{karaf.install}/deploy` folder.
 
-You should now be able to start the jaggr bundles and view the sample app on your server (port 8080, or whatever you chose above) at `testaggr/res/test.html`.
+You should now be able to start the jaggr bundles and view the sample app on your server (port 8080, or whatever you chose above) at `test/res/test.html`.
