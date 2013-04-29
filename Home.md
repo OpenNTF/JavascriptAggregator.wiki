@@ -60,4 +60,4 @@ Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf
 * Specification
      * [AMD Loader Spec extension to support aggregation service](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service)
 * Help and questions
-     * [Q & A Forum](https://groups.google.com/forum/?fromgroups) (please read through the wiki first)
+     * [Q & A Forum](https://groups.google.com/forum/?fromgroups#!forum/jaggr) (please read through the wiki first)
