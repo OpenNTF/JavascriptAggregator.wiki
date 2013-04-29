@@ -30,6 +30,9 @@ The Aggregator supports extensibility through the eclipse extension registry whi
 
 A major design goal for the project is that it's use is transparent to the application.  This means that the Aggregator does not impose any coding requirements or provide any API for use by the client application (other than requiring a loader config property).  If your application is written to use an AMD loader, and that loader supports the loader extension API, then you may start using the Aggregator by providing a bit of config information and loading the script that contains the loader extension code.  And you can easily switch between using, or not using, the Aggregator simply by choosing whether or not to load the loader extension code.
 
+## Downloading
+
+Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf.org/internal/home.nsf/project.xsp?action=openDocument&name=Javascript%20Aggregator)
 ## Table of Contents
 * Features
      * [JavaScript minification](wiki/JavaScript-minification)
