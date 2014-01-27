@@ -1,4 +1,4 @@
-##Domino##
+###Domino###
 * Edit `<domino-data-dir>/domino/workspace/.config/rcpinstall.properties`
 * Add 'com.ibm.domino.servlets.aggrsvc.level=FINEST' to the end of the file (no quotes)
 * Restart the http task
