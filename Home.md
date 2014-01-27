@@ -57,5 +57,6 @@ Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf
      * [Running the sample application in Apache Karaf](wiki/Running-the-sample-application-in-Apache-Karaf)
      * [JavaDoc](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/)
      * [Proposed features](wiki/Proposed-features)
+     * [Logging](wiki/Logging)
 * Specification
      * [AMD Loader Spec extension to support aggregation service](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service)
