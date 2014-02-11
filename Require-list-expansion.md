@@ -26,23 +26,20 @@ Require list expansion is optional, and is enabled by setting the **expandRequir
 
 ## Require list expansion vs. response expansion
 
-Although require list expansion runs counter to the goal of minimizing the size of the JavaScript code, it is often more than out-weighed by the reduction in the number of HTTP requests needed to load the requested modules.  The alternative to require list expansion is response expansion, where the server expands the response to include the modules that comprise the nested dependencies of the requested modules.  This approach, however, requires that the server maintain client state information about which modules have already been delivered to the client so that are not delivered multiple times, or else the request needs to include information about which modules the client already has.  Both of these approaches have drawbacks.  Maintaining client state on the server incurs performance penalties (session state must be serialized to support clustered environments) and including information about previously loaded modules in the request consumes URL space that could otherwise be used to specify requested modules and runs the risk of not being able to specify the entire module list if it is large.  Also, the server may not be able to  expand the response to include modules that specify a loader plug-in if the server doesn't know details about the plug-in's implementation.
+Although require list expansion runs counter to the goal of minimizing the size of the JavaScript code, the slightly increased code size is often more than out-weighed by the reduction in the number of HTTP requests needed to load the requested modules.  The alternative to require list expansion is response expansion, where the server expands the response to include the modules that comprise the nested dependencies of the requested modules.  This approach, however, generally requires that the server maintain client state information about which modules have already been delivered to the client so that they are not delivered multiple times, or else the request needs to include information about which modules the client already has.  Both of these approaches have drawbacks.  Maintaining client state on the server incurs performance penalties (session state must be serialized to support clustered environments) and including information about previously loaded modules in the request consumes URL space that could otherwise be used to specify requested modules and runs the risk of not being able to specify the entire module list if it is large.  Also, the server may not be able to  expand the response to include modules that specify a loader plug-in if the server doesn't know details about the plug-in's implementation.
 
-By expanding require lists, the Aggregator lets the loader be in charge of knowing what has been loaded on the client, thus allowing the servlet to be stateless.  Loader plug-ins that delegate the loading of resources to the text plugin (like the CSS plugin provided with the sample app), can fully leverage the Aggregator and take advantage of require list expansion because requests for these resources can be aggregated along with JavaScript and other supported resource types.
+The Aggregator takes a hybrid approach, supporting server-side expansion for the initial, application bootstrap request, and then relying on require list expansion for all subsequent requests to load modules. 
 
-The Aggregator tries to minimize the impact of require list expansion on modules size by trimming expanded require lists as described in the following section.
+This approach allows the AMD loader to be in charge of knowing what has been loaded on the client, thus allowing the Aggregator to be stateless.  Loader plug-ins that delegate the loading of resources to the text plugin (like the CSS plugin provided with the sample app), can fully leverage the Aggregator and take advantage of require list expansion because requests for these resources can be aggregated along with JavaScript and other supported resource types.
+
+The Aggregator minimizes the impact of require list expansion on modules size by trimming expanded require lists as described in the following section.
 
 ## Trimming of expanded require lists
 
-Expanded require lists are trimmed to exclude the modules specified in the [server-side AMD config](The-Server-side-AMD-Config-file) **deps** property, including all of the listed module's expanded dependencies.
-
-Expanded require lists are also trimmed to exclude any required (explicit and expanded) modules from containing closures. So in the following example:
-<pre>define(["foo"], function(foo) { 
-	. 
-	require(["bar"], function(bar) {
-	});
-});</pre>
-the require list ["bar"] will be expanded by the Aggregator to include all of bar's nested dependencies, excluding those dependencies that foo and bar have in common. This filtering of expanded dependencies takes place for require lists enclosed within closures created by both define() and require() calls, for multiple levels of nesting.
+In order to minimize the impact of require list expansion on code size, expanded require lists are trimmed to exclude any modules contained in the following:
+ * All of the modules in the response containing the module being expanded, as well as their nested dependencies.
+ * The modules specified in the [server-side AMD config](The-Server-side-AMD-Config-file) **deps** property, including all of those module's nested dependencies.
+ * Any modules specified in the dependency lists associated with the closures created by enclosing define() and require() function callbacks, including all of those modules nested dependencies.  
 
 ## The has! loader plugin
 
