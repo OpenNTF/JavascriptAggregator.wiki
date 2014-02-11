@@ -62,6 +62,12 @@ The following options may be specified in the properties file, or set while the 
 			</tr>
 			<tr>
 				<td>
+					<strong>disableHasPluginBranching</strong></td>
+				<td>
+					If true, then [has! loader plugin branching](https://github.com/OpenNTF/JavascriptAggregator/wiki/Require-list-expansion#wiki-has-plugin-branching-in-require-list-expansion) will be disabled during require list expansion.</td>
+			</tr>
+			<tr>
+				<td>
 					<strong>deleteDelay</strong></td>
 				<td>
 					Specifies the delete delay timeout.  This is the amount of time, in seconds, to wait before deleting cache files from the file system after a cache file is no longer needed.  The purpose of delaying the deletion of cache files is to allow all request threads that may be using the file to complete before the file is removed.  The default value is 3 minutes, however, expired cache files may be deleted before the deleteDelay timeout has expired if the server is shut down.</td>
