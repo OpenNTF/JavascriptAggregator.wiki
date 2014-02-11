@@ -1,2 +1,1 @@
-* [(Proposed) Mitigating the impact of require list expansion with expanded module list consolidation](%28Proposed%29-Mitigating-the-impact-of-require-list-expansion-with-expanded-module-list-consolidation)
 * [(Proposed) Static layer definitions](%28Proposed%29-Static-layer-definitions)
