@@ -6,7 +6,7 @@ karaf.framework=equinox
  1. Start Apache Karaf. _(see karaf docs for how to start on your system or for running as a system service)_
  1. Install the http feature:
 ```
-feature:install http
+features:install http
 ```
  1. Create the file `{karaf.install}/etc/org.ops4j.pax.web.cfg` with the following content:
 ```
