@@ -31,6 +31,6 @@
    install http://download.eclipse.org/eclipse/updates/4.3/R-4.3-201306052000/plugins/org.eclipse.equinox.http.registry_1.1.300.v20130402-1529.jar
    ```
 
-1. Copy the 3 jaggr bundles to the `{karaf.install}/deploy` folder.
+1. Copy all 4 jaggr bundles to the `{karaf.install}/deploy` folder. (3 if you're using the 1.1.x branch)
 
 You should now be able to start the jaggr bundles and view the sample app on your server (port 8080, or whatever you chose above) at `test/res/test.html`.
