@@ -35,9 +35,9 @@ This extension point allows third-parties to provide support for additional reso
    			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/>&gt;
    		&lt;factory scheme="bundleresource"
    			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/>&gt;
-   		&ltfactory scheme="namedbundleresource"
+   		&lt;factory scheme="namedbundleresource"
    			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/&gt;
-   &lt/extension&gt;
+   &lt;/extension&gt;
 </pre>
 Applications specify the id(s) of resourcefactory extension(s) used by the application using one or more **resourcefactories** [servlet init-params](Servlet-init-params).  If no **resourcefactories** servlet init-param is specified, then the **default.resourcefactories** extension defined in the aggregator's plugin.xml is used.
 
