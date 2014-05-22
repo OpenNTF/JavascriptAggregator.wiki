@@ -59,6 +59,7 @@ Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf
      * [Running the sample application in Eclipse](wiki/Running-the-sample-application-in-Eclispe)
      * [Running the sample application in Apache Karaf](wiki/Running-the-sample-application-in-Apache-Karaf)
      * [JavaDoc](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/)
+     * [Decoding Aggregator request URLs](wiki/Decoding-Aggregator-request-URLs)
      * [Proposed features](wiki/Proposed-features)
      * [Logging](wiki/Logging)
 * Specification
