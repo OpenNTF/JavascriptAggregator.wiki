@@ -1,15 +1,12 @@
-The purpose of this wiki is to provide useful information about the JavaScript Aggregator project.  The JavaScript aggregator (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) loader that supports the [loader extension API](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service).  At the time of this writing, the [Dojo](https://dojotoolkit.org/) loader in Dojo 1.7.3 and 1.8 supports this API, and Dojo 1.7.1 or 1.7.2 may be used with this patch [http://bugs.dojotoolkit.org/ticket/14198](http://bugs.dojotoolkit.org/ticket/14198).
+The purpose of this wiki is to provide useful information about the JavaScript Aggregator project.  The JavaScript aggregator (or, throughout this wiki, the Aggregator) is an OSGi servlet that provides aggregation and code minification services to an [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) loader that supports the [loader extension API](wiki/AMD-Loader-Spec-extension-to-support-aggregation-service).  At the time of this writing, the [Dojo](https://dojotoolkit.org/) loader in Dojo 1.7.3 and greater supports this API, and Dojo 1.7.1 or 1.7.2 may be used with this patch [http://bugs.dojotoolkit.org/ticket/14198](http://bugs.dojotoolkit.org/ticket/14198).
 
-## What is AMD?
 AMD stands for Asynchronous Module Definition.  The [AMD API](https://github.com/amdjs/amdjs-api/wiki/AMD) specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded.  Organizing JavaScript code into modules aids development by promoting modularization and code reuse, but can result in an excessive number of requests, impacting the performance of web applications. 
 
 There are two general approaches to resolving this problem:
 * Static layer builds - collections of minified and aggregated modules organized into pre-defined layers that are defined by developers
 * On-demand module aggregation and minification performed by some server-side process
 
-## Aggregator Features
-
-The Aggregator is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the Aggregator also provides:
+The JavaScript Aggregator is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the Aggregator also provides:
 
 * [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler
 * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
@@ -20,11 +17,17 @@ The Aggregator is an instance of the later approach.  It utilizes a client-side 
 
 ##Extensibility
 
-The Aggregator supports extensibility through the eclipse extension registry which is supported by the OSGi framework.  Three extension points are provided.  They are:
+The Aggregator supports extensibility through the eclipse extension registry which is supported by the OSGi framework.  Four extension points are provided.  They are:
 
 * [com.ibm.jaggr.service.resourcefactory](wiki/Extensibility#wiki-resourcefactory) - Provides the ability for third-parties to support resources in alternate repositories such as jar files, databases, etc.  By default, the Aggregator supports resources on the server's file system and in OSGi bundles.
 * [com.ibm.jaggr.service.modulebuilder](wiki/Extensibility#wiki-modulebuilder) - Provides the ability for third-parties to support build/minification of resource types specified by file extension (e.g. css, html, etc.).  The Aggregator provides default implementations for the javascript and css builders.
 * [com.ibm.jaggr.service.httptransport](wiki/Extensibility#wiki-httptransport) - Enables third parties to provide named HTTP transport implementations.  The HTTP transport is the component responsible for extending the client loader, forming the HTTP requests to the server and on the server, for parsing and interpreting the request.  The HTTP transport also deals with any loader specific output requirements, such as formatting of the response, etc.
+* [com.ibm.jaggr.service.serviceprovider]() - Provides the ability for third-parties to extend the aggregator by registering OSGi services used by the Aggregator.  Such services include 
+[com.ibm.jaggr.core.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/IVariableResolver.html), 
+[com.ibm.jaggr.core.options.IOptionsListener](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/options/IOptionsListener.html) 
+and 
+[com.ibm.jaggr.core.config.IConigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html), 
+etc.
 
 ## Transparency
 
