@@ -57,31 +57,6 @@ The AMD loader config, along with the loader extension config (the combo propert
 		</tr>
 		<tr>
 			<td>
-				<strong>exportNames</strong></td>
-			<td>
-
-					If boolean true or "true" or "1", then the Aggregator will export module names in the define() functions of anonymous modules.  In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader.
-
-					Anonymous modules do not declare the module name in the define() function.  For example, the following defines an anonymous module:
-<pre>
-define(["dojo/connect", "dojo/query"], function(connect, query) {
-    . . .
-});
-</pre>
-					When a module is requested and this option is specified, the name used to request the module is inserted into the define function as the first parameter, so if the module containing the example above is requested as js/moduleA, then the define function will be rewritten by the Aggregator as follows:
-<pre>
-define("js/moduleA", ["dojo/connect", "dojo/query"], function(connect, query) {
-    . . .
-});
-</pre>
-				
-					This option does not work when optimze='none' is specified because the functionality is implemented by a custom compiler pass and the compiler is not used when optimization is disabled.
-				<p>
-					This option maps directly to the <strong>exportName</strong> URL query arg for the Aggregator servlet.</p>
-			</td>
-		</tr>
-		<tr>
-			<td>
 				<strong>extraArgs</strong></td>
 			<td>
 				Aggregator extensions may support additional query args in Aggregator URLs.&nbsp; This property provides a mechanism for applications to specify name/value pairs for arbitrary query args. The value is an object who's property names and values are mapped directly to URL query arg names and values for all Aggregator requests.</td>
