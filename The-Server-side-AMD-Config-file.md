@@ -38,7 +38,7 @@ It is convenient to assign the value returned by the function to the cacheBust c
 
 ## <a id="scopemod"></a>Extending the config scope
 
-In addition to the functions and properties listed above, the config scope may be extended by third parties using the [com.ibm.jaggr.core.config.IConfigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html) interface.  Implementations of this interface are registered with the OSGi service registry either through application code or via the [com.ibm.jaggr.service.serviceprovider](wiki/Extensibility#httptransport) extension point.  The <strong>getBundleVersionsHash</strong> function is implemented this way and may be used as an example of how to extend the config scope.
+In addition to the functions and properties listed above, the config scope may be extended by third parties using the [com.ibm.jaggr.core.config.IConfigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html) interface.  Implementations of this interface are registered with the OSGi service registry either through application code or via the [com.ibm.jaggr.service.serviceprovider](wiki/Extensibility#serviceprovider) extension point.  The <strong>getBundleVersionsHash</strong> function is implemented this way and may be used as an example of how to extend the config scope.
 
 ## <a id="override"></a>Override URIs
 
