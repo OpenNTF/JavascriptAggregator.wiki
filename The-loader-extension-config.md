@@ -45,9 +45,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 				<strong>optimize</strong></td>
 			<td>
 					One of "simple", "whitespace" or "none".  Specifies the level of optimization performed on the requested modules.  The default value is "simple".  This property maps directly to the <strong>optimize</strong> URL query arg for the Aggregator servlet.
-
-					Setting the value of this property to "none" has the side-effect of disabling module name exporting (see the <strong>exportNames</strong> property in this table) because the module name exporting of JavaScript modules is performed by a custom compiler pass module using the Google closure compiler and when optimization is disabled, then the compiler is not used.
-
+<p>		
 					Development mode or debug mode must be enabled for this option to be recognized.
 			</td>
 		</tr>
