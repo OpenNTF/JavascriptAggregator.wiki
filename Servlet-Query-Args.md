@@ -86,18 +86,6 @@ Some query args have short-name aliases that are used by the transport when it g
 			<tr>
 				<td>
 					<p>
-						<strong>exportNames</strong></p>
-					<p>
-						alias=<strong>en</strong></p>
-				</td>
-				<td>
-					This query arg corresponds to the <strong>exportNames</strong><a href="The-loader-extension-config">loader extension config</a> property. Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
-				<td>
-					dojo.httptransport</td>
-			</tr>
-			<tr>
-				<td>
-					<p>
 						<strong>showFilenames</strong></p>
 					<p>
 						alias=<strong>fn</strong></p>
