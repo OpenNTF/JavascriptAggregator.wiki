@@ -34,7 +34,7 @@ When the server-side config javascript is being evaluated, the following JavaScr
 The **baseUrl**, **paths** and **location** properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
 ## Config properties
-&nbsp;<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%; margin-bottom: 1em;">
+&nbsp;<table align="left" border="1" cellpadding="1" cellspacing="1" style="margin-bottom: 1em;">
 			<thead>
 				<tr>
 					<th scope="col" style="width: 100px;">
