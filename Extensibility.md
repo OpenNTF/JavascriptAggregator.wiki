@@ -18,7 +18,7 @@
 </pre>
 The module type is determined by the file type of the module resource (e.g. css, js, html, etc.).  The default module type of '*' is recognized as matching any module type that does not match another registered extension.
 
-Applications specify the id(s) of module builder extension(s) used by the application using one or more **modulebuilders** [servlet init-params]{Servlet-init-params).  If no **modulebuilders** servlet init-param is specified, then the **default.modulebuilders** extension defined in the aggregator's plugin.xml is used.
+Applications specify the id(s) of module builder extension(s) used by the application using one or more **modulebuilders** [servlet init-params]{../wiki/Servlet-init-params).  If no **modulebuilders** servlet init-param is specified, then the **default.modulebuilders** extension defined in the aggregator's plugin.xml is used.
 
 modulebuilder extension are required to provide an implementation of [com.ibm.jaggr.service.modulebuilder.IModuleBuilder](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/modulebuilder/IModuleBuilder.html)
 
@@ -39,7 +39,7 @@ This extension point allows third-parties to provide support for additional reso
    			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/&gt;
    &lt;/extension&gt;
 </pre>
-Applications specify the id(s) of resourcefactory extension(s) used by the application using one or more **resourcefactories** [servlet init-params](Servlet-init-params).  If no **resourcefactories** servlet init-param is specified, then the **default.resourcefactories** extension defined in the aggregator's plugin.xml is used.
+Applications specify the id(s) of resourcefactory extension(s) used by the application using one or more **resourcefactories** [servlet init-params](../wiki/Servlet-init-params).  If no **resourcefactories** servlet init-param is specified, then the **default.resourcefactories** extension defined in the aggregator's plugin.xml is used.
 
 resourcefactory extension are required to provide an implementation of [com.ibm.jaggr.service.resource.IResourceFactory](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/resource/IResourceFactory.html).
 
@@ -47,16 +47,17 @@ resourcefactory extension are required to provide an implementation of [com.ibm.
 
 This extension point allows third-parties to register OSGi service providers.  The service provider is registered with the OSGi service registry under the interface name specified by the extension's <strong>service</strong> attribute.  The following markup declaring the configextenson.bundleVersionHash service provider is from the Aggregator's plugin.xml:
 <pre>
-	<extension
+	&lt;extension
 	        id="configextension.bundleVersionsHash"
-	        point="com.ibm.jaggr.service.serviceprovider">
-		<serviceprovider 
+	        point="com.ibm.jaggr.service.serviceprovider"&gt;
+		&lt;serviceprovider 
 		         class="com.ibm.jaggr.service.impl.config.BundleVersionsHash" 
-		         service="com.ibm.jaggr.core.config.IConfigScopeModifier">
-			<init-param name="propName" value="getBundleVersionsHash"/>
-		</serviceprovider>
-	</extension>
+		         service="com.ibm.jaggr.core.config.IConfigScopeModifier"&gt;
+			&lt;init-param name="propName" value="getBundleVersionsHash"/&gt;
+		&lt;/serviceprovider&gt;
+	&lt;/extension&gt;
 </pre>
+Applications specify the id(s) of the serviceprovider extension{s) used by the application using the **serviceproviders** [servlet init-param](../wiki/Servlet-init-params).
 
 ### <a id="httptransport"></a><u>com.ibm.jaggr.service.httptransport</u>
 
@@ -71,6 +72,6 @@ The following markup declaring the default HTTP transport is from the Aggregator
    		    class="com.ibm.jaggr.service.impl.transport.DojoHttpTransport"/&gt;
    &lt;/extension&gt;
 </pre>
-Applications specify the id of the transport extension used by the application using the **httptransport** [servlet init-param](Servlet-init-param).  If no **httptransport** servlet init-param is specified, then the **dojo.httptransport** extension defined in the aggregator's plugin.xml is used.
+Applications specify the id of the transport extension used by the application using the **httptransport** [servlet init-param](../wiki/Servlet-init-params).  If no **httptransport** servlet init-param is specified, then the **dojo.httptransport** extension defined in the aggregator's plugin.xml is used.
 
 httptransport extensions are required to provide an implementation of [com.ibm.jaggr.service.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/transport/IHttpTransport.html).
