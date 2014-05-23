@@ -1,9 +1,11 @@
 We primarily use [eclipse](http://www.eclipse.org)(Indigo) when developing this project.  We use 
 [maven](http://maven.apache.org/guides/getting-started/index.html) to build it with the 
-[m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit) plugins in eclipse.
+[m2e](http://eclipse.org/m2e) and [egit](http://www.eclipse.org/egit) plugins in eclipse.  Due to the presence of java.nio.files dependencies in jaggr-core, developers running from within eclipse should use a java7 jre/jdk for development and running the bundles out of the eclipse workspace. Maven will generate java6 compatible jars from the command line. 
 
 The project root consists of 3 child maven projects:
- 1. **jaggr-service** - The aggregator.
+ 1. **jaggr-assembly** 
+ 1. **jaggr-service** - The aggregator core functionality
+ 1. **jaggr-service** - The aggregator OSGi specific functionality.
  1. **jaggr-sample** - A sample application that uses the aggregator.
  1. **jaggr-sample-dojo** - A sample bundle that provides dojo (currently 1.8) for the sample webapp.
 
