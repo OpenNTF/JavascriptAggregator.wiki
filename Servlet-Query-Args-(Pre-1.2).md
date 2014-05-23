@@ -1,0 +1,168 @@
+This section describes the URL query args that are honored by the Aggregator servlet. 
+
+In general, the core Aggregator does not know anything about URL query args.  The Aggregator relies on extensions implementing the **com.ibm.jaggr.service.httptransport** extension point to translate URL query args into request attributes defined by the [com.ibm.jaggr.service.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/transport/IHttpTransport.html) interface.  In addition, module builders (extensions implementing the **com.ibm.jaggr.service.modulebuilder** extension point) may support additional query args.  The table below indicates which extension implements support for which query args.
+
+Some query args are used only in application generated requests to load a boot layer while others are used only in loader generated requests to load additional modules.  The comments in the table below indicate which apply.  Loader generated requests employ various types of data encoding to conserve space, making it difficult or impossible for a human observer to decipher the request.  A [request decoder](../Decoding-Aggregator-request-URLs) module is provided to allow for the decoding of loader generated requests on the client for diagnostic or debugging purposes.
+
+Some query args have short-name aliases that are used by the transport when it generates a request in order to conserve URL space.  If a query arg has a short-name alias, it is listed below the long name version in the first column.
+	<table border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
+		<thead>
+			<tr>
+				<th scope="col">
+					Arg name</th>
+				<th scope="col">
+					Description</th>
+				<th scope="col">
+					implementing extension id</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>
+					<strong>modules</strong> and <strong>moduleIds</strong></td>
+				<td>
+					Together, these specify encodings of the modules being requested.  Used only for loader generated requests.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>count</strong></td>
+				<td>
+					Specifies the number of modules requested by the <strong>modules</strong> and <strong>moduleIds</strong> query args.  Used only for loader generated requets.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>scripts</strong></td>
+				<td>
+					Specifies a comma separated list of non-AMD script modules to include in the response.  Typically used by application generated requests to load the loader config, the loader extension config, and the AMD loader, plus any other non-AMD script files that should be included in the application boot layer.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>deps</strong></td>
+				<td>
+					Specifies a comma separated list of AMD modules to include in the response.  Used by application generated requests to specify the modules to include in the boot layer for the application.  The specified modules, along with the expanded dependencies of the specified modules will be added to the boot layer, and a synthetic require call will be invoked to initialize the modules.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>preloads</strong></td>
+				<td>
+					Like <strong>deps</strong>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call if they are direct or indirect dependencies of the modules specified in <strong>deps</strong>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>			<tr>
+				<td>
+					<strong>has</strong></td>
+				<td>
+					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>hasEnc</strong></td>
+				<td>
+					Specifies an encoded representation of the features defined on the client.  The encoding is used to reduce the amount of space needed to represent the data.  Used only by loader generated requests.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>hasBranching</strong></p>
+					<p>
+						alias=<strong>hb</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>hasBranching</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>optimize</strong></p>
+					<p>
+						alias=<strong>opt</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>optimize</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>simple</code>, <code>whitespace</code>, or <code>none</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>expandRequire</strong></p>
+					<p>
+						alias=<strong>re</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>expandRequire</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>showFilenames</strong></p>
+					<p>
+						alias=<strong>fn</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>showFilenames</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
+						<strong>noCache</strong></p>
+					<p>
+						alias=<strong>nc</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>noCache</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>configVarName</strong></td>
+				<td>
+					Specifies the name of the config var used for the loader config.  The default is <strong>require</strong>.  This parameter may be used to specify an alternate config var name if something other than <strong>require</strong> is used.  This information is needed only for the initial request that loads the loader config and the loader.  It is used to help the Aggregator locate the loader config <strong>deps</strong> property so that it can expand the module list specified in the <strong>deps</strong> property to include nested dependencies.  See <a href="Require-list-expansion">Require list expansion</a> for more details.</td>
+				<td>
+					&nbsp;</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>inlineImports</strong></td>
+				<td>
+					A debugging aid to disable inlining of CSS imports for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code>has the same effect as not specifying anything.</td>
+				<td>
+					<p>
+						default.modulebuilders</p>
+					<p>
+						(CSSModuleBuilder)</p>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>inlineImages</strong></td>
+				<td>
+					A debugging aid to disable inlining of images in CSS files for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>  Values may be one of <code>true</code>,<code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code> has the same effect as not specifying anything.</td>
+				<td>
+					<p>
+						default.modulebuilders</p>
+					<p>
+						(CSSModuleBuilder)</p>
+				</td>
+			</tr>
+		</tbody>
+	</table>
