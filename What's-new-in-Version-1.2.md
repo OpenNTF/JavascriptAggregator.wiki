@@ -1,0 +1,19 @@
+* The code has been refactored to separate out OSGi dependencies from core functionality.  This is intended to make it easier to leverage JAGGR functionality in non-OSGi environments.  We expect to provide a non-OSGi sample application, packaged as a WAR application, in a future release.
+
+  Core JAGGR functionality can now be found in the jaggr-core project, while OSGi specific functionality can be found in the jaggr-service project.
+
+* The **exportNames** loader extension config param and URL query arg have been removed.  Module names are now always exported.
+
+* Use of optimize=none compiler option no longer disables some JAGGR features such as require list expansion and module name exporting.
+
+* Remove overloading of **modules** query arg.  The **modules** query arg is now used only for loader generated URLs.  Application generated URLs now use the **scripts**, **deps** and **preloads**. See [Servlet Query Args](../wiki/Servlet-query-args) for details.
+
+* Reduce the occurrence of request splitting by using advanced encoding techniques to specify module names and features states in request URLs.  
+
+* Provide [request decoder](../wiki/Decoding-Aggregator-request-URLs) module for client-side diagnostic purposes.
+
+* Enhance extensibility by adding [com.ibm.jaggr.service.serviceprovider](../wiki/Extensibility#comibmjaggrserviceserviceprovider) extension point for third-party extensions that wish to register OSGi services used by JAGGR
+
+* Add the [com.ibm.jaggr.core.config.IConfigScopeModifier]() service provider interface to allow third-party developers to extend the config scope used to evaluate the [Server-side AMD config](../wiki/The-Server-side-AMD-Config-file). This enables the addition of functions and properties that can be referenced by the config JavaScript.
+
+* Add the [getBundleVersionsHash](../wiki/The-Server-side-AMD-Config-file#getbundleversionhash) config scope function which returns an MD5 hash of bundle header values for the specified bundles.  This function may be used by the server-side config javascript to assign a value to the cacheBust config property which will be updated whenever the bundle header values in any of the specified bundles changes.  The functions also serves as an example on how to use the com.ibm.jaggr.core.config.IConfigScopeModifier service provider interface to extend the config scope for the javascript config.
