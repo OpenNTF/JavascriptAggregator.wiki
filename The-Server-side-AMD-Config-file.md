@@ -27,18 +27,22 @@ When the server-side config javascript is being evaluated, the following JavaScr
 <dt>options<dt><dd>An object of the name-value pairs defined in the Aggregator <a href="Options">options</a></dd>
 <dt>headers</dt><dd>An object of the name-value pairs specified in the bundle manifest for the contributing bundle (i.e. the bundle that instantiated the servlet)</dd>
 <dt>console</dt><dd>An object containing logging methods such as error, warn, info and log.  These methods can be used to write messages to the server logs from javascript code in the config</dd>
-<dt>getBundleVersionHash</dt><dd>
+<dt>getBundleVersionHash (version 1.2)</dt><dd>
 A function that returns an MD5 hash of the bundle header properties (default: Bundle-Version) for the specified bundles.  If the first argument is an array, then the array specifies the list of bundle header properties to include, followed by the bundle names.  Syntax is:
 <p><code>getBundleVersionsHash('com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 <p><code>getBundleVersionsHash(['Bundle-Version', 'Bnd-LastModified'], 
                          'com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 It is convenient to assign the value returned by the function to the cacheBust config property because the value will automatically change whenever the values of any of the bundle headers in any of the specified bundles changes.
+<p>
+This function is new in version 1.2.
 </dd>
 </dl>
 
 ## <a id="scopemod"></a>Extending the config scope
 
 In addition to the functions and properties listed above, the config scope may be extended by third parties using the [com.ibm.jaggr.core.config.IConfigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html) interface.  Implementations of this interface are registered with the OSGi service registry either through application code or via the [com.ibm.jaggr.service.serviceprovider](wiki/Extensibility#serviceprovider) extension point.  The <strong>getBundleVersionsHash</strong> function is implemented this way and may be used as an example of how to extend the config scope.
+
+This feature is new in version 1.2
 
 ## <a id="override"></a>Override URIs
 
