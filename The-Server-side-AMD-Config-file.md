@@ -27,7 +27,7 @@ When the server-side config javascript is being evaluated, the following JavaScr
 <dt>options<dt><dd>An object of the name-value pairs defined in the Aggregator <a href="Options">options</a></dd>
 <dt>headers</dt><dd>An object of the name-value pairs specified in the bundle manifest for the contributing bundle (i.e. the bundle that instantiated the servlet)</dd>
 <dt>console</dt><dd>An object containing logging methods such as error, warn, info and log.  These methods can be used to write messages to the server logs from javascript code in the config</dd>
-<dt><a id="getbundleversionhash"></a>getBundleVersionHash (version 1.2)</dt><dd>
+<dt><a name="getbundleversionhash"></a>getBundleVersionHash (version 1.2)</dt><dd>
 A function that returns an MD5 hash of the bundle header properties (default: Bundle-Version) for the specified bundles.  If the first argument is an array, then the array specifies the list of bundle header properties to include, followed by the bundle names.  Syntax is:
 <p><code>getBundleVersionsHash('com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 <p><code>getBundleVersionsHash(['Bundle-Version', 'Bnd-LastModified'], 
