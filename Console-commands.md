@@ -4,7 +4,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%">
 			<thead>
 				<tr>
-					<th scope="col" style="width: 500px;">
+					<th scope="col">
 						Command</th>
 					<th scope="col">
 						Description</th>
