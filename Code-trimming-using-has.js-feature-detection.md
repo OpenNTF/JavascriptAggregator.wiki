@@ -70,6 +70,9 @@ The Aggregator provides the ability to utilize a browser cookie for sending the 
 ## <a id="feature-list-map"></a>Sending the feature list in an encoded state map
 
 This is the preferred approach for sending feature state to the Aggregator as it consumes a small amount of URL space and it avoids the pitfalls of using a cookie (i.e. firewall restrictions, etc.).  To use this approach, include the [combo/dojo/featureMap](../blob/master/jaggr-core/WebContent/dojo/featureMap.js) module in your application's initial bootstrap layer (see the sample application for an exqmple of how to do this).  The encoded state map is specified in the **hasEnc** query arg on all subsequent requests.
+
+To see what features are being sent by the client, you can use the [request decoder](../wiki/Decoding-Aggregator-request-URLs), available in versions 1.2 and above.
+
 ## Filtering the feature list
 
 You can also limit the size of the feature list that is sent to the server by providing a filter function using the **featureFilter** property of the [loader extension config](The-loader-extension-config)
