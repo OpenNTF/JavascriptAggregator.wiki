@@ -2,6 +2,8 @@
 
   Core JAGGR functionality can now be found in the jaggr-core project, while OSGi specific functionality can be found in the jaggr-service project.
 
+* Add module builder for [LESS](http://lesscss.org/features/#features-overview-feature) stylesheets.
+
 * The **exportNames** loader extension config param and URL query arg have been removed.  Module names are now always exported.
 
 * Use of optimize=none compiler option no longer disables some JAGGR features such as require list expansion and module name exporting.
@@ -16,4 +18,10 @@
 
 * Add the [com.ibm.jaggr.core.config.IConfigScopeModifier]() service provider interface to allow third-party developers to extend the config scope used to evaluate the [Server-side AMD config](../wiki/The-Server-side-AMD-Config-file). This enables the addition of functions and properties that can be referenced by the config JavaScript.
 
-* Add the [getBundleVersionsHash](../wiki/The-Server-side-AMD-Config-file#user-content-getbundleversionhash) config scope function which returns an MD5 hash of bundle header values for the specified bundles.  This function may be used by the server-side config javascript to assign a value to the cacheBust config property which will be updated whenever the bundle header values in any of the specified bundles changes.  The functions also serves as an example on how to use the com.ibm.jaggr.core.config.IConfigScopeModifier service provider interface to extend the config scope for the javascript config.
+* Add the [getBundleVersionsHash()](../wiki/The-Server-side-AMD-Config-file#user-content-getbundleversionhash) config scope function which returns an MD5 hash of bundle header values for the specified bundles.  This function may be used by the [Server-side AMD config](../wiki/The-Server-side-AMD-Config-file) JavaScript to assign a value to the **cacheBust** config property which will be updated whenever the bundle header values in any of the specified bundles changes.  The function also serves as an example on how to use the [com.ibm.jaggr.service.serviceprovider](../wiki/Extensibility#comibmjaggrserviceserviceprovider) extension point and the [com.ibm.jaggr.core.config.IConfigScopeModifier]() service provider interface to extend the config scope.
+
+* Performance improvements (especially for dependency scanning) through the use of the nio (Native I/O) package on Java 7 platforms.
+
+* Fix alias resolution to more closely resemble the behavior of the Dojo loader.
+
+* Various bug fixes.
