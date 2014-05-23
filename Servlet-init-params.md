@@ -37,6 +37,12 @@ The Aggregator supports the following servlet init-params:
 				</tr>
 				<tr>
 					<td>
+						<strong>serviceproviders</strong></td>
+					<td>
+						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.serviceproviders</strong> extension point that is used by the application.&nbsp; More than one <strong>serviceproviders</strong> extension may be specified.&nbsp;  See [Extensibility](wiki/Extensibility) for a description of service provider extensions.</td>
+				</tr>
+				<tr>
+					<td>
 						<strong>httptransport</strong></td>
 					<td>
 						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.httptransport </strong>extension point that is used by the application.&nbsp; If not specified, the <strong>dojo.httptransport</strong> extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of http transport extensions.</td>
