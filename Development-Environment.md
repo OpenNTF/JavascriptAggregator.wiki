@@ -34,7 +34,7 @@ least version 1.2 from [the repository listed on the m2e site](http://eclipse.or
 ![gitwizard](//raw.github.com/wiki/OpenNTF/JavascriptAggregator/Development-Environment.images/gitwizard.png)
  1. Select the **jaggr** project and choose finish. You should now have the jaggr project in your workspace.
  1. Right click on the jaggr project and choose **Import...** then **Maven -> Existing Maven Projects** 
- 1. Select the **jaggr-service**, **jaggr-sample**, and **jaggr-sample-dojo** projects and click finish.
+ 1. Select the **jaggr-assembly**, **jaggr-core**, **jaggr-service**, **jaggr-sample**, and **jaggr-sample-dojo** projects and click finish.
 
 
 ## Building the source code
