@@ -19,9 +19,9 @@ Some query args have short-name aliases that are used by the transport when it g
 		<tbody>
 			<tr>
 				<td>
-					<strong>modules</strong> and <strong>moduleIds</strong></td>
+					<strong>modules</strong></td>
 				<td>
-					Together, these specify encodings of the modules being requested.  Used only for loader generated requests.</td>
+					Specifies the list of modules being requested. This may be either a simple list of comma delimited names, or an encoded list which utilizes path folding in order to conserve URL space. The former is utilized by consumers when specifying the initial list of modules that include the AMD loader. The latter is used by the transport when requesting modules on behalf of the AMD loader.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -29,46 +29,15 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>count</strong></td>
 				<td>
-					Specifies the number of modules requested by the <strong>modules</strong> and <strong>moduleIds</strong> query args.  Used only for loader generated requets.</td>
+					Specifies the number of modules being requested Only needed when <strong>modules</strong> specifies an encoded (path folded) list of module names.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
 			<tr>
-				<td>
-					<strong>scripts</strong></td>
-				<td>
-					Specifies a comma separated list of non-AMD script modules to include in the response.  Typically used by application generated requests to load the loader config, the loader extension config, and the AMD loader, plus any other non-AMD script files that should be included in the application boot layer.</td>
-				<td>
-					dojo.httptransport</td>
-			</tr>
-			<tr>
-				<td>
-					<strong>deps</strong></td>
-				<td>
-					Specifies a comma separated list of AMD modules to include in the response.  Used by application generated requests to specify the modules to include in the boot layer for the application.  The specified modules, along with the expanded dependencies of the specified modules will be added to the boot layer, and a synthetic require call will be invoked to initialize the modules.</td>
-				<td>
-					dojo.httptransport</td>
-			</tr>
-			<tr>
-				<td>
-					<strong>preloads</strong></td>
-				<td>
-					Like <strong>deps</strong>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call if they are direct or indirect dependencies of the modules specified in <strong>deps</strong>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
-				<td>
-					dojo.httptransport</td>
-			</tr>			<tr>
 				<td>
 					<strong>has</strong></td>
 				<td>
 					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.</td>
-				<td>
-					dojo.httptransport</td>
-			</tr>
-			<tr>
-				<td>
-					<strong>hasEnc</strong></td>
-				<td>
-					Specifies an encoded representation of the features defined on the client.  The encoding is used to reduce the amount of space needed to represent the data.  Used only by loader generated requests.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -81,6 +50,14 @@ Some query args have short-name aliases that are used by the transport when it g
 				</td>
 				<td>
 					This query arg corresponds to the <strong>hasBranching</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>hashash</strong></td>
+				<td>
+					Specifies the MD5 hash of the feature set when the feature set is provided in the has cookie. See [Sending the feature list in a cookie](../wiki/Code-trimming-using-has.js-feature-detection#wiki-feature-list-cookie).</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -111,6 +88,18 @@ Some query args have short-name aliases that are used by the transport when it g
 			<tr>
 				<td>
 					<p>
+						<strong>exportNames</strong></p>
+					<p>
+						alias=<strong>en</strong></p>
+				</td>
+				<td>
+					This query arg corresponds to the <strong>exportNames</strong> <a href="../wiki/Servlet-Query-Args/The-loader-extension-config">loader extension config</a> property. Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<p>
 						<strong>showFilenames</strong></p>
 					<p>
 						alias=<strong>fn</strong></p>
@@ -129,6 +118,20 @@ Some query args have short-name aliases that are used by the transport when it g
 				</td>
 				<td>
 					This query arg corresponds to the <strong>noCache</strong> <a href="The-loader-extension-config">loader extension config</a> property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
+					<strong>require</strong></td>
+				<td>
+					 Specifies a comma delimited list of module names. These modules, together with the modules' dependencies, will be included in the response. Modules that specify a loader plugin will be included in the response if the plugin is the has! or text! loader plugin, or the plugin is listed in the <strong>textPluginDelegators</strong> or <strong>jsPluginDelegators</strong> properties in the <a href="../wiki/Servlet-Query-Args/The-Server-side-AMD-Config-file">Server-Side AMD Config</a> file.
+
+Note that unlike require list expansion, which only expands the dependency list of a require function call, expanded dependencies of modules specified by the <strong>required</strong> query arg are actually included in-line in the response. Any modules not included in the response will be loaded using separate, loader generated, aggregator requests.
+
+This feature is provided for use by application generated URLs that load the AMD loader and loader config. It is never used in Aggregator generated URLs. Its purpose is to provide the ability to load, together with the loader itself, a bootstrap layer of modules for the application.
+
+The required modules, and their expanded dependencies, will be added to the response following any modules specified using the <strong>modules</strong> query arg. The general pattern is to specify non-AMD modules such as the loader and loader config using <strong>modules</strong> and the initially required AMD modules using <strong>required</strong> in the same application generated URL.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
