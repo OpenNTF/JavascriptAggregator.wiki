@@ -67,7 +67,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 				</tr>
 				<tr>
 					<td>
-						<strong><code>aggregator getoptions &lt;servlet&gt;</code></strong></td>
+						<strong><code>aggregator getconfig &lt;servlet&gt;</code></strong></td>
 					<td>
 						Displays the string representation of the evaluated <a href="The-Server-side-AMD-Config-file">server-side config</a></td>
 				</tr>
