@@ -15,3 +15,6 @@ Open a web browser and enter the URL http://localhost/test/res/test.html
 
 To load the application without using the Aggregator, use the URL http://localhost/test/res/test-no-aggr.html
 
+###Using a file sync utility
+
+When running the Aggregator out of Eclipse, web resources from WebContent are read out of the target folder for the project rather than the source folder.  To avoid having to do a Maven build every time you update a JavaScript source file, you can use a file sync utility such as [de.loskutov.FileSync](http://andrei.gmxhome.de/filesync/) to keep selected directories from the source and target folders in sync.  The jaggr-core project already contains a settings file for de.loskutov.FileSync, so to use this utility, you only need to install it into Eclipse.
