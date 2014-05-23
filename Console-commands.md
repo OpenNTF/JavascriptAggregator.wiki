@@ -1,4 +1,6 @@
 When the Aggregator bundle is activated, it registers a CommandProvider that responds to commands entered in the OSGi console beginning with the token 'aggregator'.  The CommandProvider supports the following commands:
+
+<em>Note: The Aggregator supports the use of the felix gogo command processor if it is available.  When using this command processor, the syntax for invoking Aggregator commands is slightly different, using a colon instead of a space between the service identifier (aggregator) and the command token.  For example, the command to list the active servlets would be</em> <code>aggregator:list</code> <em>instead of</em> <code>aggregator list</code>. 
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%">
 			<thead>
 				<tr>
