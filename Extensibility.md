@@ -62,6 +62,8 @@ This extension point allows third-parties to register OSGi service providers.  T
 </pre>
 Applications specify the id(s) of the serviceprovider extension{s) used by the application using the **serviceproviders** [servlet init-param](../wiki/Servlet-init-params).
 
+For the **serviceprovider** element, any name/value pairs specified using the **init-param** attribute are copied to the service registration properties for the service (except for the **name** service registration property, which is always the name of the aggregator instance that is registering the service).
+
 ### <u>com.ibm.jaggr.service.httptransport</u>
 
 This extension point allows third-parties to provide support for additional HTTP Transports.  The HTTP Transport is the Aggregator component that interfaces with the client-side AMD loader.  It provides the implementation for the client-side AMD loader extension, which is responsible for composing the HTTP requests that the loader sends to the Aggregator, and it is responsible for parsing and iterpreting the request on the server, converting URL request parameters into interface defined request attributes.
