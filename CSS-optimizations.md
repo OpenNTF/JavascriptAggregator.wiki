@@ -35,7 +35,14 @@ Various options and parameters for controlling the behavior of the CSS module bu
 				<td>
 					<strong>inlineableImageTypes</strong></td>
 				<td>
-					This property specifies a comma seperated list of image types (filename extension without the leading '.') to inline.&nbsp; The standard image types gif, jpeg, png and tiff are included by default and do not need to be specified here.&nbsp; If you wish additional image types to be inlined, then you must specify them here.</td>
+					This property specifies a comma seperated list of image types (mime types) to inline.&nbsp; The standard image types image/gif, image/jpeg, image/png and image/tiff are included by default and do not need to be specified here.&nbsp; If you wish additional image types to be inlined, then you must specify them here.
+<p>
+**New in 1.2.**  This property may be specified as a map of file-extension/mime-type pairs.  For example:
+<pre>
+inlineableImageTypes:{svg:'image/svg+xml',bmp:'image/bmp'}
+</pre>
+This allows the use of image types not known by the platform.
+</td>
 			</tr>
 			<tr>
 				<td>
