@@ -20,6 +20,8 @@
 
 * Add the [getBundleVersionsHash()](../wiki/The-Server-side-AMD-Config-file#user-content-getbundleversionhash) config scope function which returns an MD5 hash of bundle header values for the specified bundles.  This function may be used by the [Server-side AMD config](../wiki/The-Server-side-AMD-Config-file) JavaScript to assign a value to the **cacheBust** config property which will be updated whenever the bundle header values in any of the specified bundles changes.  The function also serves as an example on how to use the [com.ibm.jaggr.service.serviceprovider](../wiki/Extensibility#comibmjaggrserviceserviceprovider) extension point and the [com.ibm.jaggr.core.config.IConfigScopeModifier]() service provider interface to extend the config scope.
 
+*The <a href="../wiki/CSS-optimizations#user-content-inlineableimagetypes">inlineableImageTypes</a> config property can now be specified as a property map of file-extension/mime-type pairs, so that mime types which are not known by the JVM can be supported.  The original value type of a comma delimited list of mime types is still supported.
+
 * Performance improvements (especially for dependency scanning) through the use of the nio (Native I/O) package on Java 7 platforms.
 
 * Fix alias resolution to more closely resemble the behavior of the Dojo loader.
