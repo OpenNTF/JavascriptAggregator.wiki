@@ -33,7 +33,7 @@ Various options and parameters for controlling the behavior of the CSS module bu
 			</tr>
 			<tr>
 				<td>
-					<strong>inlineableImageTypes</strong></td>
+					<a name="inlineableimagetypes"></a><strong>inlineableImageTypes</strong></td>
 				<td>
 					This property specifies a comma seperated list of image types (mime types) to inline.&nbsp; The standard image types image/gif, image/jpeg, image/png and image/tiff are included by default and do not need to be specified here.&nbsp; If you wish additional image types to be inlined, then you must specify them here.
 <p>
