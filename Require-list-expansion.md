@@ -147,6 +147,11 @@ define(["require", "dijit"], function(require, dijit) {
 </pre>
 In this example, the expanded dependency list for the require call will be smaller because is will exclude all of dijit's declared and nested dependencies.
 
+## Require list expansion and module name id mapping (version 1.2)
+In version 1.2 and greater, the expanded require list is no longer added to the array literal in the require call.  Instead, the expanded require list is declared in an array variable which is appended to the application specified dependencies using the JavaScript Array.concat() function.  This is done in support of module name id mapping of requested modules, which allows the aggregator to specify the names of requested modules on the URL in a much more compact manner, reducing the need for request splitting when URL length limits are exceeded.
+
+Using module name id mapping, the aggregator associates the module names in expanded require lists with module ids (numbers) which are used instead of the names when the loader requests modules from the aggregator.
+
 ## Analyzing require list expansion
 
 The Aggregator provides the following tools for analyzing require list expansion:
