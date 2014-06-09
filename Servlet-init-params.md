@@ -6,6 +6,8 @@ Servlet specific options may be specified using servlet init-params in the plugi
         &lt;/servlet&gt;
     &lt;/extension&gt;
 </pre>
+<p>Substitution variables of the form ${varname} may be used in init-param value strings.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/IVariableResolver.html) interface that have been registered for the Aggregator.  If the named property cannot be resolved, then the value string is not modified.
+<p>
 The Aggregator supports the following servlet init-params:
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
 			<thead>
@@ -59,7 +61,7 @@ The Aggregator supports the following servlet init-params:
                                         <td>
                                                 <strong>options</strong></td>
                                         <td>
-                                                        Specifies the filename of the properties file containing Aggregator <a href="Options">options</a>.  If not specified, the default options file is aggregator.properties in the home directory of the user that launched the server.  Substitution variables of the form ${varname} may be used in the filename.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/IVariableResolver.html) interface that have been registered for the Aggregator.
+                                                        Specifies the filename of the properties file containing Aggregator <a href="Options">options</a>.  If not specified, the default options file is aggregator.properties in the home directory of the user that launched the server.
                                         </td>
                                 </tr>
 			</tbody>
