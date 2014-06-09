@@ -80,3 +80,5 @@ The following markup declaring the default HTTP transport is from the Aggregator
 Applications specify the id of the transport extension used by the application using the **httptransport** [servlet init-param](../wiki/Servlet-init-params).  If no **httptransport** servlet init-param is specified, then the **dojo.httptransport** extension defined in the aggregator's plugin.xml is used.
 
 Transport extensions are required to provide an implementation of [com.ibm.jaggr.service.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/transport/IHttpTransport.html).
+
+For any extensions that accept initialization parameters specified using the init-params element, substitution variables of the form ${varname} may be used in the init-param value attribute.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/IVariableResolver.html) interface that have been registered for the Aggregator.
