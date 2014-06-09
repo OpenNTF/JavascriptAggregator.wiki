@@ -26,4 +26,8 @@
 
 * Fix alias resolution to more closely resemble the behavior of the Dojo loader.
 
+* Variable substitution of the form ${varname} using Java system properties and/or services that implement the [com.ibm.jaggr.core.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/IVariableResolver.html) interface are now supported for all servlet and extension init params.
+
+* Add the [getProperty](../wiki/The-Server-side-AMD-Config-file#user-content-getproperty) function  to the server-side AMD Config JavaScript scope.  This function can be invoked by the config JavaScript to get the values of properties provided by Java system properties and/or services that implement the [com.ibm.jaggr.core.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/IVariableResolver.html)
+
 * Various bug fixes.
