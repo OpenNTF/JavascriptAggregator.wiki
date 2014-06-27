@@ -75,7 +75,7 @@ The Aggregator supports the following servlet init-params:
                                         <td>
                                                 <strong>resource-id (version 1.2)</strong></td>
                                         <td>
-                                                Defines a resource identifier name, which is used to define resource paths relative to the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  Resource paths are defined by specifying a <code><i>resource-id</i>:alias</code> and <code><i>resource-id</i>:base-name</code> init params for resource paths within the aggregator namespace.  See the sample application's [plugin.xml](../../blob/master/jaggr-sample/plugin.xml) for examples of this usage.
+                                                Defines a resource identifier name, which is used to define resource paths relative to the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  Resource paths are defined by specifying a <code><i>resource-id</i>:alias</code> and <code><i>resource-id</i>:base-name</code> init params for resource paths within the aggregator namespace.  See the sample application's [plugin.xml](../blob/master/jaggr-sample/plugin.xml) for examples of this usage.
                                         </td>
                                 </tr>
 			</tbody>
