@@ -28,6 +28,8 @@
 
 * Variable substitution of the form ${varname} using Java system properties and/or services that implement the [com.ibm.jaggr.core.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/IVariableResolver.html) interface are now supported for all servlet and extension init params.
 
+* Add the <strong>alias</strong> and <strong>resource-id</strong> init params which allow defining of paths to aggregated and non-aggregated resources within the aggregator servlet's URL namespace.  See [Servlet init-params](../wiki/Servlet-init-params).
+
 * Add the [getProperty](../wiki/The-Server-side-AMD-Config-file#user-content-getproperty) function  to the server-side AMD Config JavaScript scope.  This function can be invoked by the config JavaScript to get the values of properties provided by Java system properties and/or services that implement the [com.ibm.jaggr.core.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/IVariableResolver.html)
 
 * Various bug fixes.
