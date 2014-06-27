@@ -69,13 +69,17 @@ The Aggregator supports the following servlet init-params:
                                                 <strong>alias (version 1.2)</strong></td>
                                         <td>
                                                 Defines an alias for the aggregator servlet, relative to the root of the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  For example, if the servlet alias is <code>/jaggr</code> and the servlet definition contains an init-param with a name of <code>alias</code> and a value of <code>/aliased/jaggr</code>, then the aggregator servlet will respond to URLs with the paths <code>/jaggr</code> and <code>/jaggr/aliased/jaggr</code>.
+<p>
+This init-param is new in version 1.2
                                         </td>
                                 </tr>
                                 <tr>
                                         <td>
-                                                <strong>resource-id (version 1.2)</strong></td>
+                                                <strong>resource-id</strong></td>
                                         <td>
                                                 Defines a resource identifier name, which is used to define resource paths relative to the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  Resource paths are defined by specifying <code><i>resource-id</i>:alias</code> and <code><i>resource-id</i>:base-name</code> init params for resource paths within the aggregator namespace.  See the sample application's [plugin.xml](../blob/master/jaggr-sample/plugin.xml) for examples of this usage.  Resource paths are used to define the paths to non-aggregated resources within the aggregator's URL namespace, and can be used in conjunction with the <code>alias</code> init-param to define the aggregator and resource paths used by the application in cases where it is convenient to have the aggregator serve both the aggregated and non-aggregated resources for the application.
+<p>
+This init-param is new in version 1.2.
                                         </td>
                                 </tr>
 			</tbody>
