@@ -66,7 +66,7 @@ The Aggregator supports the following servlet init-params:
                                 </tr>
                                 <tr>
                                         <td>
-                                                <strong>alias (version 1.2)</strong></td>
+                                                <strong>alias</strong></td>
                                         <td>
                                                 Defines an alias for the aggregator servlet, relative to the root of the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  For example, if the servlet alias is <code>/jaggr</code> and the servlet definition contains an init-param with a name of <code>alias</code> and a value of <code>/aliased/jaggr</code>, then the aggregator servlet will respond to URLs with the paths <code>/jaggr</code> and <code>/jaggr/aliased/jaggr</code>.
 <p>
