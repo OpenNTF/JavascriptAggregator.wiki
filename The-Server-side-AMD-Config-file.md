@@ -37,6 +37,8 @@ A function that returns an MD5 hash of the bundle header properties (default: Bu
                          'com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 It is convenient to assign the value returned by the function to the cacheBust config property because the value will automatically change whenever the values of any of the bundle headers in any of the specified bundles changes.
 <p>
+See the sample application's server-side AMD config file, [testaggr-config.js](../blob/master/jaggr-sample/testaggr-config.js) for example usage of this property.
+<p>
 This function is new in version 1.2.
 </dd>
 </dl>
