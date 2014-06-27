@@ -64,5 +64,19 @@ The Aggregator supports the following servlet init-params:
                                                         Specifies the filename of the properties file containing Aggregator <a href="Options">options</a>.  If not specified, the default options file is aggregator.properties in the home directory of the user that launched the server.
                                         </td>
                                 </tr>
+                                <tr>
+                                        <td>
+                                                <strong>alias (version 1.2)</strong></td>
+                                        <td>
+                                                Defines an alias for the aggregator servlet, relative to the root of the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  For example, if the servlet alias is <code>/jaggr</code> and the servlet definition contains an init-param with a name of <code>alias</code> and a value of <code>/aliased/jaggr</code>, then the aggregator servlet will respond to URLs with the paths <code>/jaggr</code> and <code>/jaggr/aliased/jaggr</code>.
+                                        </td>
+                                </tr>
+                                <tr>
+                                        <td>
+                                                <strong>resource-id (version 1.2)</strong></td>
+                                        <td>
+                                                Defines a resource identifier name, which is used to define resource paths relative to the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  Resource paths are defined by specifying a <code><i>resource-id</i>:alias</code> and <code><i>resource-id</i>:base-name</code> init params for resource paths within the aggregator namespace.  See the sample application's [plugin.xml](../../blob/master/jaggr-sample/plugin.xml) for examples of this usage.
+                                        </td>
+                                </tr>
 			</tbody>
 		</table>
