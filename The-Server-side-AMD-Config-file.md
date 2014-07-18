@@ -36,6 +36,7 @@ A function that returns an MD5 hash of the bundle header properties (default: Bu
 <p><code>getBundleVersionsHash(['Bundle-Version', 'Bnd-LastModified'], 
                          'com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 It is convenient to assign the value returned by the function to the cacheBust config property because the value will automatically change whenever the values of any of the bundle headers in any of the specified bundles changes.
+The function recognizes a period when used as a bundle name to indicate the current, or contributing bundle.  This is the bundle who's plugin.xml contains the servlet tag that instantiated the aggregator.
 <p>
 See the sample application's server-side AMD config file, <a href="../blob/master/jaggr-sample/testaggr-config.js">testaggr-config.js</a> for example usage of this property.
 <p>
