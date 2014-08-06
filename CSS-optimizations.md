@@ -35,7 +35,7 @@ Various options and parameters for controlling the behavior of the CSS module bu
 				<td>
 					<strong>inlineableImageTypes</strong></td>
 				<td><a name="inlineableimagetypes"></a>
-					This property specifies a comma seperated list of image types (mime types) to inline.&nbsp; The standard image types image/gif, image/jpeg, image/png and image/tiff are included by default and do not need to be specified here.&nbsp; If you wish additional image types to be inlined, then you must specify them here.
+					This property specifies a comma separated list of image types (mime types) to inline.&nbsp; The standard image types image/gif, image/jpeg, image/png and image/tiff are included by default and do not need to be specified here.&nbsp; If you wish additional image types to be inlined, then you must specify them here.
 <p>
 **New in 1.2.**  This property may be specified as a map of file-extension/mime-type pairs.  For example:
 <p><code>inlineableImageTypes:{svg:'image/svg+xml',bmp:'image/bmp'}</code>
@@ -52,7 +52,7 @@ Various options and parameters for controlling the behavior of the CSS module bu
 				<td>
 					<strong>inlinedImageExcludeList</strong></td>
 				<td>
-					A comma separated list of image names (may include the '?' and '&#42;' wildcard characters) listing the names of images that should not be inlines.&nbsp; Any images listed here will not be inlined, regardless of whether or not they satisfy any of the other conditions specified about.</td>
+					A comma separated list of image names (may include the '?' and '&#42;' wildcard characters) listing the names of images that should not be inlines.&nbsp; Any images listed here will not be inlined, regardless of whether or not they satisfy any of the other conditions specified above.</td>
 			</tr>
 		</tbody>
 	</table>
