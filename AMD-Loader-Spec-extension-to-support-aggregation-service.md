@@ -112,8 +112,28 @@ require = {
      * and must return true;
      *
      * @type {Object.&lt;string, ?(number|string|boolean|Object)&gt;}
-     */
+     */ {}
     plugins: {};
+    /**
+     * This method returns true if the specified module can be provided by the
+     * aggregation service.  This method is provided primarily for loader plugins
+     * that wish to leverage the aggregation service.  A text loader plugin could delegate
+     * to the aggregation service using the combo plugin id for loading text modules.
+     * For example: &lt;code&gt;
+     * load: function(mid, require, load) {
+     *   var url = require.toUrl(mid);
+     *   if (require.combo && "combo/text" in require.combo.plugins && 
+     *       require.combo.isSupportedModule(mid, url)) {
+     *     // Delegate to aggregation service
+     *     require(["combo/text!"+mid], function(text) {
+     *       load(text);
+     *     });
+     *   } else {
+     *     // Load module as normal...
+     *   }
+     * } &lt;/code&gt;
+
+    isSupportedModule(mid, url) {}
   }
 }
 </pre>
