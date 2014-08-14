@@ -112,8 +112,9 @@ require = {
      * and must return true;
      *
      * @type {Object.&lt;string, ?(number|string|boolean|Object)&gt;}
-     */ {}
+     */
     plugins: {};
+
     /**
      * This method returns true if the specified module can be provided by the
      * aggregation service.  It is provided primarily for loader plugins that
