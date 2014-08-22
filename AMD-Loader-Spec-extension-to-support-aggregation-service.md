@@ -117,6 +117,7 @@ require = {
 
     /**
      * (Proposed addition to spec - not currently implemented in JavascriptAggregator)
+     *
      * This method returns true if the specified module can be provided by the
      * aggregation service.  It is provided primarily for loader plugins that
      * wish to leverage the aggregation service.  A text loader plugin could delegate
