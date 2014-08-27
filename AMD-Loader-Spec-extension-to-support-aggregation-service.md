@@ -110,6 +110,11 @@ require = {
      * A resulting call to <code>combo.add</code> would look like
      * &lt;code&gt;combo.add('combo/text', 'example/resources/foo.txt', ...)&lt;/code&gt;
      * and must return true;
+     * 
+     * All implementations of this API are expected to support the "combo/text" plugin  
+     * name.  Implementations may provide support for additional plugin names to 
+     * specify special processing of module content, or to support loading non-text
+     * resources (e.g. images).
      *
      * @type {Object.&lt;string, ?(number|string|boolean|Object)&gt;}
      */
