@@ -3,15 +3,15 @@ The aggregator supports various [query args](../wiki/Servlet-query-args) that in
 The following query args can be used to help debug your application:
 <dl>
 <dt>optimize</dt>
-<dd>Value can be simple (default), whitespace, or none.  Controls the level of optimization/minification performed on JavaScript and CSS files.</dd>
+<dd>Value can be <code>simple</code> (default), <code>whitespace</code>, or <code>none</code>.  Controls the level of optimization/minification performed on JavaScript and CSS files.</dd>
 <dt>showFilenames</dt>
-<dd>If true, then each module in an aggregated response will be preceded by a comment identifying the name and location of the source file that provided the content.<dd>
+<dd>If <code>true</code, then each module in an aggregated response will be preceded by a comment identifying the name and location of the source file that provided the content.<dd>
 <dt>noCache</dt>
-<dd>If true, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in all aggregator responses.</dd>
+<dd>If <code>true</code>, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in all aggregator responses.</dd>
 <dt>expandRequire</dt>
 <dd>If value = <code>log</code>, then diagnostic information related to require list expansion will be written to the browser's JavaScript console</dd>
 <dt>hasBranching</dt>
-<dd>If false (default = true), then <a href="../wiki/Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
+<dd>If <code>false</code>(default = <code>true</code>), then <a href="../wiki/Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
 </dl>
 The debugging query args are disabled by default, but can be enabled by specifying one of the following console commands:
 ```
