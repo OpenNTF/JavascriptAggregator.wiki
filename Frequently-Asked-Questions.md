@@ -25,3 +25,4 @@ Alternatively, if you don't have access to an OSGi console, you can add ```devel
 
 **Note**: depending on the console command processor installed in your OSGi framework, the command separator can be either a space or a colon.  To see which separator you need to use, try entering the commands ```aggregator help``` and ```aggregator:help```.  The examples in this page all use the space separator, but if your command processor uses the colon, then you should adapt the examples accordingly.
 
+You can also try enabling loader debugging by setting the ```dojo-error-api``` and ```dojo-trace-api``` features, as well as specifying loader trace logging options (see the ```trace``` property in [loaderConfig.js](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js).
