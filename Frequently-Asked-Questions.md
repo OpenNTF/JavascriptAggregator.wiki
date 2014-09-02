@@ -27,7 +27,7 @@ Alternatively, if you don't have access to an OSGi console, you can add ```devel
 
 You can also try enabling loader debugging by setting the ```dojo-error-api``` and ```dojo-trace-api``` features, as well as specifying loader trace logging options (see the ```trace``` property in [loaderConfig.js](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js).
 
-The following console commands are useful if the servlet is not running in development mode:
+The following console commands are useful if the servlet is not running in development mode, or when editing certain type of content who's changes won't be recognized in development mode (e.g. inlined CSS or LESS imports).
 ```
 aggregator clearcache <servlet-name>
 aggregator validatedeps <servlet-name> clean
