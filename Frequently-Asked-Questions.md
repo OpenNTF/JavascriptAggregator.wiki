@@ -9,7 +9,7 @@ The following query args can be used to help debug your application:
 <dt>noCache</dt>
 <dd>If true, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in all aggregator responses.</dd>
 <dt>expandRequire</dt>
-<dd>If false (default = true), then <a href="../wiki/Require-list-expansion">require list expansion</a> will not be performed.</dd>
+<dd>If value = <code>log</code>, then diagnostic information related to require list expansion will be written to the browser's JavaScript console</dd>
 <dt>hasBranching</dt>
 <dd>If false (default = true), then <a href="../wiki/Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
 </dl>
