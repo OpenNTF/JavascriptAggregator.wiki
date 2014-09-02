@@ -49,4 +49,13 @@ Note that URL encodings are application version specific, so the client will be 
 See [Decoding Aggregator request URLs](../wiki/Decoding-Aggregator-request-URLs) for more details.
 
 ### Why does my application take such a long time to load each time I restart the Aggregator?
+The Aggregator serializes the cache meta-data used to keep track of cache files approximately every 10 minutes (if necessary) and when the bundle Activator stop() method is called.  If you are repeatedly starting and stopping your test environment without doing a proper shutdown of the framework (i.e. just terminating the JVM), then it is likely that the cache meta-data never gets serialized and the cache needs to be rebuilt from scratch every time the test environment is started.  This situation can be verified by looking in the server trace logs for output similar to the following:
+```
+INFO: Cache metadata for aggregator not found.  Removing existing cache files.
+```
+There are a few ways you can avoid this problem:
+* Do a clean shutdown of the framework instead of killing the JVM to stop the test environment
+* Wait at least 10 minutes after starting the test environment before killing the JVM
+* Stop the Aggregator bundle with the ```ss stop``` command in the OSGi console prior to killing the JVM
+
 
