@@ -1,6 +1,6 @@
-* [My app works without the aggregator but fails when using it.  How can I debug the problem?](../wiki/Frequently-Asked-Questions#my-app-works-without-the-aggregator-but-fails-when-using-it--how-can-i-debug-the-problem)
-* [How can I decode loader generated aggregator requests?](wiki/Frequently-Asked-Questions#how-can-i-decode-loader-generated-aggregator-requests)
-* [Why does my application take such a long time to load each time I restart the Aggregator?](/wiki/Frequently-Asked-Questions#why-does-my-application-take-such-a-long-time-to-load-each-time-i-restart-the-aggregator)
+* [My app works without the aggregator but fails when using it.  How can I debug the problem?](#my-app-works-without-the-aggregator-but-fails-when-using-it--how-can-i-debug-the-problem)
+* [How can I decode loader generated aggregator requests?](#how-can-i-decode-loader-generated-aggregator-requests)
+* [Why does my application take such a long time to load each time I restart the Aggregator?](#why-does-my-application-take-such-a-long-time-to-load-each-time-i-restart-the-aggregator)
 
 
 ### My app works without the aggregator but fails when using it.  How can I debug the problem?
