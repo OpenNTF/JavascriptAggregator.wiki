@@ -1,5 +1,5 @@
 ### My app works without the aggregator but fails when using it.  How can I debug the problem?
-The aggregator supports various [query args](../Servlet-query-args) that invoke debugging features.  These query args are supported when debug or development mode are enabled. To use the query args, you need to be able to propagate query args specified in the URL for your application to the aggregator loader extension config.  See the sample application's [test.html](../blob/master/jaggr-sample/WebContent/test.html) and [loaderConfig.js](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js) to see how this may be done.
+The aggregator supports various [query args](../wiki/Servlet-query-args) that invoke debugging features.  These query args are supported when debug or development mode are enabled. To use the query args, you need to be able to propagate query args specified in the URL for your application to the aggregator loader extension config.  See the sample application's [test.html](../blob/master/jaggr-sample/WebContent/test.html) and [loaderConfig.js](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js) to see how this may be done.
 The following query args can be used to help debug your application:
 <dl>
 <dt>optimize</dt>
