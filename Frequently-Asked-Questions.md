@@ -9,9 +9,9 @@ The following query args can be used to help debug your application:
 <dt>noCache</dt>
 <dd>If true, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in all aggregator responses.</dd>
 <dt>expandRequire</dt>
-<dd>If false (default = true), then <a href="../Require-list-expansion">require list expansion</a> will not be performed.</dd>
+<dd>If false (default = true), then <a href="../wiki/Require-list-expansion">require list expansion</a> will not be performed.</dd>
 <dt>hasBranching</dt>
-<dd>If false (default = true), then <a href="../Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
+<dd>If false (default = true), then <a href="../wiki/Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
 </dl>
 The debugging query args are disabled by default, but can be enabled by specifying one of the following console commands:
 ```
@@ -21,7 +21,7 @@ or
 ```
 aggregator setoption <servlet-name> debugMode true
 ```
-Alternatively, if you don't have access to an OSGi console, you can add ```developmentMode=true``` or ```debugMode=true``` to aggregator properties file.  See [Options](../Options) for more details, and for descriptions of the features enabled by debug and development modes.
+Alternatively, if you don't have access to an OSGi console, you can add ```developmentMode=true``` or ```debugMode=true``` to aggregator properties file.  See [Options](../wiki/Options) for more details, and for descriptions of the features enabled by debug and development modes.
 
 **Note**: depending on the console command processor installed in your OSGi framework, the command separator can be either a space or a colon.  To see which separator you need to use, try entering the commands ```aggregator help``` and ```aggregator:help```.  The examples in this page all use the space separator, but if your command processor uses the colon, then you should adapt the examples accordingly.
 
