@@ -2,7 +2,7 @@
 * [How can I decode loader generated aggregator requests?](#how-can-i-decode-loader-generated-aggregator-requests)
 * [Why does my application take such a long time to load each time I restart the Aggregator?](#why-does-my-application-take-such-a-long-time-to-load-each-time-i-restart-the-aggregator)
 * [There seems to be too many loader generated Aggregator requests.  How do I find out why?](#there-seems-to-be-too-many-loader-generated-aggregator-requests--how-do-i-find-out-why)
-
+* [How can I ensure proper cache behavior with application updates?](#how-can-i-ensure-proper-cache-behavior-with-application-updates)
 
 ### My app works without the aggregator but fails when using it.  How can I debug the problem?
 The aggregator supports various [query args](../wiki/Servlet-query-args) that invoke debugging features.  These query args are supported when debug or development mode are enabled. To use the query args, you need to be able to propagate query args specified in the URL for your application to the aggregator loader extension config.  See the sample application's [test.html](../blob/master/jaggr-sample/WebContent/test.html) and [loaderConfig.js](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js) to see how this may be done.
