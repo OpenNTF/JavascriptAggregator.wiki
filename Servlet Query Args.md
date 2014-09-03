@@ -50,8 +50,8 @@ Some query args have short-name aliases that are used by the transport when it g
 					dojo.httptransport</td>
 			</tr>
 			<tr>
+				<a name="preloads"></a>
 				<td>
-					<a name="preloads"></a>
 					<strong>preloads</strong></td>
 				<td>
 					Like <strong>deps</strong>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call unless they are also direct or indirect dependencies of the modules specified in <strong>deps</strong>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
