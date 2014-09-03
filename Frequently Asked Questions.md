@@ -59,9 +59,9 @@ There are a few ways you can avoid this problem:
 * Stop the Aggregator bundle with the ```ss stop``` command in the OSGi console prior to killing the JVM
 
 ### There seems to be too many loader generated Aggregator requests.  How do I find out why?
-Excessive loader generated Aggregator requests are usually caused by incomplete require list expansion (i.e. a module specified in a require call does not have all it's dependencies declared in the same require call because the Aggregator did not fully expand the dependencies for the module when the module containing the require call was being compiled).  As a result, one or more additional requests are needed to load nested dependencies, which can result in a cascade of requests resulting from dependency discovery (Note: dependency expansion is performed only for require dependencies, not define dependencies).
+Excessive loader generated Aggregator requests are usually caused by incomplete require list expansion (i.e. a module specified in a require call does not have all it's dependencies declared in the same require call because the Aggregator did not fully expand the dependencies for the module when the module containing the require call was being compiled).  As a result, one or more additional requests are needed to load nested dependencies, which can result in a cascade of requests resulting from dependency discovery.
 
-The first thing to try to resolve the issue is to rebuild the dependency map.  This can be done with the following OSGi console command:
+The first thing to try to resolve the issue is to rebuild the dependency map.  It may have become stale if you are making changes, particularly if development mode is not enabled.  This can be done with the following OSGi console command:
 ```
 aggregator validatedeps <servlet-name> clean
 ```
@@ -81,5 +81,5 @@ Similarly, in the following example:
 var deps = ["moduleA", "moduleB"];
 require(deps, function() {
 ```
-no dependency expansion will take place.  Fortunately, the above use cases are rare because they also defeat static layer builders.  If this type of usage is causing excessive Aggregator requests in your application and you can't change it (i.e. it's being done by third party code), then you can try to work around the problem by pre-loading the module(s) in question.
+no dependency expansion will take place.  Fortunately, the above use cases are rare because they also defeat static layer builders.  If this type of usage is causing excessive Aggregator requests in your application and you can't change it (i.e. it's being done by third party code), then you can try to work around the problem by pre-loading the module(s) in question using the [preloads](../wiki/Servlet-Query-Args#preloads) query-arg, or by explicitly requiring the module(s) in a separate require call (if both require calls occur while processing the same event, then they should be combined into a single Aggregator request).
 
