@@ -38,6 +38,8 @@ A major design goal for the project is that it's use is transparent to the appli
 
 Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf.org/internal/home.nsf/project.xsp?action=openDocument&name=Javascript%20Aggregator)
 ## Table of Contents
+* FAQs
+     * [Frequently Asked Questions](Frequently-Asked-Questions)
 * Features
      * [JavaScript minification](wiki/JavaScript-minification)
      * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
