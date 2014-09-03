@@ -88,8 +88,8 @@ The following options may be specified in the properties file, or set while the 
 				<td>
 					<strong>cacheBust</strong></td>
 				<td>
-					<a name="cacheBust">
-					Specifies an arbitrary string that will be combined with the [cacheBust](../wiki/The-Server-side-AMD-Config-file#cacheBust) property to generate the cache bust string used for server-side dependency map and cache validation as well as specifying the value of the ```cb``` query arg in loader generated Aggregator requests.  This options is provided to allow system administrator to change the cache bust value for a deployment without the need for modifying the application's loader config.  This may be necessary when customizing an app (see [Override URIs](wiki/The-Server-side-AMD-Config-file#override-uris))</td>
+					<a name="cacheBust"></a>
+					Specifies an arbitrary string that will be combined with the [cacheBust](../wiki/The-Server-side-AMD-Config-file#cacheBust) property to generate the cache bust string used for server-side dependency map and cache validation as well as specifying the value of the ```cb``` query arg in loader generated Aggregator requests.  This options is provided to allow system administrator to change the cache bust value for a deployment without the need for modifying the application's loader config.  This may be necessary when customizing an app (see [Override URIs](../wiki/The-Server-side-AMD-Config-file#override-uris))</td>
 			</tr>
 		</tbody>
 	</table>
