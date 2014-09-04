@@ -27,6 +27,8 @@ or
 ```
 aggregator setoption <servlet-name> debugMode true
 ```
+**Hint:** use the ```aggregator list``` OSGi console command to see a list of running servlets that you can specify for the servlet-name parameter.  
+
 Alternatively, if you don't have access to an OSGi console, you can add ```developmentMode=true``` or ```debugMode=true``` to the aggregator properties file and restart the server.  See [Options](../wiki/Options) for more details, and for descriptions of the features enabled by debug and development modes.
 
 **Note**: depending on the console command processor installed in your OSGi framework, the command separator can be either a space or a colon.  To see which separator you need to use, try entering the commands ```aggregator help``` and ```aggregator:help```.  The examples in this page all use the space separator, but if your command processor uses the colon, then you should adapt the examples accordingly.
