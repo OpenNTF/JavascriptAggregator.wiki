@@ -177,7 +177,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 							Specifies an array of loader plugin module ids that delegate to the default text loader plugin.  When performing dependency expansion of modules specified using the <strong>required</strong> <a href="Servlet-Query-Args">URL query arg</a>, required modules that specify plugins included in this list will be included in the response as if they were required by the text plugin.</td>
 				</tr>
 				<tr>
-					<td>
+					<td name="jsplugindelegators">
 						<strong>jsPluginDelegators</strong></td>
 					<td>
 							Specifies an array of loader plugin module names that delegate to the AMD loader for javascript modules.  An example of such a plugin is the i18n loader plugin.  When performing dependency expansion of modules specified by application generated requests for bootstrap layers using the <strong>deps</strong> or <strong>preloads</strong> <a href="Servlet-Query-Args">URL query arg</a>, modules that specify plugins included in this list will be included in the response.
