@@ -123,5 +123,14 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 					If boolean true or "true" or "1", then the aggregator will perform <a href="./Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching in require list expansion</a>.  The default value for this config property is true, so it doesn't need to be specified unless you want to disable the feature.
 			</td>
 		</tr>
+		<tr>
+			<td name="i18nsplit">
+				<strong>i18nSplit</strong></td>
+			<td>
+					If true, then loader generated requests will be split into requests for i18n resources and non-i18n resources.  Requesting i18n resources separately can improve the effectiveness of public caches by enabling greater cache reuse of non-i18n resources.  If your application supports many languages, you may want to use this feature.  
+<p>Note that this option only affects loader generated requests.  To omit i18n resources from application generated requests for bootstrap layers, simply don't include the name of the i18n loader plugin in the <strong>jsPluginDelegators</strong> <a href="../The-Server-side-AMD-Config-file">Server-side AMD config</a> property.
+			</td>
+		</tr>
+
 	</tbody>
 </table>
