@@ -137,7 +137,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a>.  If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.  The default value is false.</td>
 				</tr>
 				<tr>
-					<td>
+					<td name="depscanincludeextensions">
 						<strong>depScanIncludeExtensions</strong></td>
 					<td>
 						Optional. Specifies the file extensions, as an array of strings, of resources to include when scanning for dependencies and building the module id name map.  The extensions <code>js</code>, <code>html</code> and <code>css</code> are included by default and don't need to be specified.<br><br>Module id name mapping is used to encode requested modules in Aggregator URLs.  If a requested module is not included in the module id name map, then it will be requested by name.  Requesting modules by name consumes much more URL space than requesting modules using mapped id, so adding the extensions of resource requested by your application using aggregator supported loader plugins can reduce URL lengths and eliminate request splitting due to URL length limits being exceeded.</td>
