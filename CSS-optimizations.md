@@ -6,6 +6,8 @@ The CSS module builder performs the following optimizations on CSS resources (re
 * Optional inlining of image references using the [Data URI Scheme](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/%20Data%20URI%20Scheme)
 * Optional inlining of CSS files imported using the @import statement
 
+Applications can use the [CSS Loader Plug-in](The-CSS-Loader-Plugin.html) to load CSS files using AMD.
+
 ## CSS module builder config properties
 
 Various options and parameters for controlling the behavior of the CSS module builder are specified using properties in the server-side AMD config file.  The following config properties are recognized by the CSS module builder:
@@ -56,12 +58,6 @@ Various options and parameters for controlling the behavior of the CSS module bu
 			</tr>
 		</tbody>
 	</table>
-
-## The CSS loader plugin
-
-The Aggregator sample application includes a CSS loader plugin that can be used in conjunction with the Aggregator to load CSS resources.  The plugin delegates to the text plugin for the resource load, which allows it to be used with any AMD loader, with or without the Aggregator.  When used with the Aggregator, the text plugin is implemented by the Aggregator, allowing text modules, including CSS, to be aggregated together with JavaScript modules, minimizing the number of HTTP requests needed to load the application.  The CSS plugin receives the CSS text from the text plugin, rewrites relative URLs to make them relative to the page, and dynamically inserts a style element containing the module text into the page's &lt;head&gt; element.
-
-Due to the cascading nature of CSS, the order of insertion into the DOM matters, so the CSS plugin guaranties that the order that style elements are inserted into the DOM corresponds to the order that they are requested from the loader.  This gives you the ability to manage the ordering of stylesheets by listing the modules in the order that they should be added to the DOM in the dependency lists of the require or define calls that reference them.  Since the loader will not request again any module that has already been loaded or requested, there is no penalty in specifying modules that may have already been loaded in a require or define dependency list in order to guarantee order of insertion.
 
 ## Performance considerations
 
