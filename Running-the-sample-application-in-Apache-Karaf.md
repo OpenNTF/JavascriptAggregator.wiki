@@ -8,10 +8,12 @@
 1. Start Apache Karaf. _(see karaf docs for how to start on your system or for running as a system service)_
 1. Install the http feature:
 
-   ```
-   # for Karaf 2.x
+   For Karaf 2.x
+   ``` 
    features:install http
-   # for Karaf 3.x
+   ```
+   For Karaf 3.x
+   ```
    feature:install http
    ```
 
