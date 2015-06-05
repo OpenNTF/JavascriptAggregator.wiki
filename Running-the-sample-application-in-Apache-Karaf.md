@@ -9,7 +9,7 @@
 1. Install the http feature:
 
    ```
-   features:install http
+   feature:install http
    ```
 
 1. Create the file `{karaf.install}/etc/org.ops4j.pax.web.cfg` with the following content:
