@@ -9,6 +9,9 @@
 1. Install the http feature:
 
    ```
+   # for Karaf 2.x
+   features:install http
+   # for Karaf 3.x
    feature:install http
    ```
 
