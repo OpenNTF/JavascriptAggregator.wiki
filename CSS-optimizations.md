@@ -9,7 +9,7 @@ Applications can use the [CSS Loader Plug-in](The-CSS-Loader-Plugin) to load CSS
 
 ## CSS module builder config properties
 
-Various options and parameters for controlling the behavior of the CSS module builder are specified using properties in the server-side AMD config file.  The following config properties are recognized by the CSS module builder:
+Various options and parameters for controlling the behavior of the CSS module builder are specified using properties in the [Server-Side AMD config](The-Server-side-AMD-Config-file) file.  The following config properties are recognized by the CSS module builder:
 	<table align="left" border="1" cellpadding="1" cellspacing="1" style="margin-bottom: 1em; width: 99%;">
 		<thead>
 			<tr>
