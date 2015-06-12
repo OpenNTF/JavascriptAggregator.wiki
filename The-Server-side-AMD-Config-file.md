@@ -113,8 +113,8 @@ aliases: [
     [/^(.*)\/backend\/(.*)$/, 
         function($0,$1,$2){
             return $1+(has("foo")?
-                     "/foo/":(has("bar")?
-                     "/bar/":"/backend/"))+$2;
+               "/foo/":(has("bar")?
+               "/bar/":"/backend/"))+$2;
         }
     ]
 ]
