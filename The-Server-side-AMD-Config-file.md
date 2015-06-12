@@ -151,12 +151,6 @@ Server-side aliases are provided in support of client-side aliases, which are su
 				</tr>
 				<tr>
 					<td>
-						<strong>deps</strong></td>
-					<td>
-						Optional.  This property is analogous to the client-side AMD config <strong>deps</strong> property, which specifies the modules that should be loaded before the application's require.callback method is called.  On the server, this property is used to trim the list of expanded dependencies for all <a href="Require-list-expansion">require list expansions</a>.  Any modules listed here, along with the nested dependencies of the listed modules, will be excluded from expanded require lists for all require() calls in the application.  In general, the client-side and server-side AMD configs should both specify the same modules in the <strong>deps</strong> property, although, this is not a requirement.</td>
-				</tr>
-				<tr>
-					<td>
 						<strong>coerceUndefinedToFalse</strong></td>
 					<td>
 						If true, then the Aggregator will treat undefined features as if they were defined with a value of false. This applies to has.js feature trimming of javascript code. If this value is false, then has.js conditionals for undefined features are left unchanged. If the value is true, then conditionals involving undefined features are trimmed based on the value of the feature evaluating to false.  The default value for this option is false.</td>
