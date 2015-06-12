@@ -78,7 +78,7 @@ This init-param is new in version 1.2
                                                 <strong>resource-id</strong></td>
                                         <td>
                                                 Defines a resource identifier name, which is used to define resource paths relative to the aggregator servlet as specified by the <code>alias</code> attribute of the servlet definition.  Resource paths are defined by specifying <code><i>resource-id</i>:alias</code> and <code><i>resource-id</i>:base-name</code> init params for resource paths within the aggregator namespace.  See the sample application's [plugin.xml](../blob/master/jaggr-sample/plugin.xml) for examples of this usage.  Resource paths are used to define the paths to non-aggregated resources within the aggregator's URL namespace, and can be used in conjunction with the <code>alias</code> init-param to define the aggregator and resource paths used by the application in cases where it is convenient to have the aggregator serve both the aggregated and non-aggregated resources for the application.  
-
+<p>
 Note that content-type mappings may be provided for resources served by the aggregator by providing a `mime.types` file in the META-INF directory of the bundle that is instantiating the servlet.  The format of this file is defined at <http://docs.oracle.com/javase/7/docs/api/javax/activation/MimetypesFileTypeMap.html>
 <p>
 This init-param is new in version 1.2.
