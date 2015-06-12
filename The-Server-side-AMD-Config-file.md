@@ -234,7 +234,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 The following example shows how you can define a JavaScript function that can later be called from within an alias resolver function:
 <pre>
 (function() {
-    /* Define transform function in global scope */
+    /* Define transform function in config scope */
     function transform(a, b, c) {
         a+(has("foo")?"/foo/":(has("bar")?"/bar/":c))+b
     };
