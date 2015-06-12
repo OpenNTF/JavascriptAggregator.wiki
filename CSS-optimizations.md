@@ -3,6 +3,7 @@ The Aggregator provides a CSS module builder for building/minifying CSS files.  
 The CSS module builder performs the following optimizations on CSS resources (resources who's module names end with .css):
 
 * White-space and comment removal
+* Optional execution of  configured [postCss](https://github.com/postcss) plugins (provided that the plugin runs in Rhino).
 * Optional inlining of image references using the [Data URI Scheme](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/%20Data%20URI%20Scheme)
 * Optional inlining of CSS files imported using the @import statement
 
@@ -56,6 +57,25 @@ Various options and parameters for controlling the behavior of the CSS module bu
 				<td>
 					A comma separated list of image names (may include the '?' and '&#42;' wildcard characters) listing the names of images that should not be inlines.&nbsp; Any images listed here will not be inlined, regardless of whether or not they satisfy any of the other conditions specified above.</td>
 			</tr>
+			<tr>
+				<td>
+					<strong>postcss</strong></td>
+				<td>
+					An object map containing a `plugins` property who's value consists of a two-dimensional array of module-id/initialization-function pairs.  Each array element specifies and initializes one postCss plugin that will be run against CSS modules.  The module-id is an AMD module identifier relative to the baseUrl, paths and/or packages defined in the config, or else an absolute URI to a module located on the server.  The initialization function is passed a reference to the loaded module and returns the postCss plugin instance that will be invoked to process the CSS.  In the simple case that the module is the plugin, then the initialization function will simply return the module reference.  The following example shows how you might initialize the autoprefixer plugin to support the last two browser versions of popular browsers:<pre>
+    postcss: {
+      plugins: [
+        [
+          'plugins/autoprefixer-core',
+          function(autoprefixer) {
+            return autoprefixer({
+              browsers: ['last 2 versions']
+            }).postcss; 
+          }
+        ]
+      ]
+    },
+</pre>
+Modules should be [browserified](http://browserify.org/) (i.e. be self-contained with no external dependencies) as the use of the CommonJS `require()` function to load module dependencies on the server is not currently supported.
 		</tbody>
 	</table>
 
