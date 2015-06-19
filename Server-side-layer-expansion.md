@@ -8,5 +8,5 @@ Loader initiated requests for server-expanded layers include a URL parameter spe
 
 Server-side layer expansion and [Require list expansion](Require-list-expansion) are different ways of achieving the same goal.  Namely, to reduce or eliminate the cascade of requests resulting from dependency discovery that you get without any kind of dependency expansion.  These two approaches are mutually exclusive.  If both are specified, then server-side layer expansion will prevail.
 
-
+This feature is new in version 1.2.2
 
