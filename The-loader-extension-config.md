@@ -37,7 +37,18 @@ The AMD loader config, along with the loader extension config (the combo propert
 			<td>
 				<strong>expandRequire</strong></td>
 			<td>
-				If boolean true or "true" or "1", then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <strong>expandRequire</strong> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying "log" has the same effect as specifying "true".
+				<p>If boolean true or "true" or "1", then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <strong>expandRequire</strong> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying "log" has the same effect as specifying "true".
+<p>Note that this property and `serverExpandLayers` are mutually exclusive.  If both are specified, the `serverExpandLayers` will have precedence.
+                        </td>
+		</tr>
+		<tr>
+			<td>
+				<strong>serverExpandLayers</strong></td>
+			<td>
+				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
+href="Server-side-layer-expansion">server-side layer expansion</a>.  
+<p>Note that this property and 
+`expandRequire` are mutually exclusive.  If both are specified, then `serverExpandedLayers` will have precedence.
                         </td>
 		</tr>
 		<tr>
