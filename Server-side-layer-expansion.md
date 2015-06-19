@@ -1,3 +1,5 @@
+Server-side layer expansion is enabled by specifying the `[serverExpandLayers](The-loader-extension-config#serverExpandLayers")` loader extension config parameter.
+
 When server-side layer expansion is enabled, the Aggregator will expand the layers for loader requested modules to include nested dependencies.  The expanded dependencies will be added to the loader's module cache, which means that they will not be defined in the loader until either explicitly required, or until they are needed to resolve the dependencies of another module that is being defined.
 
 Module dependencies that use a loader plugin will be included in server-expanded layers only if the plugin is the text plugin, or if the plugin delegates to the text plugin (i.e. it is listed in the `textPluginDelegators` config parameter) or it delegates to the JavaScript module loader (i.e. it is listed in the `jsPluginDelegators` config param).  If the dependency is conditionalized by use of a `has!` loader plugin, then the dependency will be included if the specified condition is satisfied using the features provided in the request (undefined features are treated as false).
