@@ -48,7 +48,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
 href="Server-side-layer-expansion">server-side layer expansion</a>.  
 <p>Note that this property and 
-<code>expandRequire</code> are mutually exclusive.  If both are specified, then <code>serverExpandedLayers</code> will have precedence.
+<code>expandRequire</code> are mutually exclusive.  If both are specified, then <code>serverExpandedLayers</code> will have precedence, but you can still specify <code>expandRequire=log</code> to enable dependency expansion logging.
                         </td>
 		</tr>
 		<tr>
