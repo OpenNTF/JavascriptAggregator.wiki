@@ -41,10 +41,10 @@ The AMD loader config, along with the loader extension config (the combo propert
 <p>Note that this property and <code>serverExpandLayers</code> are mutually exclusive.  If both are specified, the <code>serverExpandLayers</code> will have precedence.
                         </td>
 		</tr>
-		<tr><a name="serverExpandLayers"></a>
+		<tr>
 			<td>
 				<strong>serverExpandLayers</strong></td>
-			<td>
+			<td><a name="serverExpandLayers"></a>
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
 href="Server-side-layer-expansion">server-side layer expansion</a>.  
 <p>Note that this property and 
