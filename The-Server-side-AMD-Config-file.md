@@ -173,7 +173,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 				<tr>
 					<td>
 						<strong>textPluginDelegators</strong></td>
-					<td>
+					<td><a name="textPluginDelegators"></a>
 							Specifies an array of loader plugin module ids that delegate to the default text loader plugin.  When performing dependency expansion of modules specified using the <strong>required</strong> <a href="Servlet-Query-Args">URL query arg</a>, required modules that specify plugins included in this list will be included in the response as if they were required by the text plugin.</td>
 				</tr>
 				<tr>
