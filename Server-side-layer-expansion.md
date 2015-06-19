@@ -1,4 +1,4 @@
-Server-side layer expansion is enabled by specifying the[`serverExpandLayers`](The-loader-extension-config#serverExpandLayers") loader extension config parameter.
+Server-side layer expansion is enabled by specifying the[`serverExpandLayers`](The-loader-extension-config#user-content-serverExpandLayers") loader extension config parameter.
 
 When server-side layer expansion is enabled, the Aggregator will expand the layers for loader requested modules to include nested dependencies.  The expanded dependencies will be added to the loader's module cache, which means that they will not be defined in the loader until either explicitly required, or until they are needed to resolve the dependencies of another module that is being defined.
 
