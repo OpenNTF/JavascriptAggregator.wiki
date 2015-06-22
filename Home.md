@@ -10,7 +10,7 @@ The JavaScript Aggregator is an instance of the later approach.  It utilizes a c
 
 * [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler
 * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
-* [Require list expansion](wiki/Require-list-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
+* [Resource Aggregation with dependency expansion](wiki/Resource-Aggregation-with-dependency-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
 * [A CSS loader plugin](The-CSS-Loader-Plugin) that allows LESS/CSS modules to be loaded using AMD
 * [LESS Compilation](wiki/LESS-compilation)
 * [CSS Optimizations](wiki/CSS-optimizations)
