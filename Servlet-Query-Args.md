@@ -36,7 +36,7 @@ Some query args have short-name aliases that are used by the transport when it g
 			<tr>
 				<td>
 					<strong>scripts</strong></td>
-				<td>
+				<td><a name="scripts"></a>
 					Specifies a comma separated list of non-AMD script modules to include in the response.  Typically used by application generated requests to load the loader config, the loader extension config, and the AMD loader, plus any other non-AMD script files that should be included in the application boot layer.</td>
 				<td>
 					dojo.httptransport</td>
@@ -44,7 +44,7 @@ Some query args have short-name aliases that are used by the transport when it g
 			<tr>
 				<td>
 					<strong>deps</strong></td>
-				<td>
+				<td><a name="deps"></a>
 					Specifies a comma separated list of AMD modules to include in the response.  Used by application generated requests to specify the modules to include in the boot layer for the application.  The specified modules, along with the expanded dependencies of the specified modules will be added to the boot layer, and a synthetic require call will be invoked to initialize the modules.</td>
 				<td>
 					dojo.httptransport</td>
