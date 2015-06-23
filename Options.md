@@ -1,4 +1,4 @@
-The Aggregator supports the setting of server-wide options through the use of a properties file named aggregator.properties in the home directory of the user that launched the server (the default), or in a properties file named using the **options** [servlet init-param](Servlet-init-params).
+The Aggregator supports the setting of server-wide options through the use of a properties file named aggregator.properties in the home directory of the user that launched the server (the default), or in a properties file named using the [`options`](Servlet-init-params#options).
 
 The following options may be specified in the properties file, or set while the server is running using the **setprop** [console command](Console-commands).
 	<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
