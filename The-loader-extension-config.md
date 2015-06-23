@@ -55,7 +55,7 @@ href="Server-side-layer-expansion">server-side layer expansion</a>.
 		<tr>
 			<td>
 				<strong>optimize</strong></td>
-			<td>
+			<td><a name="optimize"></a>
 					One of "simple", "whitespace" or "none".  Specifies the level of optimization performed on the requested modules.  The default value is "simple".  This property maps directly to the <strong>optimize</strong> URL query arg for the Aggregator servlet.
 <p>		
 					Development mode or debug mode must be enabled for this option to be recognized.
