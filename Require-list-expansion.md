@@ -84,11 +84,11 @@ The above console commands are provided for use in a development environment whe
 
 ## Caching considerations
 
-Require list expansion has important caching implications for developers. Because changes to the require list in a module's define() function can have ripple effects that extend to other cached responses in ways that are difficult to evaluate efficiently, the Aggregator does not attempt to detect these changes. Instead, when validating dependencies, if a module's required dependencies are determined to have changed, then the entire cache for that servlet is invalidated. This is the equivalent of executing a clearcache console command for the effected servlet.
+Require list expansion has important caching implications for developers. Because changes to the require list in a module's define() function can have ripple effects that extend to other cached responses in ways that are difficult to evaluate efficiently, the Aggregator does not attempt to detect these changes. Instead, when validating dependencies, if a module's required dependencies are determined to have changed, then the entire cache for that servlet is invalidated. This is the equivalent of executing a [`clearcache`](Console-commands#user-content-clearcache) console command for the affected servlet.
 
 Because re-validation of the dependency graph is only performed at server restart (if enabled by option setting)  or in response to a console command, this means that if you edit a module's dependencies and save those changes, then any responses from the Aggregator that include the changed module will have that module's changes (as long as the [`developmentMode`](Options#user-content-developmentmode) option is enabled), but any expanded require lists in other modules that include the changed module's dependencies will be stale until dependencies have been re-validated.
 
-Note that using the <code>clearcache</code> console command is not sufficient to rebuild the expanded require lists because this will just cause the new responses to be built using the stale dependency graph. The dependency graph will not be rebuilt until dependencies are re-validated, however, re-validation does perform the equivalent of clearcache console command if dependencies have changes.
+Note that using the [`clearcache`](Console-commands#clearcache) console command is not sufficient to rebuild the expanded require lists because this will just cause the new responses to be built using the stale dependency graph. The dependency graph will not be rebuilt until dependencies are re-validated, however, re-validation does perform the equivalent of [`clearcache`](Console-commands#clearcache) console command if dependencies have changes.
 
 ## Deleting the cache directories
 
