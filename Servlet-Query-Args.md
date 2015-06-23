@@ -60,7 +60,7 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>			<tr>
 				<td>
 					<strong>has</strong></td>
-				<td>
+				<td><a name="has"></a>
 					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.</td>
 				<td>
 					dojo.httptransport</td>
