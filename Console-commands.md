@@ -62,7 +62,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 				<tr>
 					<td>
 						<strong><code>aggregator setoption &lt;servlet&gt; &lt;<em>propname</em>&gt; &lt;<em>propvalue</em>&gt;</code></strong></td>
-					<td>
+					<td><a name="setoption"></a>
 						Sets the specified option to the specifaied value.&nbsp; The new value is persisted to aggregator.properties in the home directory of the user that launched the server, and so will persist across server restarts.</td>
 				</tr>
 				<tr>
