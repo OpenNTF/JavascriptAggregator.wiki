@@ -93,7 +93,7 @@ define("js/moduleA", [
 </pre>
 This option does not work when optimze='none' is specified because the functionality is implemented by a custom compiler pass and the compiler is not used when optimization is disabled.
 <p>
-This option maps directly to the <strong>exportName</strong> URL query arg for the Aggregator servlet.
+This option maps directly to the `exportNames` URL query arg for the Aggregator servlet.
 <p>
 This option is only available on versions of the Aggregator prior to 1.2.  In 1.2, and above, module names are always exported and there is no restriction with regard to module name exporting and optimization level.
 </td>
