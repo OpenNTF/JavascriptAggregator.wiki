@@ -60,7 +60,7 @@ href="Server-side-layer-expansion">server-side layer expansion</a>.
 <p>		
 					Development mode or debug mode must be enabled for this option to be recognized.
 <p>
-With versions of the Aggregator prior to 1.2, setting the value of this property to "none" has the side-effect of disabling module name exporting (see the exportNames property in this table) because the module name exporting of JavaScript modules is performed by a custom compiler pass module using the Google closure compiler and when optimization is disabled, then the compiler is not used.  With version 1.2 and above, there are no limitations associated with using optimize=none.
+With versions of the Aggregator prior to 1.2, setting the value of this property to "none" has the side-effect of disabling module name exporting (see the <a href="#user-content-exportnames"><code>exportNames</code></a> property in this table) because the module name exporting of JavaScript modules is performed by a custom compiler pass module using the Google closure compiler and when optimization is disabled, then the compiler is not used.  With version 1.2 and above, there are no limitations associated with using optimize=none.
 			</td>
 		</tr>
 		<tr>
@@ -72,8 +72,8 @@ With versions of the Aggregator prior to 1.2, setting the value of this property
 		<tr>
 			<td>
 				<strong>exportNames</strong><br>(Pre-1.2 only)</td>
-			<td>
-				If boolean true or "true" or "1", then the Aggregator will export module names in the define() functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
+			<td><a name="exportnames"></a>
+				If boolean true or "true" or "1", then the Aggregator will export module names in the `define()` functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
 <pre>
 define([
    "dojo/connect", 
