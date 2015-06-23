@@ -35,7 +35,7 @@ The Aggregator supports the following servlet init-params:
 					<td>
 						<strong>resourcefactories</strong></td>
 					<td>
-						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.resourcefactrie`](Extensibility#comibmjaggrserviceresourcefactory) extension point that is used by the application.&nbsp; More than one `resourcefactories` extension may be specified.&nbsp; If none are specified, then the `default.modulebilders` extension defined in the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.&nbsp;</td>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.resourcefactory`](Extensibility#comibmjaggrserviceresourcefactory) extension point that is used by the application.&nbsp; More than one `resourcefactories` extension may be specified.&nbsp; If none are specified, then the `default.modulebilders` extension defined in the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.&nbsp;</td>
 				</tr>
 				<tr>
 					<td>
