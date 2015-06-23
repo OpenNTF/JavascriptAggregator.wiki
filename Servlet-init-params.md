@@ -1,10 +1,10 @@
 Servlet specific options may be specified using servlet init-params in the plugin.xml used to define the servlet as in the following example:
 <pre>
-    &lt;extension point="org.eclipse.equinox.http.registry.servlets"&gt;
-        &lt;servlet alias="/testaggr" class="<strong>com.ibm.jaggr.service.impl.AggregatorImpl</strong>"&gt;
-            &lt;init-param name="config" value="testaggr-config.js"/&gt;
-        &lt;/servlet&gt;
-    &lt;/extension&gt;
+&lt;extension point="org.eclipse.equinox.http.registry.servlets"&gt;
+    &lt;servlet alias="/testaggr" class="<strong>com.ibm.jaggr.service.impl.AggregatorImpl</strong>"&gt;
+        &lt;init-param name="config" value="testaggr-config.js"/&gt;
+    &lt;/servlet&gt;
+&lt;/extension&gt;
 </pre>
 <p>Substitution variables of the form ${<i>varname</i>} may be used in init-param value strings.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/IVariableResolver.html) interface that have been registered for the Aggregator.  If the named property cannot be resolved, then the value string is not modified.
 <p>
