@@ -21,10 +21,8 @@ var require = { deps: [...] };
 require: { deps: [...] }};
 obj.require = { deps: [...] };
 </pre>
-This feature is complementary with, but not directly tied to, filtering of expanded dependencies using the **deps** property in the [server-side AMD config](The-Server-side-AMD-Config-file).
- 
 
-Require list expansion is optional, and is enabled by setting the **expandRequire** property in the [loader extension config](The-loader-extension-config).
+Require list expansion is optional, and is enabled by setting the [`expandRequire`](The-loader-extension-config#expandrequire) in the loader extension config.
 
 ## Trimming of expanded require lists
 
