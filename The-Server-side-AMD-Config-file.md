@@ -134,7 +134,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>depsIncludeBaseUrl</strong></td>
 					<td><a name="depsincludebaseurl"></a>
-						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a>.  If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.  The default value is false.</td>
+						Optional. If specified with a value of true, then the files and folders under the directory specified by [`baseUrl`](#user-content-baseurl) will be scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">Require list expansion</a>.  If false, then only the paths specified by the [`paths`](#user-content-paths) and [`packages`](#user-content-packages) properties are scanned.  The default value is false.</td>
 				</tr>
 				<tr>
 					<td name="depscanincludeextensions">
