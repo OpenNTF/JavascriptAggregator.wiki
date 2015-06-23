@@ -22,7 +22,7 @@ require: { deps: [...] }};
 obj.require = { deps: [...] };
 </pre>
 
-Require list expansion is optional, and is enabled by setting the [`expandRequire`](The-loader-extension-config#expandrequire) in the loader extension config.
+Require list expansion is optional, and is enabled by setting the [`expandRequire`](The-loader-extension-config#expandrequire) property in the loader extension config.
 
 ## Trimming of expanded require lists
 
