@@ -122,7 +122,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 		<tr>
 			<td>
 				<strong>noCache</strong></td>
-			<td>
+			<td><a name="nocache"></a>
 					If boolean true or "true" or "1", then the aggregator will ignore cache files on the server and always build the response from scratch, and Aggregator responses will contain the "Cache-Control:no-store" header to prevent the response from being cached by the browser or third-party caches.  Useful when developing/debugging module builders or trying to verify that an issue is not cache related.  This option maps directly to the <strong>noCache</strong> URL query arg for the Aggregator servlet.  This option has no effect if development or debug mode is not enabled.
 
 					Note: this options does not bypass the use of the cached dependency map used in require list expansion.
