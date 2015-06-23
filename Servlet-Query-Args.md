@@ -91,8 +91,8 @@ Some query args have short-name aliases that are used by the transport when it g
 						<strong>optimize</strong></p>
 					<p>
 						alias=<strong>opt</strong></p>
-				</td><a name="optimize"></a>
-				<td>
+				</td>
+				<td><a name="optimize"></a>
 					This query arg corresponds to the <a href="The-loader-extension-config#user-content-optimize"><code>optimize</code></a> loader extension config property.  Values may be one of <code>simple</code>, <code>whitespace</code>, or <code>none</code>.</td>
 				<td>
 					dojo.httptransport</td>
