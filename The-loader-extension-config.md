@@ -67,7 +67,7 @@ With versions of the Aggregator prior to 1.2, setting the value of this property
 			<td>
 				<strong>cacheBust</strong></td>
 			<td>
-				An arbitrary string specified by the application that will be included as the value of the 'cb' query argument in all Aggregator requests.  This property maps directly to the <strong>cb</strong> URL query arg for the Aggregator servlet.</td>
+				An arbitrary string specified by the application that will be included as the value of the <code>cb</code> URL query argument in all Aggregator requests.  Note that the <code>cb</code> query arg is not recognized by the aggregator.  The argument is provide simply for the purpose of busting the cache.</td>
 		</tr>
 		<tr>
 			<td>
