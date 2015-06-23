@@ -53,7 +53,7 @@ This feature is new in version 1.2
 
 ## <a id="override"></a>Override URIs
 
-The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`packages`](#user-content-packages) properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
+The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`location`](#user-content-location) properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
 ## Config properties
 &nbsp;<table align="left" border="1" cellpadding="1" cellspacing="1" style="margin-bottom: 1em;">
@@ -89,7 +89,7 @@ The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`pac
 						<ul>
 							<li>
 								<strong>name</strong>: The name of the package (used for the module name/prefix mapping)</li>
-							<li>
+							<li><a name="location"></a>
 								<strong>location</strong>: The location URI on the server. Locations are relative to the baseUrl configuration value, unless they contain a protocol or start with a front slash (/).  Location entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</li>
 							<li>
 								<strong>main</strong>: The module id that should be used when someone does a require for the package.  The default value is "./main", so only specify it if it differs from the default. Note that unlike <strong>location</strong>, which specifies the URI to a resource on the server, <strong>main</strong> specifies a module id that is mapped to a server resource using the defined <strong>paths</strong> and <strong>packages</strong>.  It may specify a relative module id, in which case it is combined with the package name, or a non-relative module id, in which case it is used as specified.</li>
