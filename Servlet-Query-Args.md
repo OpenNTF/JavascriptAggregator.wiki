@@ -54,7 +54,7 @@ Some query args have short-name aliases that are used by the transport when it g
 					<strong>preloads</strong></td>
 				<td>
 				<a name="preloads"></a>
-					Like <a href="#user-content-deps><code>deps</code></a>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call unless they are also direct or indirect dependencies of the modules specified in <a href="#user-content-deps><code>deps</code></a>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
+					Like <a href="#user-content-deps"><code>deps</code></a>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call unless they are also direct or indirect dependencies of the modules specified in <a href="#user-content-deps"><code>deps</code></a>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>			<tr>
