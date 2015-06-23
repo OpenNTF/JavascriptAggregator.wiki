@@ -60,7 +60,7 @@ The Aggregator supports the following servlet init-params:
                                 <tr>
                                         <td>
                                                 <strong>options</strong></td>
-                                        <td>
+                                        <td><a name="options"></a>
                                                         Specifies the filename of the properties file containing Aggregator <a href="Options">options</a>.  If not specified, the default options file is aggregator.properties in the home directory of the user that launched the server.
                                         </td>
                                 </tr>
