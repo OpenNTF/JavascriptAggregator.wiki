@@ -16,7 +16,7 @@ require = {
     }</strong>
 };
 </pre>
-The AMD loader config, along with the loader extension config (the combo property), must be specified before the Aggregator provided loader extension JavaScript and the AMD loader are loaded.  A number of config properties are honored only when the Aggregator is running in development mode.  These are identified in the table below.  See <a href="Options">Options</a> for information on how to run the Aggregator in development mode.   The loader extension config may specify the following properties.  Note: properties that take a boolean value will recognize any of `true`, `1`, `"true" or `"1"` as being true.
+The AMD loader config, along with the loader extension config (the combo property), must be specified before the Aggregator provided loader extension JavaScript and the AMD loader are loaded.  A number of config properties are honored only when the Aggregator is running in development mode.  These are identified in the table below.  See <a href="Options">Options</a> for information on how to run the Aggregator in development mode.   The loader extension config may specify the following properties.  Note: properties that take a boolean value will recognize any of `true`, `1`, `"true"` or `"1"` as being true.
 <table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
 	<thead>
 		<tr>
@@ -37,7 +37,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 			<td>
 				<strong>expandRequire</strong></td>
 			<td><a name="expandrequire"></a>
-				<p>If boolean true or "true" or "1", then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <a href="Servlet-Query-Args#user-content-expandRequire"><code>expandRequire</code></a> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying 'log' has the same effect as specifying 'true'.
+				<p>If true, then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <a href="Servlet-Query-Args#user-content-expandRequire"><code>expandRequire</code></a> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying 'log' has the same effect as specifying 'true'.
 <p>Note that this property and <a href=#user-content-serverExpandLayers><code>serverExpandLayers</code></a> are mutually exclusive.  If both are specified, then <a href=#user-content-serverExpandLayers><code>serverExpandLayers</code></a> will have precedence.
                         </td>
 		</tr>
@@ -45,7 +45,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 			<td>
 				<strong>serverExpandLayers</strong></td>
 			<td><a name="serverExpandLayers"></a>
-				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
+				<p>If true, then the Aggregator will perform <a
 href="Server-side-layer-expansion">server-side layer expansion</a>.  
 <p>Note that this property and 
 <a href="#user-content-expandrequire"><code>expandRequire</code></a> are mutually exclusive.  If both are specified, then this property will have precedence, but you can still specify <code>expandRequire=log</code> to enable dependency expansion logging.
@@ -73,7 +73,7 @@ With versions of the Aggregator prior to 1.2, setting the value of this property
 			<td>
 				<strong>exportNames</strong><br>(Pre-1.2 only)</td>
 			<td><a name="exportnames"></a>
-				If boolean true or "true" or "1", then the Aggregator will export module names in the <code>define()</code> functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
+				If true, then the Aggregator will export module names in the <code>define()</code> functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
 <pre>
 define([
    "dojo/connect", 
@@ -114,7 +114,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>showFilenames</strong></td>
 			<td><a name="showfilenames"></a>
-					If boolean true or "true" or "1", then a line-feed plus a javascript comment string containing the name and location of the resource on the server will be included before the contents of each aggregated module in the response.  The default value is false.  This option maps directly to the <a href="Servlet-Query-Args#user-content-showfilenames"><code>showFilenames</code></a> URL query arg for the Aggregator servlet.
+					If true, then a line-feed plus a javascript comment string containing the name and location of the resource on the server will be included before the contents of each aggregated module in the response.  The default value is false.  This option maps directly to the <a href="Servlet-Query-Args#user-content-showfilenames"><code>showFilenames</code></a> URL query arg for the Aggregator servlet.
 
 					Development mode or debug mode must be enabled for this option to be recognized.
 			</td>
@@ -123,7 +123,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>noCache</strong></td>
 			<td><a name="nocache"></a>
-					If boolean true or "true" or "1", then the aggregator will ignore cache files on the server and always build the response from scratch, and Aggregator responses will contain the "Cache-Control:no-store" header to prevent the response from being cached by the browser or third-party caches.  Useful when developing/debugging module builders or trying to verify that an issue is not cache related.  This option maps directly to the <a href="Servlet-Query-Args#user-content-nocache"><code>noCache</code></a> URL query arg for the Aggregator servlet.  This option has no effect if development or debug mode is not enabled.
+					If true, then the aggregator will ignore cache files on the server and always build the response from scratch, and Aggregator responses will contain the "Cache-Control:no-store" header to prevent the response from being cached by the browser or third-party caches.  Useful when developing/debugging module builders or trying to verify that an issue is not cache related.  This option maps directly to the <a href="Servlet-Query-Args#user-content-nocache"><code>noCache</code></a> URL query arg for the Aggregator servlet.  This option has no effect if development or debug mode is not enabled.
 
 					Note: this options does not bypass the use of the cached dependency map used in require list expansion.
 			</td>
@@ -132,7 +132,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>hasBranching</strong></td>
 			<td><a name="hasbranching"></a>
-					If boolean true or "true" or "1", then the aggregator will perform <a href="./Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching in require list expansion</a>.  The default value for this config property is true, so it doesn't need to be specified unless you want to disable the feature.
+					If true, then the aggregator will perform <a href="./Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching in require list expansion</a>.  The default value for this config property is true, so it doesn't need to be specified unless you want to disable the feature.
 			</td>
 		</tr>
 		<tr>
