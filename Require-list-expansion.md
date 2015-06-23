@@ -1,6 +1,8 @@
 Require list expansion is the expansion of the dependency list specified in a require call to include implied, nested, dependencies (i.e. the list of modules specified in the define() methods of the modules in the require list, as well as their dependencies, and so on). The goal of require list expansion is to reduce the number of HTTP requests needed to load AMD modules by avoiding the cascade of requests caused by dependency discovery as new modules are loaded. By expanding the require list to include all nested dependencies, all of the modules needed by a given require call can be requested from the Aggregator using a single request/response.
 
-Require list expansion is one way of reducing the number of HTTP requests needed to load a set of modules and its dependencies.  [Server-side layer expansion](Server-side-layer-expansion) is another way.  The Aggregator supports both.  See [Require list expansion vs. Server-side layer expansion](Resource-Aggregation-with-dependency-expansion#require-list-expansion-vs-server-side-layer-expansion) for a discussion about the advantages and disadvantages of each approach.
+Require list expansion is optional, and is enabled by setting the [`expandRequire`](The-loader-extension-config#expandrequire) property in the loader extension config.
+
+Require list expansion is one way of reducing the number of HTTP requests needed to load a set of modules and its dependencies.  [Server-side layer expansion](Server-side-layer-expansion) is another way.  The Aggregator supports both.  See [Require list expansion vs. Server-side layer expansion](Resource-Aggregation-with-dependency-expansion#require-list-expansion-vs-server-side-layer-expansion) for a discussion about the advantages and disadvantages of each approach.  Require list expansion and Server-side layer expansion are mutually exclusive.  If both enabled, then Server-side layer expansion will prevail. 
 
 Require list expansion is done by the Aggregator as part of the JavaScript minification process by a custom compiler pass module. The parsed AST (Abstract Syntax Tree) is scanned for require calls, and for each one found, the require list specified in the call is expanded to include nested required modules. So given the following require call:
 <pre>require(["moduleA"], function(moduleA) {
@@ -21,8 +23,6 @@ var require = { deps: [...] };
 require: { deps: [...] }};
 obj.require = { deps: [...] };
 </pre>
-
-Require list expansion is optional, and is enabled by setting the [`expandRequire`](The-loader-extension-config#expandrequire) property in the loader extension config.
 
 ## Trimming of expanded require lists
 
