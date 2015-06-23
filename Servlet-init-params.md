@@ -29,7 +29,7 @@ The Aggregator supports the following servlet init-params:
 					<td>
 						<strong>modulebuilders</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.modulebuilders </strong>extension point that is used by the application.&nbsp; More than one <strong>modulebuilders</strong> init-param may be specified.&nbsp; If none are specified, then the <strong>default.modulebuilders </strong>extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of module builder extensions.</td>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.modulebuilders`](Extensibility#comibmjaggrservicemodulebuilder) extension point that is used by the application.&nbsp; More than one `modulebuilders` init-param may be specified.&nbsp; If none are specified, then the `default.modulebuilders` extension defined in the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.</td>
 				</tr>
 				<tr>
 					<td>
