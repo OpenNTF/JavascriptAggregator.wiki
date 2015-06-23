@@ -132,7 +132,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>hasBranching</strong></td>
 			<td><a name="hasbranching"></a>
-					If true, then the aggregator will perform <a href="./Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching in require list expansion</a>.  The default value for this config property is true, so it doesn't need to be specified unless you want to disable the feature.
+					If true, then the aggregator will perform <a href="./Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching in require list expansion</a>.  The default value for this config property is true, so it doesn't need to be specified unless you want to disable the feature.  This property maps directly to the <a href="Servlet-Query-Args#user-content-hasbranching"><code>hasBranching</code></a> URL query arg.
 			</td>
 		</tr>
 		<tr>
