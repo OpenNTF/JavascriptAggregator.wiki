@@ -22,7 +22,7 @@ The Aggregator supports the following servlet init-params:
 				<tr>
 					<td>
 						<strong>config</strong></td>
-					<td>
+					<td><a name="config"></a>
 						This init-param is required and has no default value.&nbsp; It specifies the name of the [server-side AMD config](wiki/server-side%2FAMD%2Fconfig) file.</td>
 				</tr>
 				<tr>
