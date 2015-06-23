@@ -16,7 +16,7 @@ require = {
     }</strong>
 };
 </pre>
-The AMD loader config, along with the loader extension config (the combo property), must be specified before the Aggregator provided loader extension JavaScript and the AMD loader are loaded.  A number of config properties are honored only when the Aggregator is running in development mode.  These are identified in the table below.  See <a href="Options">Options</a> for information on how to run the Aggregator in development mode.   The loader extension config may specify the following properties:
+The AMD loader config, along with the loader extension config (the combo property), must be specified before the Aggregator provided loader extension JavaScript and the AMD loader are loaded.  A number of config properties are honored only when the Aggregator is running in development mode.  These are identified in the table below.  See <a href="Options">Options</a> for information on how to run the Aggregator in development mode.   The loader extension config may specify the following properties.  Note: properties that take a boolean value will recognize any of `true`, `1`, `"true" or `"1"` as being true.
 <table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
 	<thead>
 		<tr>
