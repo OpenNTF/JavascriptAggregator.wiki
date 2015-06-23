@@ -13,7 +13,7 @@ which specifies the resource path `/WebContent/dojo-release-1.8.0-src/dojo` with
 
 ## Other URI protocols
 
-The Aggregator may be extended using the [com.ibm.jaggr.service.resourcefactory](Extensibility#wiki-resourcefactory) extension point to support additional URI protocols, providing the ability to extend support to include resources residing within jar files, databases, etc.  The default **file** and **namedbundleresource** protocols are supported using classes that implement this extension.
+The Aggregator may be extended using the [com.ibm.jaggr.service.resourcefactory](Extensibility#wiki-resourcefactory) extension point to support additional URI protocols, providing the ability to extend support to include resources residing within jar files, databases, etc.  The default `file` and [`namedbundleresource`](#the-namedbundleresource-protocol) protocols are supported using classes that implement this extension.
 
 ## Variable property substitution
 
