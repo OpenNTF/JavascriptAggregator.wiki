@@ -113,7 +113,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 		<tr>
 			<td>
 				<strong>showFilenames</strong></td>
-			<td>
+			<td><a name="showfilenames"></a>
 					If boolean true or "true" or "1", then a line-feed plus a javascript comment string containing the name and location of the resource on the server will be included before the contents of each aggregated module in the response.  The default value is false.  This option maps directly to the <strong>showFilenames</strong> URL query arg for the Aggregator servlet.
 
 					Development mode or debug mode must be enabled for this option to be recognized.
