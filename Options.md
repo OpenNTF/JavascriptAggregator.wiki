@@ -82,7 +82,7 @@ The following options may be specified in the properties file, or set while the 
 				<td>
 					<strong>cacheDirectory</strong></td>
 				<td>
-					Specifies a directory on the server that will be used for the Aggregator cache.  If not specified, then the state location for the bundle defining the Aggregator servlet is used.  <p>Note: If you specify a Microsoft Windows based file system path using forward slashes, be sure to escape them (e.g. c:\\\\temp) or they won't be read properly.  Alternatively, you may specify path separators using the back slash on any OS platform.</td>
+					<p>Specifies a directory on the server that will be used for the Aggregator cache.  If not specified, then the state location for the bundle defining the Aggregator servlet is used.  <p>Note: If you specify a Microsoft Windows based file system path using forward slashes, be sure to escape them (e.g. c:\\\\temp) or they won't be read properly.  Alternatively, you may specify path separators using the back slash on any OS platform.</td>
 			</tr>
 			<tr>
 				<td>
