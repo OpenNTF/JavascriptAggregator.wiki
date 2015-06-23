@@ -53,7 +53,7 @@ This feature is new in version 1.2
 
 ## <a id="override"></a>Override URIs
 
-The **baseUrl**, **paths** and **location** properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
+The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`packages`](#user-content-packages) properties specify resource URIs which may be either a string value, or a two element array of strings specifying primary and override URIs.  The idea behind override URIs is to facilitate product customization by supporting a location on the file system where customized resources may be placed.  Resources that exist in the override locations will be used instead of the corresponding resources in the location specified by the primary URI.  In this scenario, the primary URI typically specifies an OSGi bundle, using the namedbundleresource URI scheme, while the override URI specifies a customization area on the server's file system.
 
 ## Config properties
 &nbsp;<table align="left" border="1" cellpadding="1" cellspacing="1" style="margin-bottom: 1em;">
@@ -69,7 +69,7 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 				<tr>
 					<td>
 						<strong>baseUrl</strong></td>
-					<td>
+					<td><a name="baseurl"></a>
 							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs.</a>
 &nbsp;
 							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.
@@ -78,13 +78,13 @@ The **baseUrl**, **paths** and **location** properties specify resource URIs whi
 				<tr>
 					<td>
 						<strong>paths</strong></td>
-					<td>
+					<td><a name="paths"></a>
 						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to baseUrl, unless the URI starts with a "/" or specfies a protocol.  Path entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>packages</strong></td>
-					<td>
+					<td><a name="packages"></a>
 						Defines the packages for the application.  A package can be assocated with a module name/prefix.  The package config can specify the following properties for a specific package:
 						<ul>
 							<li>
