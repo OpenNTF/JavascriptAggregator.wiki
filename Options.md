@@ -40,7 +40,7 @@ The following options may be specified in the properties file, or set while the 
 						<li>
 							The [`showFilenames`](Servlet-query-args#showfilenames) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
-							The [`expandRequire=log`](Servlet-query-args#expandrequire) servlet query arg is recognized only when development or debug mode is enabled.</li>
+							The [`expandRequire=log`](Servlet-query-args#expandRequire) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
 							The [`noCache`](Servlet-query-args#nocache) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
