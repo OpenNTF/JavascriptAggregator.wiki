@@ -36,7 +36,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 		<tr>
 			<td>
 				<strong>expandRequire</strong></td>
-			<td>
+			<td><a name="expandrequire"></a>
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <strong>expandRequire</strong> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying "log" has the same effect as specifying "true".
 <p>Note that this property and <code>serverExpandLayers</code> are mutually exclusive.  If both are specified, the <code>serverExpandLayers</code> will have precedence.
                         </td>
