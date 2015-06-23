@@ -30,7 +30,7 @@ When the server-side config javascript is being evaluated, the following JavaScr
 <dt><a name="getproperty"></a>getProperty</dt><dd>
 A function that returns the value of the named property.  This function can be used as an alternative to <a href="#user-content-variable-property-substitution">Variable Property Substitution</a>.  The only difference is in when the evaluation is performed (script execution time vs. config file load time) and the result when the property does not have a value (null vs. the original string).
 <dd>
-<dt><a name="getbundleversionhash"></a>getBundleVersionHash (version 1.2)</dt><dd>
+<dt><a name="getbundleversionshash"></a>getBundleVersionsHash (version 1.2)</dt><dd>
 A function that returns an MD5 hash of the bundle header properties (default: Bundle-Version) for the specified bundles.  If the first argument is an array, then the array specifies the list of bundle header properties to include, followed by the bundle names.  Syntax is:
 <p><code>getBundleVersionsHash('com.acme.bundle1', 'com.acme.bundle2', ...);</code></p>
 <p><code>getBundleVersionsHash(['Bundle-Version', 'Bnd-LastModified'], 
@@ -47,7 +47,7 @@ This function is new in version 1.2.
 
 ## <a id="scopemod"></a>Extending the config scope
 
-In addition to the functions and properties listed above, the config scope may be extended by third parties using the [com.ibm.jaggr.core.config.IConfigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html) interface.  Implementations of this interface are registered with the OSGi service registry either through application code or via the [com.ibm.jaggr.service.serviceprovider](wiki/Extensibility#serviceprovider) extension point.  The <strong>getBundleVersionsHash</strong> function is implemented this way and may be used as an example of how to extend the config scope.
+In addition to the functions and properties listed above, the config scope may be extended by third parties using the [com.ibm.jaggr.core.config.IConfigScopeModifier](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/config/IConfigScopeModifier.html) interface.  Implementations of this interface are registered with the OSGi service registry either through application code or via the [com.ibm.jaggr.service.serviceprovider](Extensibility#comibmjaggrserviceserviceprovider) extension point.  The [`getBundleVersionsHash'](#user-content-getbundleversionshash) function is implemented this way and may be used as an example of how to extend the config scope.
 
 This feature is new in version 1.2
 
