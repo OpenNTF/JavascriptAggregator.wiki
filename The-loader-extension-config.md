@@ -48,7 +48,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
 href="Server-side-layer-expansion">server-side layer expansion</a>.  
 <p>Note that this property and 
-<a href="#user-content-expandrequire"><code>expandRequire</code></a> are mutually exclusive.  If both are specified, then this property will have precedence, but you can still specify `expandRequire=log` to enable dependency expansion logging.
+<a href="#user-content-expandrequire"><code>expandRequire</code></a> are mutually exclusive.  If both are specified, then this property will have precedence, but you can still specify <code>expandRequire=log</code> to enable dependency expansion logging.
 <p>This property is new in version 1.2.2.
                         </td>
 		</tr>
@@ -56,11 +56,11 @@ href="Server-side-layer-expansion">server-side layer expansion</a>.
 			<td>
 				<strong>optimize</strong></td>
 			<td><a name="optimize"></a>
-					One of "simple", "whitespace" or "none".  Specifies the level of optimization performed on the requested modules.  The default value is "simple".  This property maps directly to the <a href="Servlet-query-args#user-content-optimize"><code>optimize</code></a> URL query arg for the Aggregator servlet.
+					One of <code>simple</code>, <code>whitespace</code> or <code>none</code>.  Specifies the level of optimization performed on the requested modules.  The default value is <code>simple</code>.  This property maps directly to the <a href="Servlet-query-args#user-content-optimize"><code>optimize</code></a> URL query arg for the Aggregator servlet.
 <p>		
 					Development mode or debug mode must be enabled for this option to be recognized.
 <p>
-With versions of the Aggregator prior to 1.2, setting the value of this property to "none" has the side-effect of disabling module name exporting (see the <a href="#user-content-exportnames"><code>exportNames</code></a> property in this table) because the module name exporting of JavaScript modules is performed by a custom compiler pass module using the Google closure compiler and when optimization is disabled, then the compiler is not used.  With version 1.2 and above, there are no limitations associated with using optimize=none.
+With versions of the Aggregator prior to 1.2, setting the value of this property to "none" has the side-effect of disabling module name exporting (see the <a href="#user-content-exportnames"><code>exportNames</code></a> property in this table) because the module name exporting of JavaScript modules is performed by a custom compiler pass module using the Google closure compiler and when optimization is disabled, then the compiler is not used.  With version 1.2 and above, there are no limitations associated with using <code>optimize=none</code>.
 			</td>
 		</tr>
 		<tr>
@@ -73,7 +73,7 @@ With versions of the Aggregator prior to 1.2, setting the value of this property
 			<td>
 				<strong>exportNames</strong><br>(Pre-1.2 only)</td>
 			<td><a name="exportnames"></a>
-				If boolean true or "true" or "1", then the Aggregator will export module names in the `define()` functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
+				If boolean true or "true" or "1", then the Aggregator will export module names in the <code>define()</code> functions of anonymous modules. In general, AMD modules should be anonymous to make them portable, but some loaders may require that module names be provided in Aggregated builds, and module names must be provided for modules that are loaded using the same request that loads the loader. Anonymous modules do not declare the module name in the define() function. For example, the following defines an anonymous module: 
 <pre>
 define([
    "dojo/connect", 
@@ -91,9 +91,9 @@ define("js/moduleA", [
     . . .
 });
 </pre>
-This option does not work when optimze='none' is specified because the functionality is implemented by a custom compiler pass and the compiler is not used when optimization is disabled.
+This option does not work when <code>optimize=none</code> is specified because the functionality is implemented by a custom compiler pass and the compiler is not used when optimization is disabled.
 <p>
-This option maps directly to the `exportNames` URL query arg for the Aggregator servlet.
+This option maps directly to the <code>exportNames</code> URL query arg for the Aggregator servlet.
 <p>
 This option is only available on versions of the Aggregator prior to 1.2.  In 1.2, and above, module names are always exported and there is no restriction with regard to module name exporting and optimization level.
 </td>
@@ -114,7 +114,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>showFilenames</strong></td>
 			<td><a name="showfilenames"></a>
-					If boolean true or "true" or "1", then a line-feed plus a javascript comment string containing the name and location of the resource on the server will be included before the contents of each aggregated module in the response.  The default value is false.  This option maps directly to the <strong>showFilenames</strong> URL query arg for the Aggregator servlet.
+					If boolean true or "true" or "1", then a line-feed plus a javascript comment string containing the name and location of the resource on the server will be included before the contents of each aggregated module in the response.  The default value is false.  This option maps directly to the <a href="Servlet-Query-Args#user-content-showfilenames"><code>showFilenames</code></a> URL query arg for the Aggregator servlet.
 
 					Development mode or debug mode must be enabled for this option to be recognized.
 			</td>
