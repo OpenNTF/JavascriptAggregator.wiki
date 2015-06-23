@@ -146,5 +146,5 @@ Using module name id mapping, the aggregator associates the module names in expa
 
 The Aggregator provides the following tools for analyzing require list expansion:
 * [`getdeps`](Console-commands#user-content-getdeps) console command - this command can be used to determine the expanded dependencies of any module.
-* [`expandRequires`](The-loader-extension-config#user-content-expandrequire) loader extension config param - When set to the value `log`, enables logging of require list expansion details to the browser console using console.log().  This information can be used to help determine how require lists are expanded, and why individual modules are included, or not include, in the expansion. 
+* [`expandRequires`](The-loader-extension-config#user-content-expandrequire) loader extension config param - When set to the value `log`, enables logging of require list expansion details to the browser console using `console.log()`.  This information can be used to help determine how require lists are expanded, and why individual modules are included, or not include, in the expansion. 
 
