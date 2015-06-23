@@ -137,7 +137,7 @@ Some query args have short-name aliases that are used by the transport when it g
 			<tr>
 				<td>
 					<strong>configVarName</strong></td>
-				<td>
+				<td><a name="configvarname"></a>
 					Specifies the name of the config var used for the loader config.  The default is <strong>require</strong>.  This parameter may be used to specify an alternate config var name if something other than <strong>require</strong> is used.  This information is needed only for the initial request that loads the loader config and the loader.  It is used to help the Aggregator locate the loader config <strong>deps</strong> property so that it can expand the module list specified in the <strong>deps</strong> property to include nested dependencies.  See <a href="Require-list-expansion">Require list expansion</a> for more details.</td>
 				<td>
 					&nbsp;</td>
