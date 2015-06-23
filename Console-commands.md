@@ -42,7 +42,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 						Lists the expanded set of dependencies for the specified module on the specified servlet.&nbsp; If a feature list is specified, then the feature list will be used in resolving module dependency chains involving modules using the has! loader plugin.&nbsp; Features are specified as a comma separated list of feature names.&nbsp; If the feature name is preceded by a !, then the feature value is false, otherwise, the value is true.</td>
 				</tr>
 				<tr>
-					<td>
+					<td><a name="clearcache"></a>
 						<strong><code>aggregator clearcache &lt;<em>servlet</em>&gt;</code></strong></td>
 					<td>
 						Clears the Aggregator cache for the specified servlet.</td>
