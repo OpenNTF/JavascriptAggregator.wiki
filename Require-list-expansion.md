@@ -13,7 +13,7 @@ require(["moduleA","moduleB","moduleC"],function(moduleA){console.log("moduleA l
 </pre>
 Note that expanded dependencies are always specified following the initial, explicit, require list which is not modified by the Aggregator. Only dependencies which are specified as a string literal within an anonymous array declared inside the require call are expanded. Anything else (i.e. an array reference or a reference to a string within the anonymous array) are left as is.
 
-Require list expansion can also be performed for the **deps** property in the client-side AMD loader config.  The **deps** property must be assigned an array literal, and must be a property of an object called **require**, or else an object who's name is specified by the **configVarName** [servlet query arg](Servlet-query-args).  The following forms of **deps** property assignment are recognized by the Aggregator for the purpose of expanding the specified dependency list:
+Require list expansion can also be performed for the **deps** property in the client-side AMD loader config.  The **deps** property must be assigned an array literal, and must be a property of an object called **require**, or else an object who's name is specified by the [`configVarName`](Servlet-query-args#user-content-configvarname) URL parameter.  The following forms of **deps** property assignment are recognized by the Aggregator for the purpose of expanding the specified dependency list:
 <pre>
 require.deps = [...];
 require = { deps: [...] };
