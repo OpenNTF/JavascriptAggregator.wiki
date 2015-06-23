@@ -38,7 +38,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 				<strong>expandRequire</strong></td>
 			<td><a name="expandrequire"></a>
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a href="Require-list-expansion">require list expansion</a>.  If the value of this property is the string "log", then the Aggregator will perform require list expansion with logging to the browser console (using console.log()) of detailed information about the expansion. This information is useful in analyzing why a particular module is included, or not included, in an expanded require list. This property maps directly to the <strong>expandRequire</strong> URL query arg for the Aggregator servlet. If development mode or debug mode is not enabled, then specifying 'log' has the same effect as specifying 'true'.
-<p>Note that this property and [`serverExpandLayers`](#user-content-serverExpandedLayers) are mutually exclusive.  If both are specified, the <code>serverExpandLayers</code> will have precedence.
+<p>Note that this property and <a href=user-content-serverExpandedLayers><code>serverExpandedLayers</code></a> are mutually exclusive.  If both are specified, then <a href=user-content-serverExpandedLayers><code>serverExpandLayers</code></a> will have precedence.
                         </td>
 		</tr>
 		<tr>
@@ -48,7 +48,7 @@ The AMD loader config, along with the loader extension config (the combo propert
 				<p>If boolean true or "true" or "1", then the Aggregator will perform <a
 href="Server-side-layer-expansion">server-side layer expansion</a>.  
 <p>Note that this property and 
-[`expandRequire`](#user-content-expandrequire) are mutually exclusive.  If both are specified, then this property will have precedence, but you can still specify `expandRequire=log` to enable dependency expansion logging.
+<a href="#user-content-expandrequire"><code>expandRequire</code></a> are mutually exclusive.  If both are specified, then this property will have precedence, but you can still specify `expandRequire=log` to enable dependency expansion logging.
 <p>This property is new in version 1.2.2.
                         </td>
 		</tr>
