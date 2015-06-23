@@ -36,13 +36,13 @@ The following options may be specified in the properties file, or set while the 
 						Debug (and development) mode enables the following features:
 					<ul>
 						<li>
-							The [`optimize`](The-loader-extension-config#optimize") loader extension config param and the [`optimize`](Servlet-query-args#optimize) servlet query arg are recognized only when development or debug mode is enabled.</li>
+							The [`optimize`](Servlet-query-args#optimize) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
-							The <strong>showFilenames</strong> <a href="The-loader-extension-config">loader extension config</a> param and <a href="Servlet-query-args">servlet query arg</a> are recognized only when development or debug mode is enabled.</li>
+							The [`showFilenames`](Servlet-query-args#showfilenames) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
-							The <strong>expandRequire=log</strong> <a href="The-loader-extension-config">loader extension config</a> param and <a href="Servlet-query-args">servlet query arg</a> are recognized only when development or debug mode is enabled.</li>
+							The [`expandRequire=log`](Servlet-query-args#expandrequire) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
-							The <strong>noCache</strong> <a href="The-loader-extension-config">loader extension config</a> param and <a href="Servlet-query-args">servlet query arg</a> are recognized only when development or debug mode is enabled.</li>
+							The [`noCache`](Servlet-query-args#nocache) servlet query arg is recognized only when development or debug mode is enabled.</li>
 						<li>
 							Enhanced error reporting, with information about errors that occur on the server displayed in the browser console using console.error() calls.</li>
 					</ul>
