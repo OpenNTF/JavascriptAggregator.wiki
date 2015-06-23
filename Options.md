@@ -14,7 +14,7 @@ The following options may be specified in the properties file, or set while the 
 			<tr>
 				<td>
 					<strong>developmentMode</strong></td>
-				<td>
+				<td><a name="developmentmode"></a>
 						Development mode enables the following features:</p>
 					<ul>
 						<li>
@@ -32,7 +32,7 @@ The following options may be specified in the properties file, or set while the 
 			<tr>
 				<td>
 					<strong>debugMode</strong></td>
-				<td>
+				<td><a name="debugmode"></a>
 						Debug (and development) mode enables the following features:
 					<ul>
 						<li>
