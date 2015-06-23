@@ -61,14 +61,14 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>has</strong></td>
 				<td><a name="has"></a>
-					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.</td>
+					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.  Loader generated requests us the <a href="#user-content-hasenc"><code>hasEnc</code></a> query arg for this purpose.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
 			<tr>
 				<td>
 					<strong>hasEnc</strong></td>
-				<td>
+				<td><a name="hasenc"></a>
 					Specifies an encoded representation of the features defined on the client.  The encoding is used to reduce the amount of space needed to represent the data.  Used only by loader generated requests.</td>
 				<td>
 					dojo.httptransport</td>
