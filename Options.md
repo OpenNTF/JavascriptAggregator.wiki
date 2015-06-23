@@ -20,7 +20,7 @@ The following options may be specified in the properties file, or set while the 
 						<li>
 							Last-modified dates of source files comprising an aggregated response are checked against the if-modified-since date in the request and against cached responses for every request.  (<strong>Note:</strong> inlined CSS and LESS import updates are <strong>not</strong> detected this way).  When development mode is not enabled, the last-modified dates of source files are not checked.  This property may have a value of "true" or "false".  The default value is false</li>
 						<li>
-							Dependency verification of module dependency lists (the list of required modules specified in the array parameter of define function calls) against the stored dependencies that were used to build the module dependency graph for require list expansion (unless dependency verification has been disabled by the verifyDeps option).  If a module fails dependency verification because its required modules have changed since the dependency graph as last built/validated, then the response being assembled is discarded and a response invoking a JavaScript alert is returned, with the module dependency graph re-validated by an asynchronous task.  The alert message informs the user of the module that failed dependency verification and instructs the user to re-load the page.</li>
+							Dependency verification of module dependency lists (the list of required modules specified in the array parameter of define function calls) against the stored dependencies that were used to build the module dependency graph for require list expansion (unless dependency verification has been disabled by the [`verifyDeps`](#user-content-verifydeps) option).  If a module fails dependency verification because its required modules have changed since the dependency graph as last built/validated, then the response being assembled is discarded and a response invoking a JavaScript alert is returned, with the module dependency graph re-validated by an asynchronous task.  The alert message informs the user of the module that failed dependency verification and instructs the user to re-load the page.</li>
 						<li>
 							nls directories are scanned for the addition of new, language specific, resources every time a non-language specific resource is requested instead of once per server restart.</li>
 						<li>
@@ -75,7 +75,7 @@ The following options may be specified in the properties file, or set while the 
 			<tr>
 				<td>
 					<strong>verifyDeps</strong></td>
-				<td>
+				<td><a name="verifydeps"</a>
 					If true, then the server will verify the declared dependencies of AMD modules against the stored dependencies that were used to build the module dependency graph used in require list expansion, whenever a module is built/compiled and development mode is enabled.  The default value is true.  Set this option to false to disable verification of declared dependencies when development mode is enabled.</td>
 			</tr>
 			<tr>
