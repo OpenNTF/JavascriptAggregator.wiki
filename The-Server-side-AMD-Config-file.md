@@ -5,11 +5,11 @@ The URI to the server-side AMD config file is specified using the [`config`](Ser
 
 ## The namedbundleresource protocol
 
-The **namedbundleresource** protocol allows resources to be specified using the bundle symbolic name that the resource is contained in.  A **namedbundleresource** URI looks similar to the following:
+The `namedbundleresource` protocol allows resources to be specified using the bundle symbolic name that the resource is contained in.  A `namedbundleresource` URI looks similar to the following:
 <pre>
 namedbundleresource://com.ibm.jaggr.sample.dojo/WebContent/dojo-release-1.8.0-src/dojo
 </pre>
-which specifies the resource path **dojo** within the OSGi bundle with the symbolic name **com.ibm.jaggr.sampled.dojo**.  URIs specified using the **namedbundleresource** protocol are not universal because multiple resources residing in different bundles using the same symbolic name may exist, and which resource the URI resolves to depends on the behavior of the OSGi class loader as it relates to resolving bundles.  This ambiguity violates the rules governing URIs.  It is, never the less, convenient to be able to specify resources that reside in named bundles using the URI syntax, so the Aggregator supports the use of the **namedbundleresource** protocol for URIs specified within the server-side AMD config file.  The ambiguity around which bundle to use is dealt with by ensuring that the class loader of the application's bundle (the bundle containing the plugin.xml defining the servlet) is always used to load the bundle whose name is specified in the host part of the URI.
+which specifies the resource path `/WebContent/dojo-release-1.8.0-src/dojo` within the OSGi bundle with the symbolic name `com.ibm.jaggr.sampled.dojo``.  URIs specified using the `namedbundleresource` protocol are not universal because multiple resources residing in different bundles using the same symbolic name may exist, and which resource the URI resolves to depends on the behavior of the OSGi class loader as it relates to resolving bundles.  This ambiguity violates the rules governing URIs.  It is, never the less, convenient to be able to specify resources that reside in named bundles using the URI syntax, so the Aggregator supports the use of the `namedbundleresource` protocol for URIs specified within the server-side AMD config file.  The ambiguity around which bundle to use is dealt with by ensuring that the class loader of the application's bundle (the bundle containing the plugin.xml defining the servlet) is always used to load the bundle whose name is specified in the host part of the URI.
 
 ## Other URI protocols
 
