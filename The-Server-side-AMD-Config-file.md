@@ -147,7 +147,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 						<strong>expires</strong></td>
 					<td>
 						<a name="expires"></a>
-						Optional. Specifies the number of seconds in the future that cached responses in third-party caches should be validated by the server.  Specifically, it specifies the value of the Cache-Control:max-age header that is returned with Aggregator responses.  If this property is not specified, then no Cache-Control:max-age header is returned in the response.</td>
+						Optional. Specifies the number of seconds in the future that cached responses in third-party caches should be validated by the server.  Specifically, it specifies the value of the `Cache-Control:max-age` header that is returned with Aggregator responses.  If this property is not specified, then no `Cache-Control:max-age` header is returned in the response.</td>
 				</tr>
 				<tr>
 					<td>
