@@ -56,7 +56,7 @@ href="Server-side-layer-expansion">server-side layer expansion</a>.
 			<td>
 				<strong>optimize</strong></td>
 			<td><a name="optimize"></a>
-					One of <code>simple</code>, <code>whitespace</code> or <code>none</code>.  Specifies the level of optimization performed on the requested modules.  The default value is <code>simple</code>.  This property maps directly to the <a href="Servlet-query-args#user-content-optimize"><code>optimize</code></a> URL query arg for the Aggregator servlet.
+					One of <code>simple</code>, <code>whitespace</code> or <code>none</code>.  Specifies the level of optimization performed on the requested modules.  The default value is <code>simple</code>.  This property maps directly to the <a href="Servlet-Query-Args#user-content-optimize"><code>optimize</code></a> URL query arg for the Aggregator servlet.
 <p>		
 					Development mode or debug mode must be enabled for this option to be recognized.
 <p>
@@ -140,7 +140,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 				<strong>i18nSplit</strong></td>
 			<td><a name="i18nsplit"></a>
 					If true, then loader generated requests will be split into requests for i18n resources and non-i18n resources.  Requesting i18n resources separately can improve the effectiveness of public caches by enabling greater cache reuse of non-language-specific responses.  If your application supports many languages, you may want to use this feature.  
-<p>Note that this option only affects loader generated requests.  To omit i18n resources from application generated requests for bootstrap layers, simply don't include the name of the i18n loader plugin in the <strong>jsPluginDelegators</strong> <a href="../wiki/The-Server-side-AMD-Config-file#jsplugindelegators">Server-side AMD config</a> property.
+<p>Note that this option only affects loader generated requests.  To omit i18n resources from application generated requests for bootstrap layers, simply don't include the name of the i18n loader plugin in the <a href="The-Server-side-AMD-Config-file#user-content-jsplugindelegators"><code>jsPluginDelegators</code></a> Server-side AMD config property.
 			</td>
 		</tr>
 
