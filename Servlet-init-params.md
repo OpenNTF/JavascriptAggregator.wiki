@@ -23,7 +23,7 @@ The Aggregator supports the following servlet init-params:
 					<td>
 						<strong>config</strong></td>
 					<td><a name="config"></a>
-						This init-param is required and has no default value.&nbsp; It specifies the name of the [server-side AMD config](server-side-AMD-config) file.</td>
+						This init-param is required and has no default value.&nbsp; It specifies the name of the [server-side AMD config](The-Server-side-AMD-config) file.</td>
 				</tr>
 				<tr>
 					<td>
@@ -35,19 +35,19 @@ The Aggregator supports the following servlet init-params:
 					<td>
 						<strong>resourcefactories</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.resourcefactries </strong>extension point that is used by the application.&nbsp; More than one <strong>resourcefactories </strong>extension may be specified.&nbsp; If none are specified, then the <strong>default.modulebilders</strong> extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of resource factory extensions.</td>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.resourcefactries`](Extensibility#comibmjaggrserviceresourcefactory) extension point that is used by the application.&nbsp; More than one `resourcefactories` extension may be specified.&nbsp; If none are specified, then the `default.modulebilders` extension defined in the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.&nbsp;</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>serviceproviders</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.serviceproviders</strong> extension point that is used by the application.&nbsp; More than one <strong>serviceproviders</strong> extension may be specified.&nbsp;  See [Extensibility](wiki/Extensibility) for a description of service provider extensions.</td>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.serviceproviders`](Extensibility#comibmjaggrserviceserviceprovider) extension point that is used by the application.&nbsp; More than one `serviceproviders` extension may be specified.&nbsp;</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>httptransport</strong></td>
 					<td>
-						Specifies the id of an extension implementing the <strong>com.ibm.jaggr.service.httptransport </strong>extension point that is used by the application.&nbsp; If not specified, the <strong>dojo.httptransport</strong> extension defined in the Aggregator's plugin.xml is used.&nbsp; See [Extensibility](wiki/Extensibility) for a description of http transport extensions.</td>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.httptransport`](Extensibility#comibmjaggrservicehttptransport) extension point that is used by the application.&nbsp; If not specified, the `dojo.httptransport` extension defined in the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.&nbsp;</td>
 				</tr>
 				<tr>
 					<td>
