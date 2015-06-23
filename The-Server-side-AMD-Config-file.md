@@ -70,16 +70,16 @@ The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`loc
 					<td>
 						<strong>baseUrl</strong></td>
 					<td><a name="baseurl"></a>
-							The base URI to use for all relative URIs specified in this config.  If <strong>baseUrl</strong> is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs.</a>
+							The base URI to use for all relative URIs specified in this config.  If `baseUrl` is not absolute, then it is assumed to be relative to the root of the bundle defining the servlet.  Note that the property name specifies Url, with a lower-case L, instead of URI with an upper-case i, to maintain symmetry with the client-side config.  This property may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs.</a>
 &nbsp;
-							Files and folders located under the folder specified by <strong>baseUrl</strong> are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the <strong>depsIncludeBaseUrl</strong> property is specified with a value of true.
+							Files and folders located under the folder specified by `baseUrl` are not scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a> unless the [`depsIncludeBaseUrl`](#user-content-depsincludebaseurl) property is specified with a value of true.
 					</td>
 				</tr>
 				<tr>
 					<td>
 						<strong>paths</strong></td>
 					<td><a name="paths"></a>
-						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to baseUrl, unless the URI starts with a "/" or specfies a protocol.  Path entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</td>
+						Path mappings for module names to resource URIs. The path URIs are assumed to be relative to [`baseUrl`](#user-content-baseurl), unless the URI starts with a "/" or specfies a protocol.  If the path URI starts with a "/", then the path is assumed to be relative to the root of the bundle defining the servlet.  Path entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.</td>
 				</tr>
 				<tr>
 					<td>
@@ -90,9 +90,9 @@ The [`baseUrl`](#user-content-baseurl), [`paths`](#user-content-paths) and [`loc
 							<li>
 								<strong>name</strong>: The name of the package (used for the module name/prefix mapping)</li>
 							<li><a name="location"></a>
-								<strong>location</strong>: The location URI on the server. Locations are relative to the baseUrl configuration value, unless they contain a protocol or start with a front slash (/).  Location entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.  If a relative override is specified, then it is relative to the override URI of the baseUrl property if there is one, else it is relative to the primary URI of the base property.</li>
+								<strong>location</strong>: The location URI on the server. Locations are relative to [`baseUrl`](#user-content-baseurl) unless they contain a protocol or start with a front slash (/).  If the location URI starts with a "/", then it is assumed to be relative to the root of the bundle defining the servlet.  Location entries may specify a single URI or primary and override URIs as described in <a href="#override">Override URIs</a>.</li>
 							<li>
-								<strong>main</strong>: The module id that should be used when someone does a require for the package.  The default value is "./main", so only specify it if it differs from the default. Note that unlike <strong>location</strong>, which specifies the URI to a resource on the server, <strong>main</strong> specifies a module id that is mapped to a server resource using the defined <strong>paths</strong> and <strong>packages</strong>.  It may specify a relative module id, in which case it is combined with the package name, or a non-relative module id, in which case it is used as specified.</li>
+								<strong>main</strong>: The module id that should be used when someone does a require for the package.  The default value is `./main`, so you only need to specify it if it differs from the default. Note that unlike [`location`](#user-content-location), which specifies the URI to a resource on the server, `main` specifies a module id that is mapped to a server resource using the defined [`paths`](#user-content-paths) and [`packages`](#user-content-packages).</li>
 						</ul>
 					</td>
 				</tr>
@@ -106,7 +106,7 @@ aliases: [
     ["text", "dojo/text"]
 ]
 </pre>
-The second form allows for regular expression pattern mapping and the specification of the replacement as a string or as a function, For replacement functions, the <span style="font-family:courier new,courier,monospace;">has()</span> function may be called to query the feature set specified in the request.  Note that unlike the <span style="font-family:courier new,courier,monospace;">has()</span> function on the client, this <span style="font-family:courier new,courier,monospace;">has()</span> function returns either a boolean value, representing the value of the feature on the client after cooercing the value to a boolean type, or undefined if the feature was not specified in the request.
+The second form allows for regular expression pattern mapping and the specification of the replacement as a string or as a function, For replacement functions, the <span style="font-family:courier new,courier,monospace;">has()</span> function may be called to query the feature set specified in the request.  Note that unlike the `has()` function on the client, this `has()` function returns either a boolean value, representing the value of the feature on the client after cooercing the value to a boolean type, or undefined if the feature was not specified in the request.
 <pre>
 aliases: [
     [/^(.*)\/foo\/(.*)$/, "$1/bar/$2"]
@@ -119,7 +119,7 @@ aliases: [
     ]
 ]
 </pre>
-Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in <a href="Require-list-expansion">require list expansion</a>, in order to correctly identify dependent modules so that their dependencies may be expanded within the require list of another module.  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the has.js feature set provided in the request, then the conditioned feature tests must be defined on the client for the request containing the require call that gets expanded to include the aliased module. This can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.  This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
+Server-side aliases are provided in support of client-side aliases, which are supported by some AMD loaders including the Dojo loader.  In general, server-side and client-side aliases should produce the same mappings.  Because client-side aliases are resolved on the client before modules are requested, server-side aliases are not used to find requested modules.  Instead, they are used in dependency expansion, in order to locate dependent modules so that they can be expanded within a list of `require` dependencies (if doing [Require list expansion](Require-list-expansion) or so that the dependent modules may be include in the response (if doing [Server-side layer expansion](Server-side-layer-expansion).  An important significance of this detail is that if the mappings produced by an alias resolver are conditional upon the feature set provided in the request, then those features need to be defined on the client when the request for the modules is made.  When doing [Require list expansion](Require-list-expansion), the alias resolution on the server can occur well before the request for the aliased module itself.  For this reason, server-side alias resolvers should always be implemented in such a way that alias resolution fails (and the module path is not changed) if the tests for the conditioned feature(s) are not yet defined.  This will cause the aliased resource's dependencies to not be expanded in the require list (because it won't be found on the server) instead of potentially expanding the dependencies for the wrong module.
 						<p>Regular expressions specified in alias mappings are evaluated using Java regular expression classes for performance reasons, so you need to be aware of the subtle differences between java and javascript regular expressions.</p>
 						<p>In addition to the JavaScript variables defined in <a href="#scopedvars">Scoped variables</a> above, the following variables are defined and in scope and may be referenced by your alias resolver function:</p>
 						<ul>
@@ -133,7 +133,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 				<tr>
 					<td>
 						<strong>depsIncludeBaseUrl</strong></td>
-					<td>
+					<td><a name="depsincludebaseurl"></a>
 						Optional. If specified with a value of true, then the files and folders under the directory specified by <strong>baseUrl</strong> will be scanned when the Aggregator builds the module dependency map used for <a href="Require-list-expansion">require list expansion</a>.  If false, then only the paths specified by the <strong>paths</strong> and <strong>packages</strong> properties are scanned.  The default value is false.</td>
 				</tr>
 				<tr>
