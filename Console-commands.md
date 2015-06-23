@@ -32,7 +32,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 				<tr>
 					<td>
 						<strong><code>aggregator validatedeps &lt;<em>servlet</em>&gt; [clean] </code></strong></td>
-					<td>
+					<td><a name="validatedeps"></a>
 						Validates the module dependency graph by by scanning module last modified dates looking for new/removed/modified modules and updates the dependency graph as needed.&nbsp; If the clean parameter is specified, then the dependency graph is built from scratch and all the modules will be opened and parsed to determine each module's dependencies.</td>
 				</tr>
 				<tr>
