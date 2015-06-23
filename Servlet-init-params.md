@@ -6,7 +6,7 @@ Servlet specific options may be specified using servlet init-params in the plugi
         &lt;/servlet&gt;
     &lt;/extension&gt;
 </pre>
-<p>Substitution variables of the form ${varname} may be used in init-param value strings.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/IVariableResolver.html) interface that have been registered for the Aggregator.  If the named property cannot be resolved, then the value string is not modified.
+<p>Substitution variables of the form ${<i>varname</i>} may be used in init-param value strings.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/IVariableResolver.html) interface that have been registered for the Aggregator.  If the named property cannot be resolved, then the value string is not modified.
 <p>
 The Aggregator supports the following servlet init-params:
 		<table align="left" border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
