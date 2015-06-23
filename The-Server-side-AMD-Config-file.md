@@ -166,7 +166,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>notice</strong></td>
 					<td>
-							Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.  The notice text should be in the form of a JavaScript block comment.  The Aggregator does not do any processing on the notice text.
+							<p>Specifies a URI to a resource containing arbitrary text that is included at the beginning of every Aggregator response.  The notice text should be in the form of a JavaScript block comment.  The Aggregator does not do any processing on the notice text.
 							<p>If the URI is relative, it is assumed to be relative to the location of the config file.</p>
 					</td>
 				</tr>
@@ -180,7 +180,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>jsPluginDelegators</strong></td>
 					<td><a  name="jsplugindelegators"></a>
-							Specifies an array of loader plugin module names that delegate to the AMD loader for javascript modules.  An example of such a plugin is the i18n loader plugin.  When performing server-side layer expansion of dependencies, dependencies that specify plugins included in this list will be expanded in the response.
+							<p>Specifies an array of loader plugin module names that delegate to the AMD loader for javascript modules.  An example of such a plugin is the i18n loader plugin.  When performing server-side layer expansion of dependencies, dependencies that specify plugins included in this list will be expanded in the response.
 <p>Note: Starting with version 1.2.1, the i18n plugin is no longer included in this property by default. 
 </td>
  				<tr>
