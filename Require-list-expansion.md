@@ -28,7 +28,7 @@ Require list expansion is optional, and is enabled by setting the [`expandRequir
 
 In order to minimize the impact of require list expansion on code size, expanded require lists are trimmed to exclude any modules contained in the following:
  * All of the modules in the response containing the module being expanded, as well as their nested dependencies.
- * The modules specified in the [server-side AMD config](The-Server-side-AMD-Config-file) **deps** property, including all of those module's nested dependencies.
+ * The modules included in the application's bootstrap layer using the [`deps`](Servlet-query-args#user-content-deps) and [`preloads`](Servlet-query-args#user-content-preloads) URL parameters, and their expanded dependencies.
  * Any modules specified in the dependency lists associated with the closures created by enclosing define() and require() function callbacks, including all of those modules nested dependencies.  
 
 ## The has! loader plugin
