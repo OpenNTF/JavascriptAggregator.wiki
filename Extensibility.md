@@ -52,7 +52,7 @@ Resource factory extension are required to provide an implementation of [com.ibm
 
 ### <u>com.ibm.jaggr.service.serviceprovider</u>
 
-This extension point allows third-parties to register OSGi service providers.  The service provider is registered with the OSGi service registry under the interface name specified by the extension's `service` attribute.  The following markup declaring the `configextension.bundleVersionHash` service provider is from the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml):
+This extension point allows third-parties to register OSGi service providers.  The service provider is registered with the OSGi service registry under the interface name specified by the extension's `service` attribute.  The following markup declaring the `configextension.bundleVersionsHash` service provider is from the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml):
 
 ```
 <extension
@@ -68,23 +68,25 @@ This extension point allows third-parties to register OSGi service providers.  T
 
 Applications specify the id(s) of the serviceprovider extension(s) used by the application using the [`serviceproviders`](Servlet-init-params#serviceproviders) servlet init-param.
 
-For the [`serviceproviders`](Servlet-init-params#serviceproviders) element, any name/value pairs specified using the `init-param` attribute are copied to the service registration properties for the service in addtion to the `name` service registration property, which specifies the name of the aggregator instance that is registering the service).
+For the [`serviceproviders`](Servlet-init-params#serviceproviders) element, any name/value pairs specified using the `init-param` attribute are copied to the service registration properties for the service, in addtion to the `name` service registration property which specifies the name of the aggregator instance that is registering the service.
 
 ### <u>com.ibm.jaggr.service.httptransport</u>
 
-This extension point allows third-parties to provide support for additional HTTP Transports.  The HTTP Transport is the Aggregator component that interfaces with the client-side AMD loader.  It provides the implementation for the client-side AMD loader extension, which is responsible for composing the HTTP requests that the loader sends to the Aggregator, and it is responsible for parsing and iterpreting the request on the server, converting URL request parameters into interface defined request attributes.
+This extension point allows third-parties to provide support for additional HTTP Transports.  The HTTP Transport is the Aggregator component that interfaces with the client-side AMD loader.  It provides the implementation for the client-side AMD loader extension, which is responsible for composing the HTTP requests that the loader sends to the Aggregator, and it is responsible for parsing and interpreting the request on the server, converting URL request parameters into interface defined request attributes.
 
 The following markup declaring the default HTTP transport is from the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml):
-<pre>
-   &lt;extension
-   		id="dojo.httptransport"
-   		point="com.ibm.jaggr.service.httptransport"&gt;
-   		&lt;transport path="combo"
-   		    class="com.ibm.jaggr.service.impl.transport.DojoHttpTransport"/&gt;
-   &lt;/extension&gt;
-</pre>
-Applications specify the id of the transport extension used by the application using the **httptransport** [servlet init-param](../wiki/Servlet-init-params).  If no **httptransport** servlet init-param is specified, then the **dojo.httptransport** extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
 
-Transport extensions are required to provide an implementation of [com.ibm.jaggr.service.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/transport/IHttpTransport.html).
+```
+   <extension
+       id="dojo.httptransport"
+       point="com.ibm.jaggr.service.httptransport">
+       <transport path="combo"
+           class="com.ibm.jaggr.core.impl.transport.DojoHttpTransport"/>
+   </extension>
+```
+
+Applications specify the id of the transport extension used by the application using the [`httptransport`](Servlet-init-params#httptransport) servlet init-param.  If no [`httptransport`](Servlet-init-params#httptransport) servlet init-param is specified, then the `dojo.httptransport` extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
+
+Transport extensions are required to provide an implementation of [com.ibm.jaggr.core.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/transport/IHttpTransport.html).
 
 For any extensions that accept initialization parameters specified using the init-params element, substitution variables of the form ${varname} may be used in the init-param value attribute.  The substitution variables will be resolved using Java system properties, and/or any services implementing the [com.ibm.jaggr.service.IVariableResolver](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/IVariableResolver.html) interface that have been registered for the Aggregator.  If the named property cannot be resolved, then the value string is not modified.
