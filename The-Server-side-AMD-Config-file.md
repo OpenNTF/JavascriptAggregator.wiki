@@ -188,7 +188,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<td>
 						<strong>cachePrimerBundleName</strong></td>
 					<td><a  name="cacheprimerbundlename"></a>
-					Specifies the bundle symbolic name of the optional [`cache-primer bundle`](Cacheing#the-cache-primer-bundle).  This property was introduced in version 1.2.2</td>
+					Specifies the bundle symbolic name of an optional [`cache-primer bundle`](Cacheing#the-cache-primer-bundle).  This property was introduced in version 1.2.2</td>
 				</tr>
  				<tr>
 					<td colspan="2">
