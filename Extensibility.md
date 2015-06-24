@@ -21,7 +21,7 @@ This extension point allows third-parties to provide support for additional modu
 </pre>
 The module type is determined by the file type of the module resource (e.g. css, js, html, etc.).  The default module type of '*' is recognized as matching any module type that does not match another registered extension.  If the same file type is specified more than once, then the module builders associated with the file type are invoked in the order that they are specified, and the first builder to indicate that it handles the module is used to build the module.
 
-Applications specify the id(s) of module builder extension(s) used by the application using one or more [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-params.  If no **modulebuilders** servlet init-param is specified, then the **default.modulebuilders** extension defined in the aggregator's plugin.xml is used.
+Applications specify the id(s) of module builder extension(s) used by the application using one or more [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-params.  If no [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-param is specified, then the `default.modulebuilders` extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
 
 Module builder extensions are required to provide an implementation of [com.ibm.jaggr.service.modulebuilder.IModuleBuilder](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/modulebuilder/IModuleBuilder.html)
 
