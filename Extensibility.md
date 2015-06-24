@@ -14,7 +14,7 @@ This extension point allows third-parties to provide support for additional modu
            &lt;builder extension="less"
                class="com.ibm.jaggr.core.impl.modulebuilder.less.LessModuleBuilder"/&gt;
            &lt;builder extension="css"
-               class="com.ibm.jaggr.service.impl.modulebuilder.css.CSSModuleBuilder"/&gt;
+               class="com.ibm.jaggr.service.impl.modulebuilder.less.LessModuleBuilder"/&gt;
            &lt;builder extension="*"
                class="com.ibm.jaggr.service.impl.modulebuilder.text.TextModuleBuilder"/&gt;
    &lt;/extension&gt;
