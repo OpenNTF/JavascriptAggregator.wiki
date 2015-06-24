@@ -61,7 +61,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>includeRequireDeps</strong></td>
 				<td><a name="includerequiredeps"></a>
-					<p>If true, then the declared and expanded dependencies of any `require()` calls found in the requested modules, or the requested modules expanded dependencies, will be included in the response.  The modules will be added to the loader's module cache and will not be defined until they are required by the application.  This option is used by application generated requests to load the bootstrap layer via the [`deps`](#user-content-deps) and [`preloads`](#user-content-preloads) query args.  It is not used with loader generated requests.
+					<p>If true, then the declared and expanded dependencies of any `require()` calls found in the requested modules, or the requested modules' expanded dependencies, will be included in the response.  The modules will be added to the loader's module cache and will not be defined until they are required by the application.  This option is used by application generated requests to load the bootstrap layer via the [`deps`](#user-content-deps) and [`preloads`](#user-content-preloads) query args.  It is not used with loader generated requests.
 </p><p>This query arg can be used in combination with [`includeUndefinedFeatureDeps`](#user-content-includeundefinedfeaturedeps) to generate a 'whole-app' layer to populate the browser application cache for offline support, or to populate the Aggregator cache for the purpose of creating a cache-primer bundle.
 </p><p>This query arg was introduced in version 1.2.1</p></td>
 			</tr>					
