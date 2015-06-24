@@ -183,6 +183,13 @@ Server-side aliases are provided in support of client-side aliases, which are su
 							<p>Specifies an array of loader plugin module names that delegate to the AMD loader for javascript modules.  An example of such a plugin is the i18n loader plugin.  When performing server-side layer expansion of dependencies, dependencies that specify plugins included in this list will be expanded in the response.
 <p>Note: Starting with version 1.2.1, the i18n plugin is no longer included in this property by default. 
 </td>
+ 				</tr>
+				<tr>
+					<td>
+						<strong>cachePrimerBundleName</strong></td>
+					<td><a  name="cacheprimerbundlename"></a>
+					Specifies the bundle symbolic name of the optional [`cache-primer bundle`](Cacheing#the-cache-primer-bundle).  This property was introduced in version 1.2.2</td>
+				</tr>
  				<tr>
 					<td colspan="2">
 						Aggregator extensions may support additional properties.  For example, the <a href="CSS-Optimizations">CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
