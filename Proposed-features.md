@@ -1,1 +1,0 @@
-* [(Proposed) Static layer definitions](%28Proposed%29-Static-layer-definitions)
