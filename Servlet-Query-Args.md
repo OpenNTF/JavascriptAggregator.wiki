@@ -2,7 +2,7 @@ This section describes the URL query args that are honored by the Aggregator ser
 
 In general, the core Aggregator does not know anything about URL query args.  The Aggregator relies on extensions implementing the [com.ibm.jaggr.service.httptransport](Extensibility#comibmjaggrservicehttptransport) extension point to translate URL query args into request attributes defined by the [com.ibm.jaggr.core.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/transport/IHttpTransport.html) interface.  In addition, module builders (extensions implementing the [com.ibm.jaggr.service.modulebuilder](Extensibility#comibmjaggrservicemodulebuilder) extension point) may support additional query args.  The table below indicates which extension implements support for which query args.
 
-Some query args are used only in application generated requests to load a boot layer while others are used only in loader generated requests to load additional modules.  The comments in the table below indicate which apply.  Loader generated requests employ various types of data encoding to conserve space, making it difficult or impossible for a human observer to decipher the request.  A [request decoder](../wiki/Decoding-Aggregator-request-URLs) module is provided to allow for the decoding of loader generated requests on the client for diagnostic or debugging purposes.
+Some query args are used only in application generated requests to load a boot layer while others are used only in loader generated requests to load additional modules.  The comments in the table below indicate which apply.  Loader generated requests employ various types of data encoding to conserve space, making it difficult or impossible for a human observer to decipher the request.  A [request decoder](Decoding-Aggregator-request-URLs) module is provided to allow for the decoding of loader generated requests on the client for diagnostic or debugging purposes.
 
 Some query args have short-name aliases that are used by the transport when it generates a request in order to conserve URL space.  If a query arg has a short-name alias, it is listed below the long name version in the first column.
 	<table border="1" cellpadding="1" cellspacing="1" style="width: 99%;">
@@ -29,7 +29,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>count</strong></td>
 				<td>
-					Specifies the number of modules requested by the [`modules`](#user-content-modules) and <a href="#user-content-modules"><code>moduleIds</code></a> query args.  Used only for loader generated requets.</td>
+					Specifies the number of modules requested by the [`modules`](#user-content-modules) and [`moduleIds`](#user-content-modules) query args.  Used only for loader generated requets.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -54,14 +54,14 @@ Some query args have short-name aliases that are used by the transport when it g
 					<strong>preloads</strong></td>
 				<td>
 				<a name="preloads"></a>
-					Like <a href="#user-content-deps"><code>deps</code></a>, but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call unless they are also direct or indirect dependencies of the modules specified in <a href="#user-content-deps"><code>deps</code></a>.  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
+					Like [`deps`](#user-content-deps), but these modules, along with their expanded dependencies, will not be initialized using a synthetic require call unless they are also direct or indirect dependencies of the modules specified in [`deps`](#user-content-deps).  Instead, they will reside in the loader's cache, uninitialized, until required ether explicitly, or implicitly by being a dependency of a module that has been required.  This query arg is used only in application generated requests</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>			<tr>
 				<td>
 					<strong>has</strong></td>
 				<td><a name="has"></a>
-					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.  Loader generated requests us the <a href="#user-content-hasenc"><code>hasEnc</code></a> query arg for this purpose.</td>
+					Specifies the comma delimited list of feature names.  If the feature is true on the client, then the feature name is specified unadorned.&nbsp; If the feature is false on the client, then the feature name is preceded by a "!" character.  Used only for application generated requests.  Loader generated requests us the [`hasEnc`](#user-content-hasenc) query arg for this purpose.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -81,7 +81,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>hb</strong></p>
 				</td>
 				<td><a name="hasbranching"></a>
-					This query arg corresponds to the <a href="The-loader-extension-config#user-content-hasbranching"><code>hasBranching</code></a> loader extension config property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+					This query arg corresponds to the [`hasBranching`](#user-content-hasbranching) loader extension config property.  Values may be one of `true`, `false`, `1` or `0`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -93,7 +93,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>opt</strong></p>
 				</td>
 				<td><a name="optimize"></a>
-					This query arg corresponds to the <a href="The-loader-extension-config#user-content-optimize"><code>optimize</code></a> loader extension config property.  Values may be one of <code>simple</code>, <code>whitespace</code>, or <code>none</code>.</td>
+					This query arg corresponds to the [`optimize`](The-loader-extension-config#user-content-optimize) loader extension config property.  Values may be one of `simple`, `whitespace`, or `none`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -106,7 +106,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				</td>
 				<td>
 				<a name="expandRequire"></a>
-					This query arg corresponds to the <a href="The-loader-extension-config#user-content-expandrequire"><code>expandRequire</code></a> loader extension config property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code>, <code>0</code>, or <code>log</code>.</td>
+					This query arg corresponds to the [`expandRequire`](The-loader-extension-config#user-content-expandrequire) loader extension config property.  Values may be one of `true`, `false`, `1`, `0`, or `log`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -118,7 +118,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>fn</strong></p>
 				</td>
 				<td><a name="showfilenames"></a>
-					This query arg corresponds to the <a href="The-loader-extension-config#user-content-showfilenames"><code>showFilenames</code></a> loader extension config property.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>.</td>
+					This query arg corresponds to the [`showFilenames`](The-loader-extension-config#user-content-showfilenames) loader extension config property.  Values may be one of `true`, `false`, `1` or `0`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -130,7 +130,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>nc</strong></p>
 				</td>
 				<td><a name="nocache"></a>
-					This query arg corresponds to the <a href="The-loader-extension-config#user-content-nocache"><code>noCache</code></a> loader extension config property.  Values may be one of <code>true</code>, <code>false</code>,<code>1</code> or <code>0</code>.</td>
+					This query arg corresponds to the [`noCache`](The-loader-extension-config#user-content-nocache) loader extension config property.  Values may be one of `true`, `false`,`1` or `0`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
@@ -155,7 +155,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>inlineImports</strong></td>
 				<td>
-					A debugging aid to disable inlining of CSS imports for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>.  Values may be one of <code>true</code>, <code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code>has the same effect as not specifying anything.</td>
+					A debugging aid to disable inlining of CSS imports for the request.  See [CSS Optimizations](CSS-Optimizations).  Values may be one of `true`, `false`, `1` or `0`, although specifying `true` or `1` has the same effect as not specifying anything.</td>
 				<td>
 					<p>
 						default.modulebuilders</p>
@@ -167,7 +167,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>inlineImages</strong></td>
 				<td>
-					A debugging aid to disable inlining of images in CSS files for the request.  See <a href="CSS-Optimizations">CSS Optimizations</a>  Values may be one of <code>true</code>,<code>false</code>, <code>1</code> or <code>0</code>, although specifying <code>true</code> or <code>1</code> has the same effect as not specifying anything.</td>
+					A debugging aid to disable inlining of images in CSS files for the request.  See [CSS Optimizations](CSS-Optimizations).  Values may be one of `true`, `false`, `1` or `0`, although specifying `true` or `1` has the same effect as not specifying anything.</td>
 				<td>
 					<p>
 						default.modulebuilders</p>
