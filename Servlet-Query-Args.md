@@ -1,4 +1,4 @@
-This section describes the URL query args that are honored by the Aggregator servlet, version 1.2 and greater. For pre-1.2 versions, see <a href="../wiki/Servlet-Query-Args-(Pre-1.2)">Servlet Query Args (Pre-1.2)</a>. 
+This section describes the URL query args that are honored by the Aggregator servlet, version 1.2 and greater. For pre-1.2 versions, see [Servlet Query Args (Pre-1.2)](Servlet-Query-Args-\(Pre-1.2\)). 
 
 In general, the core Aggregator does not know anything about URL query args.  The Aggregator relies on extensions implementing the [com.ibm.jaggr.service.httptransport](Extensibility#comibmjaggrservicehttptransport) extension point to translate URL query args into request attributes defined by the [com.ibm.jaggr.core.transport.IHttpTransport](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/com/ibm/jaggr/core/transport/IHttpTransport.html) interface.  In addition, module builders (extensions implementing the [com.ibm.jaggr.service.modulebuilder](Extensibility#comibmjaggrservicemodulebuilder) extension point) may support additional query args.  The table below indicates which extension implements support for which query args.
 
