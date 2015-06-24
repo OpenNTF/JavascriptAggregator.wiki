@@ -10,10 +10,10 @@ Aggregator caches are maintained on the server's file system in the directory re
 
 ## Managing the Aggregator cache
 
-Caching is great for improving performance, but it can get in the way when developing applications.  It also needs to be factored in when upgrading an application, to prevent stale cached responses from being returned for new requests.  The Aggregator provides various [options](Options) and [console commands](Console-commands) that enable the developer to manage the cache, and the behavior of the Aggregator as it relates to the cache.  These include:
+Caching is great for improving performance, but it can get in the way when developing applications.  It also needs to be factored in when upgrading an application, to prevent stale cached responses from being returned for new requests.  The Aggregator provides various [URL query args](Servlet-query-args), [options](Options) and [console commands](Console-commands) that enable the developer to manage the cache, and the behavior of the Aggregator as it relates to the cache.  These include:
 
 * The [`developmentMode`](Options#developmentmode) option
-* The [`debugIgnoreCache`](Options#debugIgnoreCache) option
+* The [`noCache`](Servlet-query-args#nocache) URL query arg
 * The [`clearcache`](Console-commands#clearcache) console command
 * The [`dumpcache`](Console-commands#dumpcache) console command
 
