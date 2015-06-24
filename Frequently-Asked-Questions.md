@@ -10,7 +10,7 @@ The following query args can be used to help debug your application:
 <dl>
 <dt><a href="Servlet-query-args#optimize">optimize</a></dt>
 <dd>Value can be <code>simple</code> (default), <code>whitespace</code>, or <code>none</code>.  Controls the level of optimization/minification performed on JavaScript and CSS files.</dd>
-<dt>a href="Servlet-query-args#showfilenames">showFilenames</a></dt>
+<dt><a href="Servlet-query-args#showfilenames">showFilenames</a></dt>
 <dd>If <code>true</code>, then each module in an aggregated response will be preceded by a comment identifying the name and location of the source file that provided the content.<dd>
 <dt><a href="Servlet-query-args#nocache">noCache</a></dt>
 <dd>If <code>true</code>, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in the responses.</dd>
