@@ -29,7 +29,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>count</strong></td>
 				<td>
-					Specifies the number of modules requested by the <a href="#user-content-modules"><code>modules</code></a> and <a href="#user-content-modules"><code>moduleIds</code></a> query args.  Used only for loader generated requets.</td>
+					Specifies the number of modules requested by the [`modules`](#user-content-modules) and <a href="#user-content-modules"><code>moduleIds</code></a> query args.  Used only for loader generated requets.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
