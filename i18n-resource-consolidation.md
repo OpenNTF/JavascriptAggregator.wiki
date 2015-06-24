@@ -2,4 +2,4 @@ The Aggregator will consolidate requests for i18n resources based on the availab
 
 i18n resources are assumed to reside in a directory named nls, with default resources residing in the nls directory and locale specific resources located in directories under the nls directory where the directory names are the same as the locale names.
 
-The locales to be included in the response, if available on the server, are specified using the locs query arg (e.g. &amp;locs=en,es).  For dojo, the dojo http transport extension sets the locs query arg based on the values of the dojo.locale and djConfig.extraLocales properties.
+The locales to be included in the response, if available on the server, are specified using the [`locs`](Servlet-query-args#locs) query arg (e.g. `&amp;locs=en,es`).  For dojo, the dojo http transport extension sets the locs query arg based on the values of the `dojo.locale` and `djConfig.extraLocales` properties.
