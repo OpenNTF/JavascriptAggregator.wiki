@@ -81,7 +81,7 @@ Some query args have short-name aliases that are used by the transport when it g
 						alias=<strong>hb</strong></p>
 				</td>
 				<td><a name="hasbranching"></a>
-					This query arg corresponds to the [`hasBranching`](#user-content-hasbranching) loader extension config property.  Values may be one of `true`, `false`, `1` or `0`.</td>
+					This query arg corresponds to the [`hasBranching`](The-loader-extension-config#user-content-hasbranching) loader extension config property.  Values may be one of `true`, `false`, `1` or `0`.</td>
 				<td>
 					dojo.httptransport</td>
 			</tr>
