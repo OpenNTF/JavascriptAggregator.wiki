@@ -65,7 +65,7 @@ Depending on the size and complexity of the application, and what frameworks are
 
 ## <a id="feature-list-cookie"></a>Sending the feature list in a cookie (deprecated)
 
-The Aggregator provides the ability to utilize a browser cookie for sending the feature list to the server when requesting modules, freeing up space in the URL to specify modules.  To employ this capability, simply require the module [combo/featureCookie](../blob/master/jaggr-core/WebContent/dojo/featureCookie.js) in your initial require call or in the **deps** property of your client-side AMD loader config.  When this module is loaded, the feature list will be sent to the server in a cookie named has for all Aggregator requests.  In order to ensure cache coherency, an MD5 hash of the cookie is included in the URL using the **hashash** query arg.  The "combo/featureCookie" module depends on the "dojo/cookie" and "dojox/md5" modules.
+The Aggregator provides the ability to utilize a browser cookie for sending the feature list to the server when requesting modules, freeing up space in the URL to specify modules.  To employ this capability, simply require the module [combo/featureCookie](../blob/master/jaggr-core/WebContent/dojo/featureCookie.js) in your initial require call or in the `deps` property of your client-side AMD loader config.  When this module is loaded, the feature list will be sent to the server in a cookie named has for all Aggregator requests.  In order to ensure cache coherency, an MD5 hash of the cookie is included in the URL using the [`hashash`](Servlet-query-args#hashash) query arg.  The "combo/featureCookie" module depends on the "dojo/cookie" and "dojox/md5" modules.
 
 ## <a id="feature-list-map"></a>Sending the feature list in an encoded state map
 
