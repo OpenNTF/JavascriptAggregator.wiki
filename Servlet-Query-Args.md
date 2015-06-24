@@ -166,5 +166,12 @@ Some query args have short-name aliases that are used by the transport when it g
 						(CSSModuleBuilder)</p>
 				</td>
 			</tr>
+			<tr>
+				<td>
+					<strong>locs</strong></td>
+				<td><a name="locs"></a>
+					Specifies the locales that locales to be included in the response.  See [i18n resource consolidation](i18n-resource-consolidation) for details on how this query arg is used.
+				</td>
+			</tr>
 		</tbody>
 	</table>
