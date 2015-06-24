@@ -10,13 +10,13 @@ The following query args can be used to help debug your application:
 <dl>
 <dt><a href="Servlet-query-args#optimize">optimize</a></dt>
 <dd>Value can be <code>simple</code> (default), <code>whitespace</code>, or <code>none</code>.  Controls the level of optimization/minification performed on JavaScript and CSS files.</dd>
-<dt>showFilenames</dt>
+<dt>a href="Servlet-query-args#showfilenames">showFilenames</a></dt>
 <dd>If <code>true</code>, then each module in an aggregated response will be preceded by a comment identifying the name and location of the source file that provided the content.<dd>
-<dt>noCache</dt>
+<dt><a href="Servlet-query-args#nocache">noCache</a></dt>
 <dd>If <code>true</code>, then the aggregator will ignore any cached data and build the response from scratch.  It will also include the Cache-Contrl:no-store header in the responses.</dd>
-<dt>expandRequire</dt>
+<dt><a href="Servlet-query-args#expandRequire">expandRequire</a></dt>
 <dd>If <code>log</code> (default = <code>true</code>), then diagnostic information related to require list expansion will be written to the browser's JavaScript console</dd>
-<dt>hasBranching</dt>
+<dt><a href="Servlet-query-args#hasbranching">hasBranching</a></dt>
 <dd>If <code>false</code>(default = <code>true</code>), then <a href="../wiki/Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! plugin branching</a> will not be performed.</dd>
 </dl>
 The debugging query args are disabled by default, but can be enabled by specifying one of the following commands in the OSGi console:
