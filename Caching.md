@@ -12,10 +12,10 @@ Aggregator caches are maintained on the server's file system in the directory re
 
 Caching is great for improving performance, but it can get in the way when developing applications.  It also needs to be factored in when upgrading an application, to prevent stale cached responses from being returned for new requests.  The Aggregator provides various [options](Options) and [console commands](Console-commands) that enable the developer to manage the cache, and the behavior of the Aggregator as it relates to the cache.  These include:
 
-* The **developmentMode** option
-* The **debugIgnoreCache** option
-* The **clearcache** console command
-* The **dumpcache** console command
+* The [`developmentMode`](Options#developmentmode) option
+* The [`debugIgnoreCache`](Options#debugIgnoreCache) option
+* The [`clearcache`](Console-commands#clearcache) console command
+* The [`dumpcache`](Console-commands#dumpcache) console command
 
 Another way of clearing the cache is to clean out the cache directory for the servlet.  This technique should be used only when the server is down, and is an effective way to make sure the cache is cleared when upgrading an application.  Clearing the cache is a necessary step of the application upgrade process because, for performance reasons, the Aggregator does not automatically detect changes in module sources unless it is running in development mode.
 
