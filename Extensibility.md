@@ -30,23 +30,25 @@ Module builder extensions are required to provide an implementation of [com.ibm.
 ### <u>com.ibm.jaggr.service.resourcefactory</u>
 
 This extension point allows third-parties to provide support for additional resource respository types as identified by the protocol, or scheme, portion of resource URIs.  The Aggregator provides support for resources residing on the server's file system and in OSGi bundles.  Extensions could provide additional support for resources residing in zip files or in databases.  The following markup declaring the default resourcefactory extensions is from the Aggregator's plugin.xml:
-<pre>
-   &lt;extension
-   		id="default.resourcefactories" 
-   		point="com.ibm.jaggr.service.resourcefactory"&gt;
-   		&lt;factory scheme="file"
-   			class="com.ibm.jaggr.service.impl.resource.FileResourceFactory"/&gt;
-   		&lt;factory scheme="bundleentry" 
-   			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/>&gt;
-   		&lt;factory scheme="bundleresource"
-   			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/>&gt;
-   		&lt;factory scheme="namedbundleresource"
-   			class="com.ibm.jaggr.service.impl.resource.BundleResourceFactory"/&gt;
-   &lt;/extension&gt;
-</pre>
-Applications specify the id(s) of resourcefactory extension(s) used by the application using one or more **resourcefactories** [servlet init-params](../wiki/Servlet-init-params).  If no **resourcefactories** servlet init-param is specified, then the **default.resourcefactories** extension defined in the aggregator's plugin.xml is used.
 
-Resource factory extension are required to provide an implementation of [com.ibm.jaggr.service.resource.IResourceFactory](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/resource/IResourceFactory.html).
+```
+<extension
+    id="default.resourcefactories" 
+    point="com.ibm.jaggr.service.resourcefactory">
+    <factory scheme="file"
+        class="com.ibm.jaggr.core.impl.resource.FileResourceFactory"/>
+    <factory scheme="bundleentry" 
+        class="com.ibm.jaggr.core.impl.resource.BundleResourceFactory"/>
+    <factory scheme="bundleresource"
+        class="com.ibm.jaggr.core.impl.resource.BundleResourceFactory"/>
+    <factory scheme="namedbundleresource"
+        class="com.ibm.jaggr.core.impl.resource.BundleResourceFactory"/>
+</extension>
+```
+
+Applications specify the id(s) of resourcefactory extension(s) used by the application using one or more [`resourcefactories`](Servlet-init-params#resourcefactories) servlet init-params.  If no [`resourcefactories`](Servlet-init-params#resourcefactories) servlet init-param is specified, then the `default.resourcefactories` extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
+
+Resource factory extension are required to provide an implementation of [com.ibm.jaggr.core.resource.IResourceFactory](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/resource/IResourceFactory.html).
 
 ### <u>com.ibm.jaggr.service.serviceprovider</u>
 
