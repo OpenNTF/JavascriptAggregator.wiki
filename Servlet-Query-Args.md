@@ -136,6 +136,15 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>
 			<tr>
 				<td>
+					<strong>locs</strong></td>
+				<td><a name="locs"></a>
+					Specifies the locales that locales to be included in the response.  See [i18n resource consolidation](i18n-resource-consolidation) for details on how this query arg is used.
+				</td>
+				<td>
+					dojo.httptransport</td>
+			</tr>
+			<tr>
+				<td>
 					<strong>configVarName</strong></td>
 				<td><a name="configvarname"></a>
 					Specifies the name of the config var used for the loader config.  The default is `require`.  This parameter may be used to specify an alternate config var name if something other than `require` is used.  This information is needed only for the initial request that loads the loader config and the loader.  It is used to help the Aggregator locate the loader config `deps` property so that it can expand the module list specified in the `deps` property to include nested dependencies.  See <a href="Require-list-expansion">Require list expansion</a> for more details.</td>
@@ -164,13 +173,6 @@ Some query args have short-name aliases that are used by the transport when it g
 						default.modulebuilders</p>
 					<p>
 						(CSSModuleBuilder)</p>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<strong>locs</strong></td>
-				<td><a name="locs"></a>
-					Specifies the locales that locales to be included in the response.  See [i18n resource consolidation](i18n-resource-consolidation) for details on how this query arg is used.
 				</td>
 			</tr>
 		</tbody>
