@@ -4,11 +4,11 @@
 
 * Add module builder for [LESS](http://lesscss.org/features/#features-overview-feature) stylesheets.
 
-* The **exportNames** loader extension config param and URL query arg have been removed.  Module names are now always exported.
+* The `exportNames` loader extension config param and URL query arg have been removed.  Module names are now always exported.
 
-* Use of optimize=none compiler option no longer disables some JAGGR features such as require list expansion and module name exporting.
+* Use of [`optimize=none`](The-loader-extension-config#optimize) loader extension config property no longer disables some JAGGR features such as require list expansion and module name exporting.
 
-* Remove overloading of **modules** query arg.  The **modules** query arg is now used only for loader generated URLs.  Application generated URLs now use the **scripts**, **deps** and **preloads**. See [Servlet Query Args](../wiki/Servlet-query-args) for details.
+* Remove overloading of [`modules`](Servlet-query-args#modules) query arg.  The [`modules`](Servlet-query-args#modules) query arg is now used only for loader generated URLs.  Application generated URLs now use the [`scripts`](Servlet-query-args#scripts), [`deps`](Servlet-query-args#deps) and [`preloads`](Servlet-query-args#preloads) query args.
 
 * Reduce the occurrence of request splitting by using advanced encoding techniques to specify module names and features states in request URLs.  
 
