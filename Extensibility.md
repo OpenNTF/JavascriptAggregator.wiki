@@ -23,7 +23,7 @@ The module type is determined by the file type of the module resource (e.g. css,
 
 Applications specify the id(s) of module builder extension(s) used by the application using one or more [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-params.  If no [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-param is specified, then the `default.modulebuilders` extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
 
-Module builder extensions are required to provide an implementation of [com.ibm.jaggr.service.modulebuilder.IModuleBuilder](http://openntf.github.io/JavascriptAggregator/jaggr-service/apidocs/index.html?com/ibm/jaggr/service/modulebuilder/IModuleBuilder.html)
+Module builder extensions are required to provide an implementation of [com.ibm.jaggr.service.modulebuilder.IModuleBuilder](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/modulebuilder/IModuleBuilder.html)
 
 ### <u>com.ibm.jaggr.service.resourcefactory</u>
 
