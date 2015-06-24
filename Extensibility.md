@@ -3,22 +3,24 @@
 ## Aggregator Extension-points
 ### <u>com.ibm.jaggr.service.modulebuilder</u>
 This extension point allows third-parties to provide support for additional module builders.  The Aggregator provides module builders for JavaScript files, i18n JavaScript resource files, CSS files, LESS files, and text resources.   The following markup declaring the default modulebuilder extensions is from the Aggregator's plugin.xml:   
-<pre>
-    &lt;extension
+
+```
+    <extension
            id="default.modulebuilders"
-           point="com.ibm.jaggr.service.modulebuilder"&gt;
-           &lt;builder extension="js"
-               class="com.ibm.jaggr.service.impl.modulebuilder.javascript.I18nModuleBuilder"/&gt;
-           &lt;builder extension="js"
-               class="com.ibm.jaggr.service.impl.modulebuilder.javascript.JavaScriptModuleBuilder"/&gt;
-           &lt;builder extension="less"
-               class="com.ibm.jaggr.core.impl.modulebuilder.less.LessModuleBuilder"/&gt;
-           &lt;builder extension="css"
-               class="com.ibm.jaggr.service.impl.modulebuilder.less.LessModuleBuilder"/&gt;
-           &lt;builder extension="*"
-               class="com.ibm.jaggr.service.impl.modulebuilder.text.TextModuleBuilder"/&gt;
-   &lt;/extension&gt;
-</pre>
+           point="com.ibm.jaggr.service.modulebuilder">
+           <builder extension="js"
+               class="com.ibm.jaggr.core.impl.modulebuilder.javascript.I18nModuleBuilder"/>
+           <builder extension="js"
+               class="com.ibm.jaggr.core.impl.modulebuilder.javascript.JavaScriptModuleBuilder"/>
+           <builder extension="less"
+               class="com.ibm.jaggr.core.impl.modulebuilder.less.LessModuleBuilder"/>
+           <builder extension="css"
+               class="com.ibm.jaggr.core.impl.modulebuilder.less.LessModuleBuilder"/>
+           <builder extension="*"
+               class="com.ibm.jaggr.core.impl.modulebuilder.text.TextModuleBuilder"/>
+   </extension>
+```
+
 The module type is determined by the file type of the module resource (e.g. css, js, html, etc.).  The default module type of '*' is recognized as matching any module type that does not match another registered extension.  If the same file type is specified more than once, then the module builders associated with the file type are invoked in the order that they are specified, and the first builder to indicate that it handles the module is used to build the module.
 
 Applications specify the id(s) of module builder extension(s) used by the application using one or more [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-params.  If no [`modulebuilders`](Servlet-init-params#modulebuilders) servlet init-param is specified, then the `default.modulebuilders` extension defined in the aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml) is used.
