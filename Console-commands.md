@@ -50,7 +50,7 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 				<tr>
 					<td>
 						<strong><code>aggregator dumpcache &lt;<em>servlet</em>&gt; &lt;<em>regexp</em>&gt;</code></strong></td>
-					<td>
+					<td><a name="dumpcache"></a>
 						Dumps details about the Aggregator cache for the specified servlet.&nbsp; If a regular expression is specified, then only cache entries matching the regular expression will be displayed.</td>
 				</tr>
 				<tr>
