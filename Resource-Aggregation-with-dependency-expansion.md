@@ -10,7 +10,7 @@ Application generated requests may include non-AMD resources (using the [`script
 Application generated requests may also specify the [`includeUndefinedFeatureDeps`](Servlet-Query-Args#includeundefinedfeaturedeps) and the [`includeRequireDesp`](Servlet-Query-Args#includerequiredeps) query args to generate a 'whole-app' layer in order to populate the browser application cache for offline support, or to populate the Aggregator cache for the purpose of generating a cache-primer bundle.
 
 
-Loader generated requests are initiated by application calls to the AMD loader's `require` function.  The modules specified in the require call's dependency array will be requested from the Aggregator and included in the response.  The expanded dependencies of the modules specified in the require call's dependency array (excluding modules previously delivered to the client) can also be included in the response if dependency expansion is being performed.
+Loader generated requests are initiated by application calls to the AMD loader's `require` function.  The modules specified in the require call's dependency array which have not previously been delivered to the client will be requested from the Aggregator and included in the response.  The expanded dependencies of the modules specified in the require call's dependency array (excluding modules previously delivered to the client) can also be included in the response if dependency expansion is being performed.
 
 The Aggregator supports two approaches for performing dependency expansion of loader generated requests; [Server-side layer expansion](Server-side-layer-expansion) and [Require list expansion](Require-list-expansion).  Each of these approaches has their own advantages and disadvantages.  
 
