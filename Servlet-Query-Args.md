@@ -62,9 +62,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>includeUndefinedFeatureDeps</strong></td>
 				<td><a name="includeundefinedfeaturedeps"></a>
-					<p>If true, then module ids using the `has!` loader plugin with undefined features will be included in the response.  This applies to both the true and false evaluations of the plugin, so, for example, the module id `dojo/has!feature?moduleA:moduleB` will result in both moduleA and moduleB being included in the response if `feature` is not defined in the request.  The modules will be added to the loader's module cache and will not be defined until they are required by the application.  This option is used by application generated requests to load the bootstrap layer via the [`deps`](#user-content-deps) and [`preloads`](#user-content-preloads) query args.  It is not used with loader generated requests.
-<p>This query arg can be used in combination with [`includeRequireDeps`](#user-content-includerequiredeps) to generate a 'whole-app' layer to populate the browser application cache for offline support, or to populate the Aggregator cache for the purpose of creating a cache-primer bundle.
-<p>This query arg was introduced in version 1.2.1</td>
+					</td>
 				<td>dojo.httptransport</td>
 			</tr>					
 			<tr>
