@@ -68,7 +68,7 @@ This extension point allows third-parties to register OSGi service providers.  T
 
 Applications specify the id(s) of the serviceprovider extension(s) used by the application using the [`serviceproviders`](Servlet-init-params#serviceproviders) servlet init-param.
 
-For the [`serviceproviders`](Servlet-init-params#serviceproviders) element, any name/value pairs specified using the `init-param` attribute are copied to the service registration properties for the service (except for the `name` service registration property, which is always the name of the aggregator instance that is registering the service).
+For the [`serviceproviders`](Servlet-init-params#serviceproviders) element, any name/value pairs specified using the `init-param` attribute are copied to the service registration properties for the service in addtion to the `name` service registration property, which specifies the name of the aggregator instance that is registering the service).
 
 ### <u>com.ibm.jaggr.service.httptransport</u>
 
