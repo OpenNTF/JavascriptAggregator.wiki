@@ -107,7 +107,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 		<tr>
 			<td>
 				<strong>featureFilter</strong></td>
-			<td>
+			<td><a name="featurefilter"></a>
 				Optionally specifies a JavaScript function that accepts feature name and returns true if the feature name and value should be sent to the server or false if it should be filtered out.</td>
 		</tr>
 		<tr>
