@@ -1,4 +1,4 @@
-The [JSX](https://jsx.github.io/) resource converter is an example of an Aggregator extension which implements the [`com.ibm.jaggr.service.resourceconverter`](Extensibility#com.ibm.jaggr.service.resourceconverter) extension point.  It converts JSX files to JavaScript files.  To use this resource converter in your application, you would add the following markup to the plugin.xml of the bundle that instantiates the Aggregator:
+The [JSX](https://jsx.github.io/) resource converter is an example of an Aggregator extension which implements the [`com.ibm.jaggr.service.resourceconverter`](Extensibility#comibmjaggrserviceresourceconverter) extension point.  It converts JSX files to JavaScript files.  To use this resource converter in your application, you would add the following markup to the plugin.xml of the bundle that instantiates the Aggregator:
 
 ```
 <extension
