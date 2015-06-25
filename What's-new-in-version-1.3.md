@@ -11,4 +11,8 @@ This list includes significant changes since 1.2.
 
 * Added the [`postcss`](CSS-optimizations#postcss) config property to support server-side processing of CSS modules using [PostCSS](https://github.com/postcss) plugins.
 
-* Added the [`serverExpandLayers`](The-loader-extension-config#serverExpandLayers) config property to support [server-side layer expansion](Server-side-layer-expansion) as an alternative approach to dependency expansion over [require list expansion](Require-list-expansion).  See [Require-list expansion vs. Server-side layer expansion](Resource-Aggregation-with-dependency-expansion#require-list-expansion-vs-server-side-layer-expansion) for a discussion about the pros and cons of each approach.
+* Added support for [server-side layer expansion](Server-side-layer-expansion) as an alternative approach to dependency expansion over [require list expansion](Require-list-expansion).  See [Require-list expansion vs. Server-side layer expansion](Resource-Aggregation-with-dependency-expansion#require-list-expansion-vs-server-side-layer-expansion) for a discussion about the pros and cons of each approach.
+
+* Added support for a [cache-primer bundle](Caching#the-cache-primer-bundle) to improve initial response times following application deployments or upgrades.
+
+* Added the [`includeUndefinedFeatureDeps`](Servlet-query-args#includeundefinedfeaturedeps) and [`includeRequireDeps`](Servlet-query-args#includerequiredeps) URL query args to enable the generation of 'whole-app' layers for populating the browser application cache for offline support or populating the Aggregator cache for the purpose of generating a [cache-primer bundle](Caching#the-cache-primer-bundle).
