@@ -10,3 +10,5 @@ This list includes significant changes since 1.2.
  * [`com.ibm.jaggr.core.cache.IGenericCache`](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/cache/IGenericCache.html)
 
 * Added the [`postcss`](CSS-optimizations#postcss) config property to support server-side processing of CSS modules using [PostCSS](https://github.com/postcss) plugins.
+
+* Added the [`serverExpandLayers`](The-Server-side-AMD-config-file#serverexpandlayers) config property to support [server-side layer expansion](Server-side-layer-expansion) as an alternative form of dependency expansion to [require list expansion](Require-list-expansion).
