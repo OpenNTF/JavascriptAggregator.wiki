@@ -1,7 +1,7 @@
 The Aggregator provides a CSS module builder for building/minifying CSS files.  The CSS module builder performs the following optimizations on CSS resources (resources who's module names end with .css):
 
 * White-space and comment removal
-* Optional execution of  configured [postCss](https://github.com/postcss) plugins (provided that the plugin runs in Rhino).
+* Optional execution of  configured [PostCss](https://github.com/postcss) plugins (provided that the plugin runs in [Rhino](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino)).
 * Optional inlining of image references using the [Data URI Scheme](https://w3-connections.ibm.com/wikis/home/wiki/Asynchronous%20Module%20Definition%20%28AMD%29%20Aggregation%20Servlet/page/%20Data%20URI%20Scheme)
 * Optional inlining of CSS files imported using the @import statement
 
