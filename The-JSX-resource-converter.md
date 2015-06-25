@@ -8,7 +8,7 @@ The [JSX](https://jsx.github.io/) resource converter is an example of an Aggrega
 </extension>
 ```
 
-And add the [`resourceconverters`](Servlet-init-params) init-param to the `<servlet>` tag for the Aggregator:
+And add the [`resourceconverters`](Servlet-init-params#resourceconverters) init-param to the `<servlet>` tag for the Aggregator:
 
 ```
 <init-param name="resourceconverters" value="converter.jsxResourceConverter"/>
