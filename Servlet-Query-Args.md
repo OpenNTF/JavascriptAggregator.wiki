@@ -37,7 +37,7 @@ Some query args have short-name aliases that are used by the transport when it g
 				<td>
 					<strong>deps</strong></td>
 				<td><a name="deps"></a>
-					Specifies a comma separated list of AMD modules to include in the response.  Used by application generated requests to specify the modules to include in the boot layer for the application.  The specified modules, along with the expanded dependencies of the specified modules will be added to the boot layer, and a synthetic require call will be invoked to initialize the modules specified here.</td>
+					Specifies a comma separated list of AMD modules to include in the response.  Used by application generated requests to specify the modules to include in the boot layer for the application.  The specified modules, along with the expanded dependencies of the specified modules will be added to the boot layer, and a synthetic require call will be invoked to initialize the modules specified here.  If the loader config specifies a `callback` function, then the specified callback will be invoked after the modules have been defined.</td>
 			</tr>
 			<tr>
 				<td>
