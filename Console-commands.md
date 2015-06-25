@@ -75,12 +75,14 @@ When the Aggregator bundle is activated, it registers a CommandProvider that res
 					<td>
 						<strong><code>aggregator processrequesturl &lt;servlet&gt; &lt;query-args&gt;</code></strong></td>
 					<td><a name="processrequesturl"></a>
-						Processes the request with the specified query args as if the request had been issued via HTTP to the servlet.  The query args are specified without the leading '?'.  The reply from this command is the HTTP status of the response.  This command is provided in order to facilitate the generation of a [cache-primer bundle](Caching#the-cache-primer-bundle) by build automation, avoiding the need to stand up an HTTP client in order to process the requests.</td>
+						<p>Processes the request with the specified query args as if the request had been issued via HTTP to the servlet.  The query args are specified without the leading '?'.  The reply from this command is the HTTP status of the response.  This command is provided in order to facilitate the generation of a [cache-primer bundle](Caching#the-cache-primer-bundle) by build automation, avoiding the need to stand up an HTTP client in order to process the requests.
+</p><p>This command was introduced in version 1.3</p></td>
 				</tr>
 				<tr>
 					<td>
 						<strong><code>aggregator createcachebundle &lt;servlet&gt; &lt;bundle-symbolic-name&gt; &lt;bundle-filename&gt;</code></strong></td>
 					<td><a name="createcachebundle"></a>
-						Creates a [cache-primer bundle](Caching#the-cache-primer-bundle) with the specified symbolic name at the specified file location.  The bundle will contain the contents of the Aggregator cache at the time that the command is issued.</td>
+						<p>Creates a [cache-primer bundle](Caching#the-cache-primer-bundle) with the specified symbolic name at the specified file location.  The bundle will contain the contents of the Aggregator cache at the time that the command is issued.
+</p><p>This command was introduced in version 1.3</p></td>
 				</tr>		</table>
 _Note: some implementations of the OSGi servlet bridge delay activation of servlet bundles until after the first HTTP request directed to the servlet is received.  If the aggregator does not seem to be responding to console commands, try sending a request to an aggregator servlet to activate the bundle.  Alternatively, you can use the start console command to activate the aggregator._
