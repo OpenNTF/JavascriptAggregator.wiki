@@ -50,6 +50,30 @@ Applications specify the id(s) of resourcefactory extension(s) used by the appli
 
 Resource factory extension are required to provide an implementation of [com.ibm.jaggr.core.resource.IResourceFactory](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/resource/IResourceFactory.html).
 
+### <u>com.ibm.jaggr.service.resourceconverter</u>
+This extension point allows third-parties to provide support for resource converters.
+Resource converters are similar to module builders in that they both process resources in order to provide transformed output, but resource converters operate at a lower level.  Module builders are invoked only to provided the content of a resource for inclusion in an aggregated layer response.  Resource converters are invoked whenever the content of the resource is read, including if the resource is requested by itself via a resource specific URL, and when resources are being scanned to build the dependency map.  The intent of resource converters is to convert resources from one source type of content, which is not directly supported by the Aggregator, to another source type of content which is supported.
+
+An [example resource converter](../blob/master/jaggr-core/src/main/java/com/ibm/jaggr/core/impl/resource/JsxResourceConverter.java) is provided to convert [JSX](https://jsx.github.io/) files to JavaScript files.  To use this resource converter in your application, you would add the following markup to the plugin.xml of the bundle that instantiates the Aggregator:
+
+```
+<extension
+    id="converter.jsxResourceConverter" 
+    point="com.ibm.jaggr.service.resourceconverter">
+    <converter class="com.ibm.jaggr.core.impl.resource.JsxResourceConverter"/>
+</extension>
+```
+
+And add the [`resourceconverters`]() init-param to the `<servlet>` tag for the Aggregator:
+
+```
+<init-param name="resourceconverters" value="converter.jsxResourceConverter"/>
+```
+
+The JSX resource converter works as follows:  Any request for a JavaScript resource (.js extension) that cannot be satisfied because the JavaScript resource does not exist, but for which there is a JSX resource with the same base name in the same directory, will be satisfied by converting the content of the JSX resource to JavaScript and providing the converted content as the content of the missing JavaScript resource.  Note that the converter does not 'create' the missing JavaScript resource in the source location, but it does cache the converted content so that it can be provided more efficiently on subsequent requests for the same resource.  The JSX resource converter uses a [`browserified`](http://browserify.org/) packaging of the [`JSXTransformer`](https://facebook.github.io/react/downloads.html) running in [`Rhino`](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino) on the server to perform the JSX to JavaScript conversion.
+
+Resource converters are required to provide an implementation of [com.ibm.jaggr.core.resource.IResouceConverter](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/resource/IResourceConverter.html).
+
 ### <u>com.ibm.jaggr.service.serviceprovider</u>
 
 This extension point allows third-parties to register OSGi service providers.  The service provider is registered with the OSGi service registry under the interface name specified by the extension's `service` attribute.  The following markup declaring the `configextension.bundleVersionsHash` service provider is from the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml):
