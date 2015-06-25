@@ -64,7 +64,7 @@ inlineableImageTypes:{
 				<td>
 					<strong>postcss</strong></td>
 				<td>
-					**New in 1.2.2.** An object map containing a `plugins` property who's value consists of a two-dimensional array of module-id/initialization-function pairs.  Each array element specifies and initializes one postCss plugin that will be run against CSS modules.  The module-id is an AMD module identifier relative to the baseUrl, paths and/or packages defined in the config, or else an absolute URI to a module located on the server.  The initialization function is passed a reference to the loaded module and returns the postCss plugin instance that will be invoked to process the CSS.  In the simple case that the module is the plugin, then the initialization function will simply return the module reference.  The following example shows how you might initialize the autoprefixer plugin to support the last two browser versions of popular browsers:
+					<p>An object map containing a `plugins` property who's value consists of a two-dimensional array of module-id/initialization-function pairs.  Each array element specifies and initializes one postCss plugin that will be run against CSS modules.  The module-id is an AMD module identifier relative to the baseUrl, paths and/or packages defined in the config, or else an absolute URI to a module located on the server.  The initialization function is passed a reference to the loaded module and returns the postCss plugin instance that will be invoked to process the CSS.  In the simple case that the module is the plugin, then the initialization function will simply return the module reference.  The following example shows how you might initialize the autoprefixer plugin to support the last two browser versions of popular browsers:
 ```
 postcss: {
   plugins: [
@@ -80,6 +80,8 @@ postcss: {
 },
 ```
 Modules should be [browserified](http://browserify.org/) (i.e. be self-contained with no external dependencies) as the use of the CommonJS `require()` function to load module dependencies on the server is not currently supported.
+</p><p>This property was introduced in version 1.2.2.</p></td>
+			</tr>
 		</tbody>
 	</table>
 
