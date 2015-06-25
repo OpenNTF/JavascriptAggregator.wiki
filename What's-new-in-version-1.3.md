@@ -9,4 +9,4 @@ This list includes significant changes since 1.2.
  * [`com.ibm.jaggr.core.cache.ICache`](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/cache/ICache.html)
  * [`com.ibm.jaggr.core.cache.IGenericCache`](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/cache/IGenericCache.html)
 
-* Added [`postcss`](CSS-optimizations#postcss) config property to support post processing of CSS modules using [PostCSS](https://github.com/postcss) plugins.
+* Added the [`postcss`](CSS-optimizations#postcss) config property to support server-side processing of CSS modules using [PostCSS](https://github.com/postcss) plugins.
