@@ -3,7 +3,7 @@ The Aggregator provides a CSS module builder for building/minifying CSS files.  
 * White-space and comment removal
 * Optional execution of  configured [PostCss](https://github.com/postcss) plugins (provided that the plugin runs in [Rhino](https://developer.mozilla.org/docs/Mozilla/Projects/Rhino)).
 * Optional inlining of image references using the [Data URI Scheme](https://en.wikipedia.org/wiki/Data_URI_scheme)
-* Optional inlining of CSS files imported using the @import statement
+* Optional inlining of CSS files imported using the `@import` statement
 
 Applications can use the [CSS Loader Plug-in](The-CSS-Loader-Plugin) to load CSS files using AMD.
 
