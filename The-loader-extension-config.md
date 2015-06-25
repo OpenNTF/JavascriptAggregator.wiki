@@ -141,7 +141,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td><a name="i18nsplit"></a>
 					<p>If true, then loader generated requests will be split into requests for i18n resources and non-i18n resources.  Requesting i18n resources separately can improve the effectiveness of public caches by enabling greater cache reuse of non-language-specific responses.  If your application supports many languages, you may want to use this feature.  
 </p><p>Note that this option only affects loader generated requests when <a href="Require-list-expansion">require list expansion</a> is enabled.  It is not supported when using <a href="Server-side-layer-expansion">server-side layer expansion</a>, or for application generated bootstrap layers.   If you are using this feature and wish to have i18n resources omitted from the application generated bootstrap layer, then you can omit the name of the i18n loader plugin in the <a href="The-Server-side-AMD-Config-file#user-content-jsplugindelegators"><code>jsPluginDelegators</code></a> server-side AMD config property.  Alternatively, you can define your bootstrap layer to not depend on any i18n resources and use the <a href="Servlet-query-args#assertnonls"><code>assertNoNLS</code></a> URL query arg to help keep NLS dependencies from creeping back into the bootstrap layer during development.
-</p><p>This property was introduced in version 1.2.1</p>
+</p><p>This property was introduced in version 1.2.2</p>
 			</td>
 		</tr>
 
