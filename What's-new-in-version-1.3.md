@@ -11,4 +11,4 @@ This list includes significant changes since 1.2.
 
 * Added the [`postcss`](CSS-optimizations#postcss) config property to support server-side processing of CSS modules using [PostCSS](https://github.com/postcss) plugins.
 
-* Added the [`serverExpandLayers`](The-Server-side-AMD-config-file#serverexpandlayers) config property to support [server-side layer expansion](Server-side-layer-expansion) as an alternative form of dependency expansion to [require list expansion](Require-list-expansion).
+* Added the [`serverExpandLayers`](The-loader-extension-config#serverExpandLayers) config property to support [server-side layer expansion](Server-side-layer-expansion) as an alternative form of dependency expansion to [require list expansion](Require-list-expansion).
