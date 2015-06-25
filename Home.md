@@ -15,7 +15,7 @@ The JavaScript Aggregator is an instance of the later approach.  It utilizes a c
 * [LESS Compilation](wiki/LESS-compilation)
 * [CSS Optimizations](wiki/CSS-optimizations)
 * [i18n resource consolidation](wiki/i18n-resource-consolidation)
-* [Caching](wiki/Caching) of previously built/minified output for quicker response on subsequent requests
+* [Caching](wiki/Caching) of previously built/minified output for quicker response on subsequent requests with a [Cache-primer](wiki/Caching#the-cache-primer-bundle) feature allowing the Aggregator cache to be populated prior to deployment.
 
 ##Extensibility
 
