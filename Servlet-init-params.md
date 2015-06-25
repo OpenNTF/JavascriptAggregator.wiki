@@ -39,6 +39,12 @@ The Aggregator supports the following servlet init-params:
 				</tr>
 				<tr>
 					<td>
+						<strong>resourceconverters</strong></td>
+					<td><a name="resourceconverters"></a>
+						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.resourceconverter`](Extensibility#comibmjaggrserviceresourceconverter) extension point that is used by the application.&nbsp; More than one `resourceconverters` extension may be specified.</td>
+				</tr>
+				<tr>
+					<td>
 						<strong>serviceproviders</strong></td>
 					<td><a name="serviceproviders"></a>
 						Specifies the id of an extension implementing the [`com.ibm.jaggr.service.serviceprovider`](Extensibility#comibmjaggrserviceserviceprovider) extension point that is used by the application.&nbsp; More than one `serviceproviders` extension may be specified.&nbsp;</td>
