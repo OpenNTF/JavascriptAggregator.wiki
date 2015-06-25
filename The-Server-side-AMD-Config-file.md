@@ -189,7 +189,7 @@ Server-side aliases are provided in support of client-side aliases, which are su
 						<strong>cachePrimerBundleName</strong></td>
 					<td><a  name="cacheprimerbundlename"></a>
 					<p>Specifies the bundle symbolic name of an optional [cache-primer bundle](Caching#the-cache-primer-bundle).  If specified, then the Aggregator will attempt to load the bundle at startup and use the contents of the bundle to prime the Aggregator cache if it is empty or stale.  
-</p><p>This property was introduced in version 1.2.2</p></td>
+</p><p>This property was introduced in version 1.3</p></td>
 				</tr>
  				<tr>
 					<td colspan="2">
