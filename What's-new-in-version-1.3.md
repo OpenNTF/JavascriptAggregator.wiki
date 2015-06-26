@@ -16,3 +16,5 @@ This list includes significant changes since 1.2.
 * Added support for a [cache-primer bundle](Caching#the-cache-primer-bundle) to improve initial response times following application deployments or upgrades.
 
 * Added the [`includeUndefinedFeatureDeps`](Servlet-query-args#includeundefinedfeaturedeps) and [`includeRequireDeps`](Servlet-query-args#includerequiredeps) URL query args to enable the generation of 'whole-app' layers for populating the browser application cache for offline support or populating the Aggregator cache for the purpose of generating a [cache-primer bundle](Caching#the-cache-primer-bundle).
+
+* Added support for the `css-inject-api` feature to the [CSS loader plugin](The-CSS-loader-plugin) in order to provide more predictable ordering of CSS injection.
