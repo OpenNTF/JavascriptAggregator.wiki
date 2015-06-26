@@ -18,3 +18,5 @@ This list includes significant changes since 1.2.
 * Added the [`includeUndefinedFeatureDeps`](Servlet-query-args#includeundefinedfeaturedeps) and [`includeRequireDeps`](Servlet-query-args#includerequiredeps) URL query args to enable the generation of 'whole-app' layers for populating the browser application cache for offline support or populating the Aggregator cache for the purpose of generating a [cache-primer bundle](Caching#the-cache-primer-bundle).
 
 * Added support for the `css-inject-api` feature to the [CSS loader plugin](The-CSS-loader-plugin) in order to provide more predictable ordering of CSS injection.
+
+* Added support for the [`i18nSplit`](The-loader-extension-config#i18nsplit) loader extension config property to cause i18n resources to be requested separately from non-i18n resources so that layers containing the non-i18n resources may achieve greater cache re-use in third-party caches.
