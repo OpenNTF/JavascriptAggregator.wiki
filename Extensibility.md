@@ -56,6 +56,8 @@ Resource converters are similar to module builders in that they both process res
 
 Resource converters are required to provide an implementation of [com.ibm.jaggr.core.resource.IResouceConverter](http://openntf.github.io/JavascriptAggregator/jaggr-core/apidocs/index.html?com/ibm/jaggr/core/resource/IResourceConverter.html).
 
+This extension point was introduced in version 1.3.
+
 ### <u>com.ibm.jaggr.service.serviceprovider</u>
 
 This extension point allows third-parties to register OSGi service providers.  The service provider is registered with the OSGi service registry under the interface name specified by the extension's `service` attribute.  The following markup declaring the `configextension.bundleVersionsHash` service provider is from the Aggregator's [plugin.xml](../blob/master/jaggr-service/plugin.xml):
