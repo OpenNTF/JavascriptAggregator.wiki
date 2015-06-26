@@ -1,6 +1,6 @@
 This list includes significant changes since 1.2.
 
-* A new extension point, [com.ibm.jaggr.service.resourceconverter](Extensibility#comibmjaggrserviceresourceconvter), provides support for converting resources from one type of source content to another.  An example [JSX resource converter](The-JSX-resource-converter) is provided.
+* A new extension point, [com.ibm.jaggr.service.resourceconverter](Extensibility#comibmjaggrserviceresourceconverter), provides support for converting resources from one type of source content to another.  An example [JSX resource converter](The-JSX-resource-converter) is provided.
 
  In order to facilitate support for resource converters, some interfaces have changed.  These changes don't affect typical consumers of the Aggregator, but if you customized the Aggregator by implementing extension that use the changed interfaces, then your extensions will need to be re-compiled and may require code changes. The interfaces that have changed are:
  
