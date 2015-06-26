@@ -46,8 +46,10 @@ Binaries may be downloaded from the project page on [OpenNTF](http://www.openntf
 * Features
      * [JavaScript minification](wiki/JavaScript-minification)
      * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
-     * [Require list expansion](wiki/Require-list-expansion)
+     * [Resource Aggregation with dependency expansion](wiki/Resource-Aggregation-with-dependency-expansion)
      * [CSS Optimizations](wiki/CSS-optimizations)
+     * [LESS Compilation](wiki/LESS-compilation)
+     * [JSX to JavaScript conversion](wiki/The-JSX-Resource-Converter)
      * [i18n resource consolidation](wiki/i18n-resource-consolidation)
      * [Caching](Caching)
 * Using the Aggregator
