@@ -21,4 +21,6 @@ This list includes significant changes since 1.2.
 
 * Added support for the [`i18nSplit`](The-loader-extension-config#i18nsplit) loader extension config property to cause i18n resources to be requested separately from non-i18n resources so that layers containing the non-i18n resources may achieve greater cache re-use in third-party caches.
 
-* Added [request URL decoder](Decoding-Aggregator-request-URLs) utility
+* Added [request URL decoder](Decoding-Aggregator-request-URLs) utility.
+
+* Various bug fixes.
