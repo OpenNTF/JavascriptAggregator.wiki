@@ -108,7 +108,8 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>featureFilter</strong></td>
 			<td><a name="featurefilter"></a>
-				Optionally specifies a JavaScript function that accepts feature name and returns true if the feature name and value should be sent to the server or false if it should be filtered out.  Filtered features will be undefined on the server when processing requests.  <a href="Code-trimming-using-has.js-feature-detection">Code trimming using has.js feature detection</a> will not take place for undefined features, and undefined features in has! loader plugin expressions will result in <a href="has-plugin-branching-in-require-list-expansion">has! plugin branching</a> when using <a href="Require-list-expansion">require list expansion</a> or incomplete dependency expansion when using <a href="server-side-layer-expansion">server-side layer expansion</a>.
+				<p>Optionally specifies a JavaScript function that accepts a feature name and returns true if the feature name and value should be sent to the server or false if it should be filtered out.  Filtered features will be undefined on the server when processing requests.  <a href="Code-trimming-using-has.js-feature-detection">Code trimming using has.js feature detection</a> will not take place for undefined features, and undefined features in has! loader plugin expressions will result in <a href="Require-list-expansion#has-plugin-branching-in-require-list-expansion">has! loader plugin branching</a> when using <a href="Require-list-expansion">require list expansion</a> or incomplete dependency expansion when using <a href="server-side-layer-expansion">server-side layer expansion</a>.
+</p><p>This property can be useful for weeding out those features that don't significantly impact code size or dependency expansion, thereby reducing the possible number of request permutations and increasing cache-hit ratios.  
 		</tr>
 		<tr>
 			<td>
