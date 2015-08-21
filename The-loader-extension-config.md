@@ -156,7 +156,7 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 			<td>
 				<strong>sourcemaps</strong></td>
 			<td><a name="sourcemaps"></a>
-					<p>If true, then source maps will be generated for minified JavaScript code and will be made available to browser clients that support source maps.  The [`sourceMaps`](Options#sourcemaps) option must be enabled for this property to be recognized.  This feature is new in version 1.3.3</p>
+					<p>If true, then source maps will be generated for minified JavaScript code and will be made available to browser clients that support source maps.  The <a href="Options#sourcemaps"><code>sourceMaps</code></a> option must be enabled for this property to be recognized.  This feature is new in version 1.3.3</p>
 <p>This property maps directly to the <a href="Servlet-Query-Args#user-content-sourcemaps"><code>sourcemaps</code></a> URL query arg for the Aggregator servlet.
 			</td>
 		<\tr>
