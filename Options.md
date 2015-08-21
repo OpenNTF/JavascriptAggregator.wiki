@@ -50,6 +50,13 @@ The following options may be specified in the properties file, or set while the 
 			</tr>
 			<tr>
 				<td>
+					<strong>sourceMaps</strong></td>
+				<td><a name="sourcemaps"></a>
+					If true, then source map support will be enabled.  The default value is false.
+				</td>
+			</tr>
+			<tr>
+				<td>
 					<strong>disableHasFiltering</strong></td>
 				<td>
 					If true, then the aggregator will not perform has.js feature trimming of javascript code.  The default value is false.</td>
