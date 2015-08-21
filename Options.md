@@ -1,4 +1,4 @@
-The Aggregator supports the setting of server-wide options through the use of a properties file named `aggregator.properties` in the home directory of the user that launched the server (the default), or in a properties file named using the [`options`](Servlet-init-params#options) servlet init-param.
+The Aggregator supports the setting of deployment specific options through the use of a properties file named `aggregator.properties` in the home directory of the user that launched the server (the default), or in a properties file named using the [`options`](Servlet-init-params#options) servlet init-param.
 Default options for the application may be specified in `aggregator.properties` located in the root folder of the bundle defining the servlet.
 
 The following options may be specified in the properties file, or set while the server is running using the [`setoption`](Console-commands#setoption) console command.
