@@ -53,7 +53,7 @@ The following options may be specified in the properties file, or set while the 
 				<td>
 					<strong>sourceMaps</strong></td>
 				<td><a name="sourcemaps"></a>
-					If true, then source map support will be enabled.  The default value is false.
+					If true, then source map support will be enabled.  The default value is false.  The [`sourcemap`](Servlet-query-args#nocache) servlet query arg is recognized only if this option is true.
 				</td>
 			</tr>
 			<tr>
