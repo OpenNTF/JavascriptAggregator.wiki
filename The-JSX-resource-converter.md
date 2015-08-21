@@ -15,7 +15,7 @@ And add the [`resourceconverters`](Servlet-init-params#resourceconverters) and `
 <init-param name="JSXTransformer" value="resources/transformer.js"/>
 ```
 
-The `JSXTransformer` init-param specifies a URI to the JSX Transformer JavaScript code on the server  If this resource is located in the same bundle that is defining the servlet, then the URI can be a relative URI as in the example.  If it is in a different bundle, then you can use an absolute URI with the `file` or [`namedbundleresource`](The-Server-side-AMD-Config-file#the-namedbundleresource-protocol) protocol
+The `JSXTransformer` init-param specifies a URI to the JSX Transformer JavaScript code on the server.  If this resource is located in the same bundle that is defining the servlet, then this can be a relative URI as in the example.  If it is in a different bundle, then you can use an absolute URI with the `file` or [`namedbundleresource`](The-Server-side-AMD-Config-file#the-namedbundleresource-protocol) protocol.
 
 The JSX resource converter works as follows:  Any request for a JavaScript resource (.js extension) that cannot be satisfied because the JavaScript resource does not exist, but for which there is a JSX resource (.jsx extension) with the same base name in the same directory, will be satisfied by converting the content of the JSX resource to JavaScript and providing the converted content as the content of the missing JavaScript resource.  Note that the converter does not 'create' the missing JavaScript resource in the source location, but it does cache the converted content so that it can be provided more efficiently on subsequent requests for the same resource.  
 
