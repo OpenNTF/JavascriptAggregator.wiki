@@ -8,7 +8,7 @@ There are two general approaches to resolving this problem:
 
 The JavaScript Aggregator is an instance of the later approach.  It utilizes a client-side component that hooks into extensions provided by an AMD loader in order to collect and combine requests for multiple modules into a single HTTP request/response.  In addition to module aggregation, the Aggregator also provides:
 
-* [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler
+* [JavaScript minification](wiki/JavaScript-minification) using the Google Closure compiler with support for source maps
 * [Code trimming using has.js feature detection](wiki/Code-trimming-using-has.js-feature-detection)
 * [Resource Aggregation with dependency expansion](wiki/Resource-Aggregation-with-dependency-expansion) to reduce the cascade of requests resulting from dependency discovery as modules are loaded on the client
 * [A CSS loader plugin](The-CSS-Loader-Plugin) that allows LESS/CSS modules to be loaded using AMD
