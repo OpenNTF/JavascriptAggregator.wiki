@@ -163,7 +163,8 @@ Some query args have short-name aliases that are used by the transport when it g
 				</td>
 				<td>
 				<a name="sourcemaps"></a>
-					This query arg corresponds to the [`sourcemaps`](The-loader-extension-config#user-content-sourcemaps) loader extension config property.  Values may be one of `true`, `false`, `1`, `0`, or `log`.</td>
+					<p>This query arg corresponds to the [`sourcemaps`](The-loader-extension-config#user-content-sourcemaps) loader extension config property.  Values may be one of `true`, `false`, `1`, `0`, or `log`.</p>
+<p>The [`sourceMaps`](Options#sourcemaps) option must be enabled for this query arg to be recognized.</p></td>
 			</tr>
 			<tr>
 				<td>
