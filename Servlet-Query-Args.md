@@ -156,6 +156,17 @@ Some query args have short-name aliases that are used by the transport when it g
 			</tr>
 			<tr>
 				<td>
+					<p>
+						<strong>sourcemaps</strong></p>
+					<p>
+						alias=<strong>sm</strong></p>
+				</td>
+				<td>
+				<a name="sourcemaps"></a>
+					This query arg corresponds to the [`sourcemaps`](The-loader-extension-config#user-content-sourcemaps) loader extension config property.  Values may be one of `true`, `false`, `1`, `0`, or `log`.</td>
+			</tr>
+			<tr>
+				<td>
 					<strong>assertNoNLS</strong></td>
 				<td><a name="assertnonls"></a>
 					<p>This query arg can be specified with application generated requests for the bootstrap layer in order to ensure that NLS dependencies do not creep into the bootstrap layer during development.  If the value is `true` or `1`, then the Aggregator will return a `400 - Bad Request` response status if any of the modules specified using the [`deps`](#user-content-deps) or [`preloads`](#user-content-preloads) query args, or any of those modules' expanded dependencies, include any NLS resources.  You may want to keep NLS resources out of the bootstrap layer if you're using the [`i18nSplit`](The-loader-extension-config#i18nsplit) loader extension config property to segregate NLS and non-NLS resources in order to improve the cacheability of Aggregator responses in remote caches.
