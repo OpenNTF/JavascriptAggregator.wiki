@@ -8,4 +8,4 @@ The Aggregator uses the Closure Compiler's simple optimization level for JavaScr
 
 See the sample application's [`test.html`](../blob/master/jaggr-sample/WebContent/test.html) and [`loaderConfig.js`](../blob/master/jaggr-sample/WebContent/js/loaderConfig.js) for example code showing how to set loader extension config properties from URL query args specified on the application page's URL.
 
-Starting with version 1.3.3, the use of source maps for JavaScript code is supported though the [sourcemaps](The-loader-extension-config#sourcemaps) loader extension config parameter.
+Starting with version 1.3.3, the use of source maps for JavaScript code is supported though the [`sourcemaps`](The-loader-extension-config#sourcemaps) loader extension config parameter.
