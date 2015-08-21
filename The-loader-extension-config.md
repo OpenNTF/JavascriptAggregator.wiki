@@ -152,5 +152,13 @@ This option is only available on versions of the Aggregator prior to 1.2.  In 1.
 					<p>A function that takes a single, module id, parameter and returns true if the specified module id can be loaded by the Aggregator.  The default implementation returns false for absolute and server relative URLs and true for all other inputs.  If you wish to bypass the Aggregator for certain modules, provide an implementation of this function that returns false for those modules ids and the loader will load those modules individually as if the Aggregator was not in use.</p>
 			</td>
 		</tr>
-	</tbody>
+		<tr>
+			<td>
+				<strong>sourcemaps</strong></td>
+			<td><a name="sourcemaps"></a>
+					<p>If true, then source maps will be generated for minified JavaScript code and will be made available tog browser clients that support source maps.</p>
+<p>This property maps directly to the <a href="Servlet-Query-Args#user-content-sourcemaps"><code>sourcemaps</code></a> URL query arg for the Aggregator servlet.
+			</td>
+		<\tr>
+ 	</tbody>
 </table>
