@@ -4,15 +4,17 @@ The JSX resource converter is an example of an Aggregator extension which implem
 <extension
     id="converter.jsxResourceConverter" 
     point="com.ibm.jaggr.service.resourceconverter">
-    <converter class="com.ibm.jaggr.core.impl.resource.JsxResourceConverter"/>
+    <converter class="com.ibm.jaggr.core.impl.resource.JsxResourceConverter">
+        <init-param name="JSXTransformer" value="resources/transformer.js"/>
+    </converter>
 </extension>
 ```
 
-And add the [`resourceconverters`](Servlet-init-params#resourceconverters) and `JSXTransformer` init-params to the `<servlet>` tag for the Aggregator:
+And add the [`resourceconverters`](Servlet-init-params#resourceconverters) init-param to the `<servlet>` tag for the Aggregator:
 
 ```
 <init-param name="resourceconverters" value="converter.jsxResourceConverter"/>
-<init-param name="JSXTransformer" value="resources/transformer.js"/>
+
 ```
 
 The `JSXTransformer` init-param specifies a URI to the JSX Transformer JavaScript code on the server.  If this resource is located in the same bundle that is defining the servlet, then this can be a relative URI as in the example.  If it is in a different bundle, then you can use an absolute URI with the `file` or [`namedbundleresource`](The-Server-side-AMD-Config-file#the-namedbundleresource-protocol) protocol.  An implementation of the JSX transformer can be found in the [test resources](../blob/master/jaggr-core/src/test/resources/JSXTransformer.js), or downloaded from the [React](http://facebook.github.io/react/downloads.html) site.
