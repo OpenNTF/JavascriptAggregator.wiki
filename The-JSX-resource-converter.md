@@ -1,4 +1,4 @@
-The JSX resource converter is an example of an Aggregator extension which implements the [`com.ibm.jaggr.service.resourceconverter`](Extensibility#comibmjaggrserviceresourceconverter) extension point.  The implementation can be found in [`JSXResourceConverter.java`](../blob/master/jaggr-core/src/main/java/com/ibm/jaggr/core/impl/resource/JsxResourceConverter.java).  It converts [JSX](https://jsx.github.io/) files to JavaScript files.  To use this resource converter in your application, you would add the following markup to the plugin.xml of the bundle that instantiates the Aggregator:
+The JSX resource converter is an example of an Aggregator extension which implements the [`com.ibm.jaggr.service.resourceconverter`](Extensibility#comibmjaggrserviceresourceconverter) extension point.  The implementation can be found in [`JSXResourceConverter.java`](../blob/master/jaggr-core/src/main/java/com/ibm/jaggr/core/impl/resource/JsxResourceConverter.java).  It converts [JSX](https://jsx.github.io/) files to JavaScript files.  To use this resource converter in your application, you would add the following markup to the plugin.xml of the bundle that instantiates the Aggregator (the ability to pass options via the `options` init-param was added in version 1.3.5:
 
 ```
 <extension
@@ -6,6 +6,7 @@ The JSX resource converter is an example of an Aggregator extension which implem
     point="com.ibm.jaggr.service.resourceconverter">
     <converter class="com.ibm.jaggr.core.impl.resource.JsxResourceConverter">
         <init-param name="JSXTransformer" value="resources/transformer.js"/>
+        <init-param name="options" value="{harmony: true}"/>
     </converter>
 </extension>
 ```
