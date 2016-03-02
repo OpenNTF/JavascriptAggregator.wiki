@@ -5,7 +5,7 @@ In version 1.3.6 and later, you can define LESS global variables using the `less
 The `lessGlobals` config property specifies a property map of variable name/value pairs (without the leading `@` in the variable name).  For the Server-side AMD config only, it may also specify a function that returns the property map.  In the case of the function property, the function will be called to define the variables for each request and the code may call the in scope `has()` function to query the values of features specified in the request.  For example:
 
 ```
-lessGlobals: {
+lessGlobals: function() {
    return {
      bidiLeft: has('RtlLanguage') ? 'right' : 'left'
    };
