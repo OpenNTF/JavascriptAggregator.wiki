@@ -191,6 +191,48 @@ Server-side aliases are provided in support of client-side aliases, which are su
 					<p>Specifies the bundle symbolic name of an optional [cache-primer bundle](Caching#the-cache-primer-bundle).  If specified, then the Aggregator will attempt to load the bundle at startup and use the contents of the bundle to prime the Aggregator cache if it is empty or stale.  
 </p><p>This property was introduced in version 1.3</p></td>
 				</tr>
+				<tr>
+					<td>
+						<strong>compilerOptions</strong></td>
+					<td><a  name="compilerOptions"></a>
+					<p>Specifies Google Closure Compiler options to use when compiling JavaScript files.  The options are specified as a property map of name/value pairs.  The property names correspond to property names supported by the <a href="http://javadoc.closure-compiler.googlecode.com/git/com/google/javascript/jscomp/CompilerOptions.html">CompilerOptions</a> class.  The names can be any property which is either declared as a public field or has a setter method which can be mapped to the property name using standard JavaBean property naming convention. The value is an array who's number and types of elements matches the number and types of the formal parameters defined by the setter method. If the setter method takes exactly one parameter, or the property is a public field which has no setter method, then the array notation may be dispensed with and the single parameter may be specified directly as in the following examples:</p>
+<pre>
+compilerOptions: {
+   /* 
+    * calls setDefineToBooleanLiteral("defineName", true);
+    */
+   defineToBooleanLiteral:['defineName', true]  
+}
+compilerOptions: {
+   /* 
+    * this is identical to acceptConstKeyword:[true].  Both
+    * will invoke setAcceptConstKeyword(true);
+    */
+   acceptConstKeyword:true
+}
+compilerOptions: {
+   /*
+    * setAliasableStrings takes a java.util.Set, so need to use a
+    * nested array so that the string set will be passed as a single
+    * parameter.
+    */
+   aliasableStrings:[['foo', 'bar']] 
+}
+</pre>
+<p>The following JavaScript to Java property value conversions will be performed when attempting to match the provided values to the value types declared by the class:</p>
+<ul>
+<li>Values specified as a JavaScript arrays will be converted to either a java.util.List or a java.util.Set as determined by the declared type of the receiving parameter.</li>
+<li>If the declared type of the receiving parameter is an Enum and the provided value is a string which matches one of the Enum named constants, then the matching constant value will be used</li>
+</ul>
+<pre>
+compilerOptions: {
+   /*
+    * This invokes setCheckGlobalThisLevel(CheckLevel.WARNING);
+    */
+   checkGlobalThisLevel:'WARNING'
+}
+</pre></td>
+				</tr>
  				<tr>
 					<td colspan="2">
 						Aggregator extensions may support additional properties.  For example, the <a href="CSS-Optimizations">CSS module builder</a> supports config properties for controlling in-lining of image references and imported CSS.</td>
