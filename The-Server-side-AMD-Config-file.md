@@ -199,7 +199,8 @@ Server-side aliases are provided in support of client-side aliases, which are su
 <pre>
 compilerOptions: {
    /* 
-    * calls setDefineToBooleanLiteral("defineName", true);
+    * calls 
+    * setDefineToBooleanLiteral("defineName", true);
     */
    defineToBooleanLiteral:['defineName', true]  
 }
