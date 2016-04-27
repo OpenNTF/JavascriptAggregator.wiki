@@ -234,7 +234,7 @@ compilerOptions: {
    checkGlobalThisLevel:'WARNING'
 }
 </pre>
-<p>This option is new in version 1.3.7.</p></td>
+<p>This property was introduced in version 1.3.7.</p></td>
 				</tr>
  				<tr>
 					<td colspan="2">
