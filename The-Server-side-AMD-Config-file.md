@@ -205,16 +205,16 @@ compilerOptions: {
 }
 compilerOptions: {
    /* 
-    * this is identical to acceptConstKeyword:[true].  Both
-    * will invoke setAcceptConstKeyword(true);
+    * this is identical to acceptConstKeyword:[true].
+    * Both will invoke setAcceptConstKeyword(true);
     */
    acceptConstKeyword:true
 }
 compilerOptions: {
    /*
-    * setAliasableStrings takes a java.util.Set, so need to use a
-    * nested array so that the string set will be passed as a single
-    * parameter.
+    * setAliasableStrings takes a java.util.Set, so need 
+    * to use a nested array so that the string set will 
+    * be passed as a single parameter.
     */
    aliasableStrings:[['foo', 'bar']] 
 }
@@ -227,7 +227,8 @@ compilerOptions: {
 <pre>
 compilerOptions: {
    /*
-    * This invokes setCheckGlobalThisLevel(CheckLevel.WARNING);
+    * This invokes 
+    * setCheckGlobalThisLevel(CheckLevel.WARNING);
     */
    checkGlobalThisLevel:'WARNING'
 }
