@@ -233,7 +233,8 @@ compilerOptions: {
     */
    checkGlobalThisLevel:'WARNING'
 }
-</pre></td>
+</pre>
+<p>This option is new in version 1.3.7.</p></td>
 				</tr>
  				<tr>
 					<td colspan="2">
